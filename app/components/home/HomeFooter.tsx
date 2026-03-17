@@ -1,0 +1,87 @@
+"use client"
+
+import { useEffect, useMemo, useState } from 'react'
+import { FaFacebookF, FaGlobe, FaInstagram, FaLinkedinIn, FaTiktok } from 'react-icons/fa6'
+
+type SocialLinkItem = {
+  id: number
+  platform: string
+  url: string
+  handle?: string | null
+}
+
+export function HomeFooter() {
+  const [socialLinks, setSocialLinks] = useState<SocialLinkItem[]>([])
+
+  useEffect(() => {
+    let active = true
+
+    fetch('/api/public/social-links')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (active && Array.isArray(data)) {
+          setSocialLinks(data)
+        }
+      })
+      .catch(() => {
+        if (active) setSocialLinks([])
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const socialIconMap = useMemo(
+    () => ({
+      instagram: <FaInstagram aria-hidden="true" />,
+      linkedin: <FaLinkedinIn aria-hidden="true" />,
+      tiktok: <FaTiktok aria-hidden="true" />,
+      facebook: <FaFacebookF aria-hidden="true" />,
+    }),
+    []
+  )
+
+  const fallbackLinks: SocialLinkItem[] = [
+    { id: 1, platform: 'Instagram', url: '#', handle: '@leadulima' },
+    { id: 2, platform: 'LinkedIn', url: '#', handle: 'LEAD Ulima' },
+    { id: 3, platform: 'TikTok', url: '#', handle: '@leadulima' },
+  ]
+
+  const linksToRender = socialLinks.length > 0 ? socialLinks : fallbackLinks
+
+  return (
+    <footer className="home-footer section-gap">
+      <div className="social-links">
+        <h3>Siguenos en redes</h3>
+        {linksToRender.map((item) => {
+          const iconKey = item.platform.toLowerCase()
+          const icon = socialIconMap[iconKey as keyof typeof socialIconMap] ?? <FaGlobe aria-hidden="true" />
+
+          return (
+            <a key={item.id} href={item.url || '#'} className="social-link" target="_blank" rel="noreferrer">
+              <span className="social-icon">{icon}</span>
+              <span>{item.platform}</span>
+            </a>
+          )
+        })}
+      </div>
+
+      <article className="cta-box">
+        <h3>¿Listo para liderar?</h3>
+        <p>
+          Unete a la proxima generacion de lideres que estan transformando el Peru
+          desde la Universidad de Lima.
+        </p>
+        <button type="button" className="light-btn">
+          Postular al capitulo
+        </button>
+      </article>
+
+      <div className="footer-bottom">
+        <p>© 2026 LEAD Ulima. Todos los derechos reservados.</p>
+        <p>Organizacion estudiantil de la Universidad de Lima</p>
+      </div>
+    </footer>
+  )
+}

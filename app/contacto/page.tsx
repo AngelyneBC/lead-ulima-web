@@ -1,0 +1,296 @@
+"use client"
+
+import { FormEvent, useEffect, useMemo, useState } from 'react'
+import { PageIntro } from '@/components/PageIntro'
+import { HomeFooter } from '@/components/home/HomeFooter'
+import {
+  FaArrowRight,
+  FaEnvelope,
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaLocationDot,
+  FaPhone,
+} from 'react-icons/fa6'
+
+const fallbackFaqs = [
+  {
+    q: '¿Como puedo unirme a LEAD?',
+    a: 'Puedes postular a traves del formulario de postulacion en nuestra pagina principal durante nuestro proceso de convocatoria.',
+  },
+  {
+    q: '¿Cuando son las convocatorias?',
+    a: 'Realizamos convocatorias dos veces al ano: al inicio de cada semestre academico.',
+  },
+  {
+    q: '¿Tienen algun costo los eventos?',
+    a: 'La mayoria de eventos son gratuitos para miembros de LEAD. Algunos eventos especiales pueden tener un costo simbolico.',
+  },
+]
+
+type ContactInfoItem = {
+  id: number
+  type: string
+  value: string
+}
+
+type FaqItem = {
+  id: number
+  question: string
+  answer: string
+}
+
+const socialItems = [
+  {
+    name: 'Instagram',
+    handle: '@leadulima',
+    icon: <FaInstagram aria-hidden="true" />,
+    iconClassName: 'contact-icon--instagram',
+  },
+  {
+    name: 'Facebook',
+    handle: 'LEAD Ulima',
+    icon: <FaFacebookF aria-hidden="true" />,
+    iconClassName: 'contact-icon--facebook',
+  },
+  {
+    name: 'LinkedIn',
+    handle: 'LEAD Ulima',
+    icon: <FaLinkedinIn aria-hidden="true" />,
+    iconClassName: 'contact-icon--linkedin',
+  },
+]
+
+type SocialLinkItem = {
+  id: number
+  platform: string
+  url: string
+  handle?: string | null
+}
+
+export default function Page() {
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [subject, setSubject] = useState('')
+  const [message, setMessage] = useState('')
+  const [isSending, setIsSending] = useState(false)
+  const [sendStatus, setSendStatus] = useState<string>('')
+  const [socialLinks, setSocialLinks] = useState<SocialLinkItem[]>([])
+  const [contactInfo, setContactInfo] = useState<ContactInfoItem[]>([])
+  const [faqs, setFaqs] = useState<FaqItem[]>([])
+
+  useEffect(() => {
+    let active = true
+
+    Promise.all([
+      fetch('/api/public/social-links').then((res) => (res.ok ? res.json() : [])),
+      fetch('/api/public/contact-info').then((res) => (res.ok ? res.json() : [])),
+      fetch('/api/public/faqs').then((res) => (res.ok ? res.json() : [])),
+    ])
+      .then(([socialData, contactData, faqData]) => {
+        if (!active) return
+        if (Array.isArray(socialData)) setSocialLinks(socialData)
+        if (Array.isArray(contactData)) setContactInfo(contactData)
+        if (Array.isArray(faqData)) setFaqs(faqData)
+      })
+      .catch(() => {
+        if (!active) return
+        setSocialLinks([])
+        setContactInfo([])
+        setFaqs([])
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const socialByPlatform = useMemo(() => {
+    const map: Record<string, SocialLinkItem> = {}
+    for (const item of socialLinks) {
+      map[item.platform.toLowerCase()] = item
+    }
+    return map
+  }, [socialLinks])
+
+  const socialItemsToRender = socialItems.map((item) => {
+    const backendItem = socialByPlatform[item.name.toLowerCase()]
+    return {
+      ...item,
+      handle: backendItem?.handle || item.handle,
+      url: backendItem?.url || '#',
+    }
+  })
+
+  const contactItemsToRender =
+    contactInfo.length > 0
+      ? contactInfo.map((item) => {
+          if (item.type.toLowerCase() === 'email') {
+            return {
+              title: 'Email',
+              value: item.value,
+              icon: <FaEnvelope aria-hidden="true" />,
+              iconClassName: 'contact-icon--email',
+            }
+          }
+          if (item.type.toLowerCase() === 'telefono') {
+            return {
+              title: 'Telefono',
+              value: item.value,
+              icon: <FaPhone aria-hidden="true" />,
+              iconClassName: 'contact-icon--phone',
+            }
+          }
+          return {
+            title: 'Ubicacion',
+            value: item.value,
+            icon: <FaLocationDot aria-hidden="true" />,
+            iconClassName: 'contact-icon--location',
+          }
+        })
+      : [
+          {
+            title: 'Email',
+            value: 'contacto@leadulima.pe',
+            icon: <FaEnvelope aria-hidden="true" />,
+            iconClassName: 'contact-icon--email',
+          },
+          {
+            title: 'Telefono',
+            value: '+51 987 654 321',
+            icon: <FaPhone aria-hidden="true" />,
+            iconClassName: 'contact-icon--phone',
+          },
+          {
+            title: 'Ubicacion',
+            value: 'Universidad de Lima, Surco, Lima',
+            icon: <FaLocationDot aria-hidden="true" />,
+            iconClassName: 'contact-icon--location',
+          },
+        ]
+
+  const faqsToRender =
+    faqs.length > 0
+      ? faqs.map((faq) => ({ q: faq.question, a: faq.answer }))
+      : fallbackFaqs
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setSendStatus('')
+    setIsSending(true)
+
+    try {
+      const response = await fetch('/api/public/contact-messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message }),
+      })
+
+      if (!response.ok) {
+        throw new Error('No se pudo enviar el mensaje')
+      }
+
+      setName('')
+      setEmail('')
+      setSubject('')
+      setMessage('')
+      setSendStatus('Mensaje enviado correctamente. Te responderemos pronto.')
+    } catch {
+      setSendStatus('No se pudo enviar el mensaje. Intenta nuevamente.')
+    } finally {
+      setIsSending(false)
+    }
+  }
+
+  return (
+    <article className="lead-page" data-node-id="12:1957">
+      <PageIntro
+        title="Contactanos"
+        description="Estamos aqui para responder tus preguntas y escuchar tus ideas. Escribenos y te contactamos pronto."
+      />
+
+      <section className="contact-layout section-gap">
+        <article className="contact-form-card">
+          <h2>Envianos un Mensaje</h2>
+          <form onSubmit={handleSubmit}>
+            <label>
+              Nombre Completo
+              <input type="text" placeholder="Tu nombre" value={name} onChange={(e) => setName(e.target.value)} required />
+            </label>
+            <label>
+              Email
+              <input type="email" placeholder="tu@email.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            </label>
+            <label>
+              Asunto
+              <input
+                type="text"
+                placeholder="¿En que podemos ayudarte?"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                required
+              />
+            </label>
+            <label>
+              Mensaje
+              <textarea
+                placeholder="Escribe tu mensaje aqui..."
+                rows={6}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                required
+              />
+            </label>
+            <button type="submit" className="primary-btn full contact-submit-btn" disabled={isSending}>
+              <span>{isSending ? 'Enviando...' : 'Enviar Mensaje'}</span>
+              <FaArrowRight aria-hidden="true" />
+            </button>
+            {sendStatus ? <p>{sendStatus}</p> : null}
+          </form>
+        </article>
+
+        <aside className="contact-side-stack">
+          <article className="side-card">
+            <h3>Informacion de Contacto</h3>
+            <ul className="contact-info-list">
+              {contactItemsToRender.map((item) => (
+                <li key={item.title} className="contact-info-item">
+                  <span className={`contact-icon ${item.iconClassName}`}>{item.icon}</span>
+                  <div>
+                    <strong>{item.title}</strong>
+                    <span>{item.value}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          <article className="side-card">
+            <h3>Redes Sociales</h3>
+            {socialItemsToRender.map((item) => (
+              <a key={item.name} href={item.url} className="contact-social-link" target="_blank" rel="noreferrer">
+                <span className={`contact-icon ${item.iconClassName}`}>{item.icon}</span>
+                <span className="contact-social-text">
+                  <strong>{item.name}</strong>
+                  <small>{item.handle}</small>
+                </span>
+              </a>
+            ))}
+          </article>
+
+          <article className="side-card">
+            <h3>Preguntas Frecuentes</h3>
+            {faqsToRender.map((faq) => (
+              <div key={faq.q} className="faq-item">
+                <h4>{faq.q}</h4>
+                <p>{faq.a}</p>
+              </div>
+            ))}
+          </article>
+        </aside>
+      </section>
+
+      <HomeFooter />
+    </article>
+  )
+}
