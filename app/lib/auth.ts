@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-export function withAuth(handler: Function) {
+type AuthHandler = (req: NextRequest) => Promise<NextResponse> | NextResponse;
+
+export function withAuth(handler: AuthHandler) {
   return async (req: NextRequest) => {
     const token =
       req.headers.get('authorization')?.replace('Bearer ', '') ||

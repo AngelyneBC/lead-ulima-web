@@ -11,6 +11,8 @@ type EntityKey =
   | 'social-links'
   | 'contact-messages'
 
+type AdminRecord = Record<string, string | number | boolean | null | undefined>
+
 type FieldDef = {
   name: string
   label: string
@@ -25,7 +27,7 @@ const entityConfig: Record<
     publicPath: string
     adminPath: string
     fields: FieldDef[]
-    preview: (item: any) => { title: string; subtitle: string; image?: string }
+    preview: (item: AdminRecord) => { title: string; subtitle: string; image?: string }
   }
 > = {
   'team-members': {
@@ -150,13 +152,13 @@ const entityConfig: Record<
   },
 }
 
-const emptyForm: Record<string, any> = {}
+const emptyForm: AdminRecord = {}
 
-function formatForInput(field: FieldDef, value: any) {
+function formatForInput(field: FieldDef, value: string | number | boolean | null | undefined) {
   if (field.type === 'checkbox') return Boolean(value)
   if (field.type === 'datetime-local') {
     if (!value) return ''
-    const date = new Date(value)
+    const date = new Date(String(value))
     if (Number.isNaN(date.getTime())) return ''
     return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
   }
@@ -164,16 +166,16 @@ function formatForInput(field: FieldDef, value: any) {
   return value ?? ''
 }
 
-function formatForPayload(field: FieldDef, value: any) {
+function formatForPayload(field: FieldDef, value: string | number | boolean | null | undefined) {
   if (field.type === 'checkbox') return Boolean(value)
   if (field.type === 'number') return Number(value || 0)
-  if (field.type === 'datetime-local') return value ? new Date(value).toISOString() : null
+  if (field.type === 'datetime-local') return value ? new Date(String(value)).toISOString() : null
   return value === '' ? null : value
 }
 
 export default function AdminPage() {
   const [active, setActive] = useState<EntityKey>('team-members')
-  const [items, setItems] = useState<Record<EntityKey, any[]>>({
+  const [items, setItems] = useState<Record<EntityKey, AdminRecord[]>>({
     'team-members': [],
     events: [],
     pillars: [],
@@ -189,12 +191,12 @@ export default function AdminPage() {
   const [editingId, setEditingId] = useState<number | null>(null)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
-  const [form, setForm] = useState<Record<string, any>>(emptyForm)
+  const [form, setForm] = useState<AdminRecord>(emptyForm)
 
   const config = entityConfig[active]
 
   const resetForm = () => {
-    const next: Record<string, any> = {}
+    const next: AdminRecord = {}
     for (const field of config.fields) {
       next[field.name] = field.type === 'checkbox' ? false : field.type === 'number' ? 0 : ''
     }
@@ -239,7 +241,7 @@ export default function AdminPage() {
 
     setLoading(true)
     loadEntity(active)
-      .catch((e: any) => setError(e.message || 'No se pudo cargar la data del modulo.'))
+      .catch((e: unknown) => setError(e instanceof Error ? e.message : 'No se pudo cargar la data del modulo.'))
       .finally(() => setLoading(false))
   }, [active, authenticated, accessKey])
 
@@ -268,18 +270,18 @@ export default function AdminPage() {
     resetForm()
   }
 
-  const startEdit = (item: any) => {
-    const next: Record<string, any> = {}
+  const startEdit = (item: AdminRecord) => {
+    const next: AdminRecord = {}
     for (const field of config.fields) {
-      next[field.name] = formatForInput(field, item[field.name])
+      next[field.name] = formatForInput(field, item[field.name] as string | number | boolean | null | undefined)
     }
     setForm(next)
-    setEditingId(item.id)
+    setEditingId(Number(item.id))
     setError('')
     setMessage('Editando registro seleccionado.')
   }
 
-  const onChangeField = (field: FieldDef, value: any) => {
+  const onChangeField = (field: FieldDef, value: string | number | boolean | null | undefined) => {
     setForm((prev) => ({ ...prev, [field.name]: value }))
   }
 
@@ -290,9 +292,9 @@ export default function AdminPage() {
     setMessage('')
 
     try {
-      const payload: Record<string, any> = {}
+      const payload: AdminRecord = {}
       for (const field of config.fields) {
-        payload[field.name] = formatForPayload(field, form[field.name])
+        payload[field.name] = formatForPayload(field, form[field.name] as string | number | boolean | null | undefined)
       }
 
       const method = editingId ? 'PUT' : 'POST'
@@ -318,8 +320,8 @@ export default function AdminPage() {
       await loadEntity(active)
       resetForm()
       setMessage(editingId ? 'Registro actualizado correctamente.' : 'Registro creado correctamente.')
-    } catch (e: any) {
-      setError(e.message || 'Error inesperado al guardar.')
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Error inesperado al guardar.')
     } finally {
       setSaving(false)
     }
@@ -353,8 +355,8 @@ export default function AdminPage() {
       await loadEntity(active)
       if (editingId === id) resetForm()
       setMessage('Registro eliminado correctamente.')
-    } catch (e: any) {
-      setError(e.message || 'Error inesperado al eliminar.')
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Error inesperado al eliminar.')
     } finally {
       setSaving(false)
     }

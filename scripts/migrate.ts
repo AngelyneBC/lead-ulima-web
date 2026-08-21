@@ -123,16 +123,16 @@ async function runMigrations() {
     for (const migration of migrations) {
       try {
         await client.query(migration);
-      } catch (error: any) {
-        if (!error.message.includes('already exists')) {
+      } catch (error: unknown) {
+        if (error instanceof Error && !error.message.includes('already exists')) {
           throw error;
         }
       }
     }
-    
+
     console.log('✅ Todas las tablas creadas/verificadas');
     return true;
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('❌ Error en migración:', error);
     return false;
   } finally {

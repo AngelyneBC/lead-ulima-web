@@ -10,7 +10,7 @@ async function handler(req: NextRequest) {
     }
 
     if (req.method === 'DELETE') {
-      const data = await req.json();
+      const data = (await req.json()) as { id?: number };
       const id = data.id;
       if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
 
@@ -19,10 +19,11 @@ async function handler(req: NextRequest) {
     }
 
     return NextResponse.json({ error: 'Method not allowed' }, { status: 405 });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Error inesperado';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 
-export const GET = withAuth(handler) as any;
-export const DELETE = withAuth(handler) as any;
+export const GET = withAuth(handler);
+export const DELETE = withAuth(handler);

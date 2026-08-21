@@ -18,13 +18,17 @@ type EventItem = {
 export default function Page() {
   const [events, setEvents] = useState<EventItem[]>([])
   const [filter, setFilter] = useState<'ALL' | 'UPCOMING' | 'PAST'>('ALL')
+  const [now, setNow] = useState<number>(0)
 
   useEffect(() => {
     let active = true
     fetch('/api/public/events')
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
-        if (active && Array.isArray(data)) setEvents(data)
+        if (active && Array.isArray(data)) {
+          setEvents(data)
+          setNow(Date.now())
+        }
       })
       .catch(() => {
         if (active) setEvents([])
@@ -36,7 +40,6 @@ export default function Page() {
   }, [])
 
   const mappedEvents = useMemo(() => {
-    const now = Date.now()
     return events.map((event) => {
       const timeValue = event.date ? new Date(event.date).getTime() : 0
       const isUpcoming = !!event.date && timeValue >= now
@@ -47,7 +50,7 @@ export default function Page() {
         dateText: event.date ? new Date(event.date).toLocaleDateString('es-PE') : 'Fecha por confirmar',
       }
     })
-  }, [events])
+  }, [events, now])
 
   const filteredEvents = mappedEvents.filter((event) => {
     if (filter === 'UPCOMING') return event.status === 'PROXIMO'

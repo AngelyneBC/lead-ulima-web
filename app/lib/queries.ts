@@ -1,5 +1,52 @@
 import { getPoolConnection } from './db';
 
+type TeamMemberInput = {
+  name?: string;
+  role?: string;
+  image?: string;
+  bio?: string | null;
+  meta?: string | null;
+  profile_url?: string | null;
+  order?: number;
+};
+
+type EventInput = {
+  title?: string;
+  description?: string | null;
+  image?: string | null;
+  date?: string | null;
+  location?: string | null;
+  category?: string | null;
+};
+
+type PillarInput = {
+  title?: string;
+  description?: string | null;
+  icon?: string | null;
+};
+
+type FAQInput = {
+  question?: string;
+  answer?: string | null;
+};
+
+type SocialLinkInput = {
+  platform?: string;
+  url?: string;
+  handle?: string | null;
+  icon?: string | null;
+  order?: number;
+  published?: boolean;
+};
+
+type ContactInfoInput = {
+  type?: string;
+  value?: string;
+  icon?: string | null;
+  order?: number;
+  published?: boolean;
+};
+
 export async function getTeamMembers() {
   const client = await getPoolConnection();
   try {
@@ -41,12 +88,12 @@ export async function createTeamMember(data: {
   }
 }
 
-export async function updateTeamMember(id: number, data: Partial<any>) {
+export async function updateTeamMember(id: number, data: Partial<TeamMemberInput>) {
   const client = await getPoolConnection();
   try {
     const fields = Object.keys(data).map((key, i) => `"${key}"=$${i + 1}`);
-    const values = Object.values(data);
-    
+    const values = Object.values(data) as Array<string | number | boolean | null | undefined>;
+
     const result = await client.query(
       `UPDATE team_members SET ${fields.join(', ')}, updated_at=NOW() WHERE id=$${fields.length + 1} RETURNING *`,
       [...values, id]
@@ -78,7 +125,7 @@ export async function getEvents() {
   }
 }
 
-export async function createEvent(data: any) {
+export async function createEvent(data: EventInput) {
   const client = await getPoolConnection();
   try {
     const result = await client.query(
@@ -93,12 +140,12 @@ export async function createEvent(data: any) {
   }
 }
 
-export async function updateEvent(id: number, data: any) {
+export async function updateEvent(id: number, data: Partial<EventInput>) {
   const client = await getPoolConnection();
   try {
     const fields = Object.keys(data).map((key, i) => `"${key}"=$${i + 1}`);
-    const values = Object.values(data);
-    
+    const values = Object.values(data) as Array<string | number | boolean | null | undefined>;
+
     const result = await client.query(
       `UPDATE events SET ${fields.join(', ')}, updated_at=NOW() WHERE id=$${fields.length + 1} RETURNING *`,
       [...values, id]
@@ -130,7 +177,7 @@ export async function getPillars() {
   }
 }
 
-export async function createPillar(data: any) {
+export async function createPillar(data: PillarInput) {
   const client = await getPoolConnection();
   try {
     const result = await client.query(
@@ -145,12 +192,12 @@ export async function createPillar(data: any) {
   }
 }
 
-export async function updatePillar(id: number, data: any) {
+export async function updatePillar(id: number, data: Partial<PillarInput>) {
   const client = await getPoolConnection();
   try {
     const fields = Object.keys(data).map((key, i) => `"${key}"=$${i + 1}`);
-    const values = Object.values(data);
-    
+    const values = Object.values(data) as Array<string | number | boolean | null | undefined>;
+
     const result = await client.query(
       `UPDATE pillars SET ${fields.join(', ')}, updated_at=NOW() WHERE id=$${fields.length + 1} RETURNING *`,
       [...values, id]
@@ -182,7 +229,7 @@ export async function getFAQs() {
   }
 }
 
-export async function createFAQ(data: any) {
+export async function createFAQ(data: FAQInput) {
   const client = await getPoolConnection();
   try {
     const result = await client.query(
@@ -197,12 +244,12 @@ export async function createFAQ(data: any) {
   }
 }
 
-export async function updateFAQ(id: number, data: any) {
+export async function updateFAQ(id: number, data: Partial<FAQInput>) {
   const client = await getPoolConnection();
   try {
     const fields = Object.keys(data).map((key, i) => `"${key}"=$${i + 1}`);
-    const values = Object.values(data);
-    
+    const values = Object.values(data) as Array<string | number | boolean | null | undefined>;
+
     const result = await client.query(
       `UPDATE faqs SET ${fields.join(', ')}, updated_at=NOW() WHERE id=$${fields.length + 1} RETURNING *`,
       [...values, id]
@@ -263,12 +310,12 @@ export async function createSocialLink(data: {
   }
 }
 
-export async function updateSocialLink(id: number, data: Partial<any>) {
+export async function updateSocialLink(id: number, data: Partial<SocialLinkInput>) {
   const client = await getPoolConnection();
   try {
     const fields = Object.keys(data).map((key, i) => `"${key}"=$${i + 1}`);
     if (fields.length === 0) return null;
-    const values = Object.values(data);
+    const values = Object.values(data) as Array<string | number | boolean | null | undefined>;
 
     const result = await client.query(
       `UPDATE social_links SET ${fields.join(', ')}, updated_at=NOW() WHERE id=$${fields.length + 1} RETURNING *`,
@@ -369,12 +416,12 @@ export async function createContactInfo(data: {
   }
 }
 
-export async function updateContactInfo(id: number, data: Partial<any>) {
+export async function updateContactInfo(id: number, data: Partial<ContactInfoInput>) {
   const client = await getPoolConnection();
   try {
     const fields = Object.keys(data).map((key, i) => `"${key}"=$${i + 1}`);
     if (fields.length === 0) return null;
-    const values = Object.values(data);
+    const values = Object.values(data) as Array<string | number | boolean | null | undefined>;
 
     const result = await client.query(
       `UPDATE contact_info SET ${fields.join(', ')}, updated_at=NOW() WHERE id=$${fields.length + 1} RETURNING *`,

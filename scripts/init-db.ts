@@ -159,7 +159,7 @@ async function initializeSchema() {
 
     const result = await client.query(tablesQuery);
     console.log('\n📊 Tablas creadas:');
-    result.rows.forEach((row: any) => {
+    result.rows.forEach((row: { table_name: string }) => {
       console.log(`  ✓ ${row.table_name}`);
     });
 
