@@ -6,6 +6,7 @@ import '@/styles/App.css'
 import '@/styles/Admin.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://leadulima.com'),
   title: {
     default: 'Lead Ulima',
     template: '%s | Lead Ulima',

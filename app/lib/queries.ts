@@ -3,7 +3,7 @@ import { getPoolConnection } from './db';
 type TeamMemberInput = {
   name?: string;
   role?: string;
-  image?: string;
+  image?: string | null;
   bio?: string | null;
   meta?: string | null;
   profile_url?: string | null;
@@ -57,15 +57,7 @@ export async function getTeamMembers() {
   }
 }
 
-export async function createTeamMember(data: {
-  name: string;
-  role: string;
-  image?: string;
-  bio?: string;
-  meta?: string;
-  profile_url?: string;
-  order?: number;
-}) {
+export async function createTeamMember(data: TeamMemberInput) {
   const client = await getPoolConnection();
   try {
     const result = await client.query(
@@ -281,14 +273,7 @@ export async function getSocialLinks() {
   }
 }
 
-export async function createSocialLink(data: {
-  platform: string;
-  url: string;
-  handle?: string;
-  icon?: string;
-  order?: number;
-  published?: boolean;
-}) {
+export async function createSocialLink(data: SocialLinkInput) {
   const client = await getPoolConnection();
   try {
     const result = await client.query(
@@ -389,13 +374,7 @@ export async function getContactInfo() {
   }
 }
 
-export async function createContactInfo(data: {
-  type: string;
-  value: string;
-  icon?: string;
-  order?: number;
-  published?: boolean;
-}) {
+export async function createContactInfo(data: ContactInfoInput) {
   const client = await getPoolConnection();
   try {
     const result = await client.query(

@@ -45,9 +45,9 @@ const entityConfig: Record<
       { name: 'order', label: 'Orden', type: 'number' },
     ],
     preview: (item) => ({
-      title: item.name || 'Sin nombre',
-      subtitle: item.role || 'Sin cargo',
-      image: item.image || undefined,
+      title: String(item.name || 'Sin nombre'),
+      subtitle: String(item.role || 'Sin cargo'),
+      image: item.image ? String(item.image) : undefined,
     }),
   },
   events: {
@@ -66,9 +66,9 @@ const entityConfig: Record<
       { name: 'published', label: 'Publicado', type: 'checkbox' },
     ],
     preview: (item) => ({
-      title: item.title || 'Sin titulo',
-      subtitle: item.category || 'Evento',
-      image: item.image || undefined,
+      title: String(item.title || 'Sin titulo'),
+      subtitle: String(item.category || 'Evento'),
+      image: item.image ? String(item.image) : undefined,
     }),
   },
   pillars: {
@@ -84,8 +84,8 @@ const entityConfig: Record<
       { name: 'published', label: 'Publicado', type: 'checkbox' },
     ],
     preview: (item) => ({
-      title: item.title || 'Sin titulo',
-      subtitle: item.description || 'Sin descripcion',
+      title: String(item.title || 'Sin titulo'),
+      subtitle: String(item.description || 'Sin descripcion'),
     }),
   },
   faqs: {
@@ -100,8 +100,8 @@ const entityConfig: Record<
       { name: 'published', label: 'Publicado', type: 'checkbox' },
     ],
     preview: (item) => ({
-      title: item.question || 'Sin pregunta',
-      subtitle: item.answer || 'Sin respuesta',
+      title: String(item.question || 'Sin pregunta'),
+      subtitle: String(item.answer || 'Sin respuesta'),
     }),
   },
   'contact-info': {
@@ -117,8 +117,8 @@ const entityConfig: Record<
       { name: 'published', label: 'Publicado', type: 'checkbox' },
     ],
     preview: (item) => ({
-      title: item.type || 'Sin tipo',
-      subtitle: item.value || 'Sin valor',
+      title: String(item.type || 'Sin tipo'),
+      subtitle: String(item.value || 'Sin valor'),
     }),
   },
   'social-links': {
@@ -135,8 +135,8 @@ const entityConfig: Record<
       { name: 'published', label: 'Publicado', type: 'checkbox' },
     ],
     preview: (item) => ({
-      title: item.platform || 'Sin plataforma',
-      subtitle: item.url || 'Sin URL',
+      title: String(item.platform || 'Sin plataforma'),
+      subtitle: String(item.url || 'Sin URL'),
     }),
   },
   'contact-messages': {
@@ -146,8 +146,8 @@ const entityConfig: Record<
     adminPath: '/api/admin/contact-messages',
     fields: [],
     preview: (item) => ({
-      title: item.subject || 'Sin asunto',
-      subtitle: `${item.name || 'Anonimo'} · ${item.email || 'Sin email'}`,
+      title: String(item.subject || 'Sin asunto'),
+      subtitle: `${String(item.name || 'Anonimo')} · ${String(item.email || 'Sin email')}`,
     }),
   },
 }
@@ -459,7 +459,11 @@ export default function AdminPage() {
                         <textarea
                           id={field.name}
                           rows={4}
-                          value={form[field.name] ?? ''}
+                          value={
+                            typeof form[field.name] === 'string' || typeof form[field.name] === 'number'
+                              ? (form[field.name] as string | number)
+                              : ''
+                          }
                           onChange={(e) => onChangeField(field, e.target.value)}
                           placeholder={`Ingresa ${field.label.toLowerCase()}...`}
                         />
@@ -479,7 +483,11 @@ export default function AdminPage() {
                         <input
                           id={field.name}
                           type={field.type}
-                          value={form[field.name] ?? ''}
+                          value={
+                            typeof form[field.name] === 'string' || typeof form[field.name] === 'number'
+                              ? (form[field.name] as string | number)
+                              : ''
+                          }
                           onChange={(e) => onChangeField(field, e.target.value)}
                           placeholder={`Ingresa ${field.label.toLowerCase()}...`}
                         />
@@ -529,11 +537,13 @@ export default function AdminPage() {
             ) : (
               <>
                 <div className="admin-list">
-                  {currentItems.map((item) => {
+                  {currentItems.map((item, idx) => {
                     const preview = config.preview(item)
                     const isEditing = editingId === item.id
+                    const itemId = item.id != null ? Number(item.id) : undefined
+                    const itemKey = item.id != null ? String(item.id) : `item-${idx}`
                     return (
-                      <div className={`list-item ${isEditing ? 'editing' : ''}`} key={item.id}>
+                      <div className={`list-item ${isEditing ? 'editing' : ''}`} key={itemKey}>
                         <div className="item-preview">
                           {preview.image ? (
                             <img className="item-image" src={preview.image} alt={preview.title} />
@@ -558,14 +568,16 @@ export default function AdminPage() {
                               ✏️ Editar
                             </button>
                           ) : null}
-                          <button
-                            className="btn-danger"
-                            type="button"
-                            onClick={() => onDelete(item.id)}
-                            title="Eliminar este registro"
-                          >
-                            🗑️ Eliminar
-                          </button>
+                          {itemId !== undefined ? (
+                            <button
+                              className="btn-danger"
+                              type="button"
+                              onClick={() => onDelete(itemId)}
+                              title="Eliminar este registro"
+                            >
+                              🗑️ Eliminar
+                            </button>
+                          ) : null}
                         </div>
                       </div>
                     )

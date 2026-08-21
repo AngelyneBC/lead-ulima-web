@@ -11,25 +11,15 @@
       "static/chunks/main-app.js",
       "static/chunks/app/page.js"
     ],
-    "/api/public/team-members/route": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/api/public/team-members/route.js"
-    ],
     "/api/public/social-links/route": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/api/public/social-links/route.js"
     ],
-    "/pilares/page": [
+    "/api/public/team-members/route": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/pilares/page.js"
-    ],
-    "/api/public/pillars/route": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/api/public/pillars/route.js"
+      "static/chunks/app/api/public/team-members/route.js"
     ]
   }
 }

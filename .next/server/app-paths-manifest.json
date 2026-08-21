@@ -1,7 +1,5 @@
 {
   "/api/public/social-links/route": "app/api/public/social-links/route.js",
   "/api/public/team-members/route": "app/api/public/team-members/route.js",
-  "/api/public/pillars/route": "app/api/public/pillars/route.js",
-  "/page": "app/page.js",
-  "/pilares/page": "app/pilares/page.js"
+  "/page": "app/page.js"
 }
