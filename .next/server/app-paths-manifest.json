@@ -1,7 +1,6 @@
 {
-  "/page": "app/page.js",
-  "/contacto/page": "app/contacto/page.js",
+  "/api/public/social-links/route": "app/api/public/social-links/route.js",
+  "/api/luma-events/route": "app/api/luma-events/route.js",
   "/eventos/page": "app/eventos/page.js",
-  "/pilares/page": "app/pilares/page.js",
-  "/nosotros/page": "app/nosotros/page.js"
+  "/page": "app/page.js"
 }

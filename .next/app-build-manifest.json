@@ -26,21 +26,6 @@
       "static/chunks/main-app.js",
       "static/chunks/app/api/public/pillars/route.js"
     ],
-    "/contacto/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/contacto/page.js"
-    ],
-    "/api/public/faqs/route": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/api/public/faqs/route.js"
-    ],
-    "/api/public/contact-info/route": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/api/public/contact-info/route.js"
-    ],
     "/eventos/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
@@ -50,21 +35,6 @@
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/api/luma-events/route.js"
-    ],
-    "/pilares/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/pilares/page.js"
-    ],
-    "/nosotros/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/nosotros/page.js"
-    ],
-    "/api/public/integrantes/route": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/api/public/integrantes/route.js"
     ]
   }
 }

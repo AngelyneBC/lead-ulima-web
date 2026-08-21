@@ -7,6 +7,7 @@ import { HomeFooter } from '@/components/home/HomeFooter'
 import { SectionHeading } from '@/components/SectionHeading'
 import { HeroLeadTitle } from '@/components/HeroLeadTitle'
 import { ScrollReveal } from '@/components/ScrollReveal'
+import { MascotaTilt } from '@/components/MascotaTilt'
 
 const homeAssets = {
   member1: '/assets/figma/user1.png',
@@ -98,23 +99,37 @@ export default function Page() {
 
   return (
     <article className="lead-page" data-node-id="1:92">
-      {/* HERO SECTION */}
+      {/* HERO SECTION — LAYOUT ASIMÉTRICO AWWWARDS / WINSCATS */}
       <section className="home-hero">
+        {/* Fondo ambiental */}
         <div className="hero-cyber-ambient">
           <div className="ambient-beam beam-1" />
           <div className="ambient-beam beam-2" />
         </div>
+
+        {/* ── COLUMNA IZQUIERDA: Texto + CTA ── */}
         <div className="hero-content">
-          <p className="kicker hero-kicker-cyan">CAPÍTULO ESTUDIANTIL</p>
+          {/* Badge glassmorphism pill */}
+          <span className="hero-glass-badge">
+            <span className="badge-dot" aria-hidden="true" />
+            Capítulo Estudiantil
+          </span>
+
+          {/* Título display gigante izquierda — Syne + gradiente blanco→gris */}
           <HeroLeadTitle text="LEAD" />
+
           <p className="subtitle hero-subtitle">
-            Empoderando futuros líderes
+            Empoderando futuros líderes en tecnología, innovación y propósito.
           </p>
+
+          {/* CTA Magenta pill con efecto Ripple */}
           <div className="hero-cta-group">
             <a href="/contacto" className="hero-glass-cta-btn">
               <span>Únete al movimiento</span>
             </a>
           </div>
+
+          {/* Avatares + tag — alineados a la izquierda */}
           <div className="member-strip hero-member-strip">
             <div className="avatars halo-avatars">
               <div className="avatar-halo-wrap">
@@ -131,20 +146,46 @@ export default function Page() {
           </div>
         </div>
 
-        {/* MASCOTA HERO - EFECTO ESCONDITE (PET 1) */}
-        <div
-          className="hero-pet-hideout"
-          style={{
-            transform: `translateY(${Math.min(scrollY * 0.45, 180)}px) rotate(${Math.min(scrollY * 0.03, 10)}deg)`,
-            opacity: Math.max(1 - scrollY / 650, 0),
-          }}
-          aria-hidden="true"
-        >
-          <img
-            src="/assets/pet/pet1.png"
-            alt="Mascota LEAD con casco espacial"
-            className="hero-pet-img"
-          />
+        {/* ── COLUMNA DERECHA: Mascota protagonista ── */}
+        <div className="hero-pet-col">
+          {/* Mini-widgets flotantes glassmorphism */}
+          <div className="hero-widgets" aria-hidden="true">
+            <div className="hero-widget hero-widget-w1">
+              <span className="hero-widget-icon">🏆</span>
+              <div className="hero-widget-body">
+                <span className="hero-widget-label">Comunidad</span>
+                <span className="hero-widget-value">+50 Miembros</span>
+              </div>
+            </div>
+            <div className="hero-widget hero-widget-w2">
+              <span className="hero-widget-icon">🚀</span>
+              <div className="hero-widget-body">
+                <span className="hero-widget-label">Próximo</span>
+                <a href="/eventos" className="hero-widget-link">Ver Eventos →</a>
+              </div>
+            </div>
+            <div className="hero-widget hero-widget-w3">
+              <span className="hero-widget-icon">✦</span>
+              <div className="hero-widget-body">
+                <span className="hero-widget-label">Aliado</span>
+                <span className="hero-widget-value">Lead Américas</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Mascota con tilt 3D — desborda levemente por debajo */}
+          <div
+            className="hero-pet-hideout"
+            style={{ opacity: Math.max(1 - scrollY / 650, 0) }}
+          >
+            <MascotaTilt
+              src="/assets/pet/pet1.png"
+              alt="Mascota LEAD con casco espacial"
+              max={15}
+              scale={1.05}
+              perspective={1000}
+            />
+          </div>
         </div>
       </section>
 
