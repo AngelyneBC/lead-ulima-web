@@ -448,3 +448,14 @@ export async function deleteContactInfo(id: number) {
     client.release();
   }
 }
+
+// ALIANZAS ESTRATÉGICAS
+export async function getAlianzas() {
+  const client = await getPoolConnection();
+  try {
+    const result = await client.query('SELECT id, title, img FROM alianzas ORDER BY id ASC');
+    return result.rows;
+  } finally {
+    client.release();
+  }
+}

@@ -13,7 +13,6 @@ export function SiteHeader() {
         <img src="/logo.svg" alt="Logo de Lead At ULima" />
         <div className="brand-text-wrap">
           <strong className="brand-title">Lead At ULima</strong>
-          <span className="brand-subtitle">Capítulo Universidad de Lima</span>
         </div>
       </Link>
 

@@ -31,13 +31,20 @@ type DbPillar = {
   description: string
 }
 
+type DbAlianza = {
+  id: number
+  title: string
+  img: string | null
+}
+
 export default function Page() {
   const [activeMissionTab, setActiveMissionTab] = useState<'mission' | 'vision'>('mission')
   const [activeActionTab, setActiveActionTab] = useState<'events' | 'projects'>('events')
   const [pillars, setPillars] = useState<DbPillar[]>([])
   const [activePillarIndex, setActivePillarIndex] = useState(0)
+  const [alianzas, setAlianzas] = useState<DbAlianza[]>([])
 
-  // Fetch pilares desde NeonDB
+  // Fetch pilares y alianzas desde NeonDB
   useEffect(() => {
     let active = true
     fetch('/api/public/pillars')
@@ -46,6 +53,14 @@ export default function Page() {
         if (active && Array.isArray(data)) setPillars(data)
       })
       .catch(() => { if (active) setPillars([]) })
+
+    fetch('/api/public/alianzas')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (active && Array.isArray(data)) setAlianzas(data)
+      })
+      .catch(() => { if (active) setAlianzas([]) })
+
     return () => { active = false }
   }, [])
 
@@ -256,6 +271,45 @@ export default function Page() {
           </article>
         </div>
       </section>
+
+      {/* ALIANZAS ESTRATÉGICAS */}
+      {alianzas.length > 0 && (
+        <section className="section-gap alianzas-section">
+          <SectionHeading
+            title="Alianzas Estratégicas"
+            description="Organizaciones y comunidades aliadas que impulsan el crecimiento y desarrollo de nuestros líderes."
+            center
+          />
+          <div className="alianzas-grid">
+            {alianzas.map((alianza) => (
+              <div key={alianza.id} className="alianza-card" title={alianza.title}>
+                {alianza.img ? (
+                  <img
+                    src={alianza.img}
+                    alt={alianza.title}
+                    className="alianza-img"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      // Fallback si la URL externa está bloqueada o expira
+                      const target = e.currentTarget
+                      target.style.display = 'none'
+                      if (target.nextElementSibling) {
+                        (target.nextElementSibling as HTMLElement).style.display = 'block'
+                      }
+                    }}
+                  />
+                ) : null}
+                <span
+                  className="alianza-placeholder-text"
+                  style={{ display: alianza.img ? 'none' : 'block' }}
+                >
+                  {alianza.title}
+                </span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <HomeFooter />
     </article>
