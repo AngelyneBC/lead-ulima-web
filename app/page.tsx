@@ -7,13 +7,13 @@ import { HomeFooter } from '@/components/home/HomeFooter'
 import { SectionHeading } from '@/components/SectionHeading'
 
 const homeAssets = {
-  member1: '/assets/figma/3e8b66ea-b11c-43e8-8736-e51be9187eae.jpg',
-  member2: '/assets/figma/816a7dbd-5595-45af-aee9-1218f86f1afe.jpg',
-  member3: '/assets/figma/9707877e-86b3-433d-9086-a8652b67bdaa.jpg',
-  excelencia: '/assets/figma/4b90b3f8-e06b-4532-8b45-2fd98ac8c62f.jpg',
-  talleres: '/assets/figma/29788245-42f1-409f-a71a-003600b6a8b7.jpg',
-  networking: '/assets/figma/d4b1e0a5-16a4-4f41-ac70-ea8f09334835.jpg',
-  impacto: '/assets/figma/32de4314-3f29-4336-b0ef-924e644c0d8b.jpg',
+  member1: '/assets/figma/user1.png',
+  member2: '/assets/figma/user2.png',
+  member3: '/assets/figma/user3.png',
+  excelencia: '/assets/figma/leadEvento.png',
+  talleres: '/assets/figma/LeadHome1.png',
+  networking: '/assets/figma/LeadHome2.jpeg',
+  impacto: '/assets/figma/LeadHome3.png',
 }
 
 const marqueeWords = ['INNOVACIÓN', 'IMPACTO', 'COMUNIDAD', 'LIDERAZGO']
@@ -33,6 +33,7 @@ type DbPillar = {
 
 export default function Page() {
   const [activeMissionTab, setActiveMissionTab] = useState<'mission' | 'vision'>('mission')
+  const [activeActionTab, setActiveActionTab] = useState<'events' | 'projects'>('events')
   const [pillars, setPillars] = useState<DbPillar[]>([])
   const [activePillarIndex, setActivePillarIndex] = useState(0)
 
@@ -70,36 +71,38 @@ export default function Page() {
   }
 
   return (
-    <article className="lead-page home-page" data-node-id="1:92">
+    <article className="lead-page" data-node-id="1:92">
       {/* HERO SECTION */}
-      <section className="home-hero section-card">
+      <section className="home-hero">
         <div className="hero-cyber-ambient">
           <div className="ambient-beam beam-1" />
           <div className="ambient-beam beam-2" />
         </div>
-        <p className="kicker hero-kicker-cyan">CAPÍTULO ULIMA</p>
-        <h1 className="hero-lead-title">LEAD</h1>
-        <p className="subtitle hero-subtitle">
-          Empoderando futuros líderes en la Universidad de Lima
-        </p>
-        <div className="hero-cta-group">
-          <a href="/contacto" className="hero-glass-cta-btn">
-            <span>Únete al movimiento</span>
-          </a>
-        </div>
-        <div className="member-strip hero-member-strip">
-          <div className="avatars halo-avatars">
-            <div className="avatar-halo-wrap">
-              <img src={homeAssets.member1} alt="Miembro LEAD 1" />
-            </div>
-            <div className="avatar-halo-wrap">
-              <img src={homeAssets.member2} alt="Miembro LEAD 2" />
-            </div>
-            <div className="avatar-halo-wrap">
-              <img src={homeAssets.member3} alt="Miembro LEAD 3" />
-            </div>
+        <div className="hero-content">
+          <p className="kicker hero-kicker-cyan">CAPÍTULO ESTUDIANTIL</p>
+          <h1 className="hero-lead-title">LEAD</h1>
+          <p className="subtitle hero-subtitle">
+            Empoderando futuros líderes
+          </p>
+          <div className="hero-cta-group">
+            <a href="/contacto" className="hero-glass-cta-btn">
+              <span>Únete al movimiento</span>
+            </a>
           </div>
-          <span className="member-holo-tag">+50 miembros activos</span>
+          <div className="member-strip hero-member-strip">
+            <div className="avatars halo-avatars">
+              <div className="avatar-halo-wrap">
+                <img src={homeAssets.member1} alt="Miembro LEAD 1" />
+              </div>
+              <div className="avatar-halo-wrap">
+                <img src={homeAssets.member2} alt="Miembro LEAD 2" />
+              </div>
+              <div className="avatar-halo-wrap">
+                <img src={homeAssets.member3} alt="Miembro LEAD 3" />
+              </div>
+            </div>
+            <span className="member-holo-tag">+50 miembros activos</span>
+          </div>
         </div>
       </section>
 
@@ -212,11 +215,18 @@ export default function Page() {
       <section className="section-gap">
         <SectionHeading
           title="Lead At ULima en Acción"
-          description="Descubre cómo transformamos ideas en impacto real a través de eventos, talleres y proyectos que empoderan a nuestra comunidad estudiantil."
+          description="El espacio donde el liderazgo estudiantil cobra vida. Impulsamos tu participación con herramientas de alto nivel, aprendizaje práctico y proyectos con propósito real."
         >
           <div className="tab-row section-tabs">
-            <span className="chip chip-solid">Eventos 2026</span>
-            <span className="chip chip-ghost">Proyectos de impacto</span>
+            <button
+              type="button"
+              className={`chip ${activeActionTab === 'events' ? 'chip-solid' : 'chip-ghost'}`}
+              onClick={() => setActiveActionTab('events')}
+              aria-pressed={activeActionTab === 'events'}
+            >
+              Eventos 2026
+            </button>
+
           </div>
         </SectionHeading>
         <div className="action-grid">
@@ -224,10 +234,9 @@ export default function Page() {
             <img src={homeAssets.talleres} alt="Talleres de innovación" />
             <div className="action-main-copy">
               <span className="action-label">DESTACADO</span>
-              <h3>Talleres de Innovación 2026</h3>
+              <h3>Talleres Inovadores</h3>
               <p>
-                Aprendiendo nuevas metodologías de liderazgo y design thinking para
-                resolver problemas reales del campus.
+                Desarrolla tu potencial de liderazgo y aprende a resolver problemas reales dentro y fuera del campus.
               </p>
             </div>
           </article>
@@ -235,14 +244,14 @@ export default function Page() {
             <img src={homeAssets.networking} alt="Networking Lead" />
             <div className="action-side-copy">
               <h3>Networking Sessions</h3>
-              <p>Conexiones profesionales</p>
+              <p>Conecta con líderes para impulsar tu futuro profesional.</p>
             </div>
           </article>
           <article className="action-side">
             <img src={homeAssets.impacto} alt="Proyectos de impacto" />
             <div className="action-side-copy">
               <h3>Proyectos de Impacto</h3>
-              <p>Transformando comunidades</p>
+              <p>Lidera iniciativas que generan un cambio real.</p>
             </div>
           </article>
         </div>

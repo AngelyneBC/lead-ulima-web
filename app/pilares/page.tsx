@@ -135,25 +135,38 @@ export default function Page() {
         </section>
       ) : (
         <section className="pillar-stack section-gap">
-          {pilares.map((pilar, index) => (
-            <article className={`pillar-row ${index % 2 === 1 ? 'reverse' : ''}`} key={pilar.title}>
-              <div className="pillar-copy">
-                <span className="pillar-chip-icon">{pilar.icon}</span>
-                <span className="pillar-label">{pilar.label}</span>
-                <h2>{pilar.title}</h2>
-                <p>{pilar.description}</p>
-                <h3>Áreas de Desarrollo</h3>
-                <ul className="pillar-list">
-                  {pilar.bullets.map((bullet, bulletIndex) => (
-                    <li key={`${pilar.title}-${bullet}-${bulletIndex}`}>{bullet}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="pillar-media">
-                <div className="pillar-media-inner">{pilar.icon}</div>
-              </div>
-            </article>
-          ))}
+          {pilares.map((pilar, index) => {
+            const pillarImage =
+              index === 0
+                ? '/assets/figma/29788245-42f1-409f-a71a-003600b6a8b7.jpg'
+                : index === 1
+                ? '/assets/figma/d4b1e0a5-16a4-4f41-ac70-ea8f09334835.jpg'
+                : '/assets/figma/4b90b3f8-e06b-4532-8b45-2fd98ac8c62f.jpg'
+
+            return (
+              <article className={`pillar-row ${index % 2 === 1 ? 'reverse' : ''}`} key={pilar.title}>
+                <div className="pillar-copy">
+                  <span className="pillar-chip-icon">{pilar.icon}</span>
+                  <span className="pillar-label">{pilar.label}</span>
+                  <h2>{pilar.title}</h2>
+                  <p>{pilar.description}</p>
+                  <h3>Áreas de Desarrollo</h3>
+                  <ul className="pillar-list">
+                    {pilar.bullets.map((bullet, bulletIndex) => (
+                      <li key={`${pilar.title}-${bullet}-${bulletIndex}`}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="pillar-media">
+                  <img src={pillarImage} alt={pilar.title} className="pillar-media-img" />
+                  <div className="pillar-media-overlay">
+                    <span className="pillar-media-badge">{pilar.label}</span>
+                    <div className="pillar-media-icon-ring">{pilar.icon}</div>
+                  </div>
+                </div>
+              </article>
+            )
+          })}
         </section>
       )}
 
