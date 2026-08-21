@@ -8,14 +8,14 @@ import '@/styles/Admin.css'
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://leadulima.com'),
   title: {
-    default: 'Lead @ Ulima',
-    template: '%s | Lead @ Ulima',
+    default: 'Lead At ULima',
+    template: '%s | Lead At ULima',
   },
   description:
-    'Lead at Ulima impulsa liderazgo, innovación e impacto social en la Universidad de Lima con eventos, formación y una comunidad estudiantil activa.',
+    'Lead At ULima impulsa liderazgo, innovación e impacto social en la Universidad de Lima con eventos, formación y una comunidad estudiantil activa.',
   keywords: [
+    'Lead At ULima',
     'Lead at Ulima',
-    'Lead @ Ulima',
     'Lead Ulima',
     'Universidad de Lima',
     'liderazgo estudiantil',
@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     'comunidad estudiantil',
     'emprendimiento',
   ],
-  applicationName: 'Lead @ Ulima',
+  applicationName: 'Lead At ULima',
   icons: {
     icon: '/logo.svg',
     shortcut: '/favicon.svg',
     apple: '/logo.svg',
   },
   openGraph: {
-    title: 'Lead @ Ulima',
+    title: 'Lead At ULima',
     description:
       'Comunidad universitaria que forma líderes con propósito, excelencia e impacto.',
     type: 'website',
@@ -40,13 +40,13 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/logo.svg',
-        alt: 'Logo de Lead @ Ulima',
+        alt: 'Logo de Lead At ULima',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Lead @ Ulima',
+    title: 'Lead At ULima',
     description:
       'Comunidad universitaria que forma líderes con propósito, excelencia e impacto.',
     images: ['/logo.svg'],

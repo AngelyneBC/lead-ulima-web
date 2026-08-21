@@ -16,16 +16,16 @@ import {
 
 const fallbackFaqs = [
   {
-    q: '¿Como puedo unirme a LEAD?',
-    a: 'Puedes postular a traves del formulario de postulacion en nuestra pagina principal durante nuestro proceso de convocatoria.',
+    q: '¿Cómo puedo unirme a LEAD?',
+    a: 'Puedes postular a través del formulario de postulación en nuestra página principal durante nuestro proceso de convocatoria.',
   },
   {
-    q: '¿Cuando son las convocatorias?',
-    a: 'Realizamos convocatorias dos veces al ano: al inicio de cada semestre academico.',
+    q: '¿Cuándo son las convocatorias?',
+    a: 'Realizamos convocatorias dos veces al año: al inicio de cada semestre académico.',
   },
   {
-    q: '¿Tienen algun costo los eventos?',
-    a: 'La mayoria de eventos son gratuitos para miembros de LEAD. Algunos eventos especiales pueden tener un costo simbolico.',
+    q: '¿Tienen algún costo los eventos?',
+    a: 'La mayoría de eventos son gratuitos para miembros de LEAD. Algunos eventos especiales pueden tener un costo simbólico.',
   },
 ]
 
@@ -58,7 +58,7 @@ const socialItems = [
   },
   {
     name: 'LinkedIn',
-    handle: 'LEAD at Ulima',
+    handle: 'Lead At ULima',
     icon: <FaLinkedinIn aria-hidden="true" />,
     iconClassName: 'contact-icon--linkedin',
     url: 'https://www.linkedin.com/company/lead-at-ulimaa/posts/?feedView=all',
@@ -147,14 +147,14 @@ export default function Page() {
           }
           if (item.type.toLowerCase() === 'telefono') {
             return {
-              title: 'Telefono',
+              title: 'Teléfono',
               value: item.value,
               icon: <FaPhone aria-hidden="true" />,
               iconClassName: 'contact-icon--phone',
             }
           }
           return {
-            title: 'Ubicacion',
+            title: 'Ubicación',
             value: item.value,
             icon: <FaLocationDot aria-hidden="true" />,
             iconClassName: 'contact-icon--location',
@@ -168,13 +168,13 @@ export default function Page() {
             iconClassName: 'contact-icon--email',
           },
           {
-            title: 'Telefono',
+            title: 'Teléfono',
             value: '+51 987 654 321',
             icon: <FaPhone aria-hidden="true" />,
             iconClassName: 'contact-icon--phone',
           },
           {
-            title: 'Ubicacion',
+            title: 'Ubicación',
             value: 'Universidad de Lima, Surco, Lima',
             icon: <FaLocationDot aria-hidden="true" />,
             iconClassName: 'contact-icon--location',
@@ -217,13 +217,13 @@ export default function Page() {
   return (
     <article className="lead-page" data-node-id="12:1957">
       <PageIntro
-        title="Contactanos"
-        description="Estamos aqui para responder tus preguntas y escuchar tus ideas. Escribenos y te contactamos pronto."
+        title="Contáctanos"
+        description="Estamos aquí para responder tus preguntas y escuchar tus ideas. Escríbenos y te contactamos pronto."
       />
 
       <section className="contact-layout section-gap">
         <article className="contact-form-card">
-          <h2>Envianos un Mensaje</h2>
+          <h2>Envíanos un Mensaje</h2>
           <form onSubmit={handleSubmit}>
             <label>
               Nombre Completo
@@ -237,7 +237,7 @@ export default function Page() {
               Asunto
               <input
                 type="text"
-                placeholder="¿En que podemos ayudarte?"
+                placeholder="¿En qué podemos ayudarte?"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 required
@@ -246,7 +246,7 @@ export default function Page() {
             <label>
               Mensaje
               <textarea
-                placeholder="Escribe tu mensaje aqui..."
+                placeholder="Escribe tu mensaje aquí..."
                 rows={6}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -272,7 +272,7 @@ export default function Page() {
 
         <aside className="contact-side-stack">
           <article className="side-card">
-            <h3>Informacion de Contacto</h3>
+            <h3>Información de Contacto</h3>
             <ul className="contact-info-list">
               {contactItemsToRender.map((item) => (
                 <li key={item.title} className="contact-info-item">

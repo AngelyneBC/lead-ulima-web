@@ -43,46 +43,56 @@ export function HomeFooter() {
   )
 
   const fallbackLinks: SocialLinkItem[] = [
-    { id: 1, platform: 'Linktree', url: 'https://linktr.ee/lead.at.ulima', handle: 'Todos nuestros enlaces' },
-    { id: 2, platform: 'Instagram', url: 'https://www.instagram.com/lead.at.ulima/', handle: '@lead.at.ulima' },
-    { id: 3, platform: 'LinkedIn', url: 'https://www.linkedin.com/company/lead-at-ulimaa/posts/?feedView=all', handle: 'LEAD at Ulima' },
-    { id: 4, platform: 'TikTok', url: 'https://www.tiktok.com/@lead.at.ulima', handle: '@lead.at.ulima' },
+    { id: 1, platform: 'Instagram', url: 'https://www.instagram.com/lead.at.ulima/', handle: '@lead.at.ulima' },
+    { id: 2, platform: 'LinkedIn', url: 'https://www.linkedin.com/company/lead-at-ulimaa/posts/?feedView=all', handle: 'Lead At ULima' },
+    { id: 3, platform: 'TikTok', url: 'https://www.tiktok.com/@lead.at.ulima', handle: '@lead.at.ulima' },
+    { id: 4, platform: 'Linktree', url: 'https://linktr.ee/lead.at.ulima', handle: 'Todos nuestros enlaces' },
   ]
 
   const linksToRender = socialLinks.length > 0
-    ? socialLinks.filter((item) => ['linktree', 'instagram', 'linkedin', 'tiktok'].includes(item.platform.toLowerCase()))
+    ? socialLinks.filter((item) => ['instagram', 'linkedin', 'tiktok', 'linktree'].includes(item.platform.toLowerCase()))
     : fallbackLinks
 
   return (
     <footer className="home-footer section-gap">
-      <div className="social-links">
-        <h3>Siguenos en redes</h3>
-        {linksToRender.map((item) => {
-          const iconKey = item.platform.toLowerCase()
-          const icon = socialIconMap[iconKey as keyof typeof socialIconMap] ?? <FaGlobe aria-hidden="true" />
-
-          return (
-            <a key={item.id} href={item.url || '#'} className="social-link" target="_blank" rel="noreferrer">
-              <span className="social-icon">{icon}</span>
-              <span>{item.platform}</span>
-            </a>
-          )
-        })}
-      </div>
-
+      {/* ── CTA principal (único) ── */}
       <article className="cta-box">
         <h3>¿Listo para liderar?</h3>
         <p>
-          Unete a la proxima generacion de lideres que estan transformando el Peru
+          Únete a la próxima generación de líderes que están transformando el Perú
           desde la Universidad de Lima.
         </p>
-        <button type="button" className="light-btn">
-          Postular al capitulo
-        </button>
+        <a href="/contacto" className="light-btn">
+          Postular al capítulo
+        </a>
+
+        {/* Redes sociales en horizontal, dentro del CTA */}
+        <div className="social-links-row">
+          <p className="social-label">SÍGUENOS EN REDES</p>
+          <div className="social-links-inline">
+            {linksToRender.map((item) => {
+              const iconKey = item.platform.toLowerCase()
+              const icon = socialIconMap[iconKey as keyof typeof socialIconMap] ?? <FaGlobe aria-hidden="true" />
+              return (
+                <a
+                  key={item.id}
+                  href={item.url || '#'}
+                  className="social-link-pill"
+                  target="_blank"
+                  rel="noreferrer"
+                  title={item.handle || item.platform}
+                >
+                  <span className="social-icon">{icon}</span>
+                  <span>{item.platform}</span>
+                </a>
+              )
+            })}
+          </div>
+        </div>
       </article>
 
       <div className="footer-bottom">
-        <p>© 2026 Lead @ Ulima. Todos los derechos reservados.</p>
+        <p>© 2026 Lead At ULima. Todos los derechos reservados.</p>
         <p>Organización estudiantil de la Universidad de Lima</p>
       </div>
     </footer>

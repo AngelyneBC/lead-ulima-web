@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { FaRocket, FaTowerObservation, FaAward, FaGraduationCap } from 'react-icons/fa6'
+
 import { HomeFooter } from '@/components/home/HomeFooter'
-import { HomeTeamCard } from '@/components/home/HomeTeamCard'
 import { SectionHeading } from '@/components/SectionHeading'
 
 const homeAssets = {
@@ -31,21 +31,8 @@ type DbPillar = {
   description: string
 }
 
-type Integrante = {
-  id: number
-  area_id: number
-  puesto_id: number
-  nombres: string
-  apellido: string
-  linkedin_url?: string | null
-  foto_url?: string | null
-  area_nombre?: string | null
-  puesto_nombre?: string | null
-}
-
 export default function Page() {
   const [activeMissionTab, setActiveMissionTab] = useState<'mission' | 'vision'>('mission')
-  const [integrantes, setIntegrantes] = useState<Integrante[]>([])
   const [pillars, setPillars] = useState<DbPillar[]>([])
   const [activePillarIndex, setActivePillarIndex] = useState(0)
 
@@ -61,17 +48,6 @@ export default function Page() {
     return () => { active = false }
   }, [])
 
-  // Fetch integrantes desde NeonDB
-  useEffect(() => {
-    let active = true
-    fetch('/api/public/integrantes')
-      .then((res) => (res.ok ? res.json() : []))
-      .then((data) => {
-        if (active && Array.isArray(data)) setIntegrantes(data)
-      })
-      .catch(() => { if (active) setIntegrantes([]) })
-    return () => { active = false }
-  }, [])
 
   const carouselPillars = pillars.map((p, i) => ({
     icon: PILLAR_ICONS[i % PILLAR_ICONS.length],
@@ -82,14 +58,6 @@ export default function Page() {
 
   const activePillar = carouselPillars[activePillarIndex]
 
-  const teamToRender = integrantes.map((m) => ({
-    id: m.id,
-    name: `${m.nombres} ${m.apellido}`.trim(),
-    role: m.puesto_nombre === 'Dirección' ? m.area_nombre || m.puesto_nombre : `${m.puesto_nombre} de ${m.area_nombre}`,
-    meta: m.area_nombre || '',
-    profileUrl: m.linkedin_url || undefined,
-    imageUrl: m.foto_url || undefined,
-  }))
 
   const goToPrevPillar = () => {
     if (carouselPillars.length === 0) return
@@ -202,46 +170,6 @@ export default function Page() {
         </article>
       </section>
 
-      {/* LEAD EN ACCIÓN */}
-      <section className="section-gap">
-        <SectionHeading
-          title="Lead @ Ulima en Acción"
-          description="Descubre cómo transformamos ideas en impacto real a través de eventos, talleres y proyectos que empoderan a nuestra comunidad estudiantil."
-        >
-          <div className="tab-row section-tabs">
-            <span className="chip chip-solid">Eventos 2026</span>
-            <span className="chip chip-ghost">Proyectos de impacto</span>
-          </div>
-        </SectionHeading>
-        <div className="action-grid">
-          <article className="action-main">
-            <img src={homeAssets.talleres} alt="Talleres de innovación" />
-            <div className="action-main-copy">
-              <span className="action-label">DESTACADO</span>
-              <h3>Talleres de Innovación 2026</h3>
-              <p>
-                Aprendiendo nuevas metodologías de liderazgo y design thinking para
-                resolver problemas reales del campus.
-              </p>
-            </div>
-          </article>
-          <article className="action-side">
-            <img src={homeAssets.networking} alt="Networking Lead" />
-            <div className="action-side-copy">
-              <h3>Networking Sessions</h3>
-              <p>Conexiones profesionales</p>
-            </div>
-          </article>
-          <article className="action-side">
-            <img src={homeAssets.impacto} alt="Proyectos de impacto" />
-            <div className="action-side-copy">
-              <h3>Proyectos de Impacto</h3>
-              <p>Transformando comunidades</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
       {/* NUESTROS PILARES (FORMATO CAROUSEL IMAGEN 2) POSTERIOR A LEAD EN ACCIÓN */}
       {carouselPillars.length > 0 && activePillar && (
         <section className="section-gap pillars-preview">
@@ -280,16 +208,43 @@ export default function Page() {
         </section>
       )}
 
-      {/* NUESTRO EQUIPO */}
+      {/* LEAD EN ACCIÓN */}
       <section className="section-gap">
         <SectionHeading
-          title="Nuestro Equipo"
-          description="Las mentes detrás de la visión de Lead @ Ulima."
-        />
-        <div className="team-preview-grid">
-          {teamToRender.map((member) => (
-            <HomeTeamCard key={`${member.name}-${member.role}`} {...member} />
-          ))}
+          title="Lead At ULima en Acción"
+          description="Descubre cómo transformamos ideas en impacto real a través de eventos, talleres y proyectos que empoderan a nuestra comunidad estudiantil."
+        >
+          <div className="tab-row section-tabs">
+            <span className="chip chip-solid">Eventos 2026</span>
+            <span className="chip chip-ghost">Proyectos de impacto</span>
+          </div>
+        </SectionHeading>
+        <div className="action-grid">
+          <article className="action-main">
+            <img src={homeAssets.talleres} alt="Talleres de innovación" />
+            <div className="action-main-copy">
+              <span className="action-label">DESTACADO</span>
+              <h3>Talleres de Innovación 2026</h3>
+              <p>
+                Aprendiendo nuevas metodologías de liderazgo y design thinking para
+                resolver problemas reales del campus.
+              </p>
+            </div>
+          </article>
+          <article className="action-side">
+            <img src={homeAssets.networking} alt="Networking Lead" />
+            <div className="action-side-copy">
+              <h3>Networking Sessions</h3>
+              <p>Conexiones profesionales</p>
+            </div>
+          </article>
+          <article className="action-side">
+            <img src={homeAssets.impacto} alt="Proyectos de impacto" />
+            <div className="action-side-copy">
+              <h3>Proyectos de Impacto</h3>
+              <p>Transformando comunidades</p>
+            </div>
+          </article>
         </div>
       </section>
 

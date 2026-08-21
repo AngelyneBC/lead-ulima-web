@@ -1,6 +1,11 @@
 {
   "/api/public/social-links/route": "app/api/public/social-links/route.js",
   "/api/public/pillars/route": "app/api/public/pillars/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
   "/api/public/integrantes/route": "app/api/public/integrantes/route.js",
-  "/page": "app/page.js"
+  "/eventos/page": "app/eventos/page.js",
+  "/page": "app/page.js",
+  "/contacto/page": "app/contacto/page.js",
+  "/nosotros/page": "app/nosotros/page.js",
+  "/pilares/page": "app/pilares/page.js"
 }

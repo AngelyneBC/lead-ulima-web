@@ -142,7 +142,7 @@ export default function Page() {
                 <span className="pillar-label">{pilar.label}</span>
                 <h2>{pilar.title}</h2>
                 <p>{pilar.description}</p>
-                <h3>Areas de Desarrollo</h3>
+                <h3>Áreas de Desarrollo</h3>
                 <ul className="pillar-list">
                   {pilar.bullets.map((bullet, bulletIndex) => (
                     <li key={`${pilar.title}-${bullet}-${bulletIndex}`}>{bullet}</li>
@@ -156,17 +156,6 @@ export default function Page() {
           ))}
         </section>
       )}
-
-      <section className="section-card cta-inline pilares-cta">
-        <h2>¿Listo para Desarrollarte?</h2>
-        <p>
-          Únete a Lead @ Ulima y comienza tu transformación en un líder emprendedor
-          integral.
-        </p>
-        <button type="button" className="primary-btn">
-          Postular ahora
-        </button>
-      </section>
 
       <HomeFooter />
     </article>

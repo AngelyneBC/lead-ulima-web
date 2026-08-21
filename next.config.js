@@ -4,7 +4,7 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
-  serverExternalPackages: ['pg'],
+  serverExternalPackages: ['pg', 'ical.js'],
 };
 
 export default nextConfig;
