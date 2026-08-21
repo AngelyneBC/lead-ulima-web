@@ -1,6 +1,6 @@
 "use client"
 
-import { FormEvent, useEffect, useMemo, useState } from 'react'
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react'
 
 type EntityKey =
   | 'team-members'
@@ -195,16 +195,16 @@ export default function AdminPage() {
 
   const config = entityConfig[active]
 
-  const resetForm = () => {
+  const resetForm = useCallback(() => {
     const next: AdminRecord = {}
     for (const field of config.fields) {
       next[field.name] = field.type === 'checkbox' ? false : field.type === 'number' ? 0 : ''
     }
     setForm(next)
     setEditingId(null)
-  }
+  }, [config.fields])
 
-  const loadEntity = async (entity: EntityKey) => {
+  const loadEntity = useCallback(async (entity: EntityKey) => {
     const entityCfg = entityConfig[entity]
     const isProtected = entityCfg.publicPath.startsWith('/api/admin/')
 
@@ -226,7 +226,7 @@ export default function AdminPage() {
 
     const data = await response.json()
     setItems((prev) => ({ ...prev, [entity]: Array.isArray(data) ? data : [] }))
-  }
+  }, [accessKey])
 
   useEffect(() => {
     const stored = typeof window !== 'undefined' ? localStorage.getItem('admin_access_key') : null
@@ -243,11 +243,11 @@ export default function AdminPage() {
     loadEntity(active)
       .catch((e: unknown) => setError(e instanceof Error ? e.message : 'No se pudo cargar la data del modulo.'))
       .finally(() => setLoading(false))
-  }, [active, authenticated, accessKey])
+  }, [active, authenticated, loadEntity])
 
   useEffect(() => {
     resetForm()
-  }, [active])
+  }, [resetForm])
 
   const doLogin = (event: FormEvent) => {
     event.preventDefault()

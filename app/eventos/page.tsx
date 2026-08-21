@@ -131,7 +131,6 @@ export default function Page() {
           <article className="event-card" key={event.id}>
             <div className="event-image">
               {event.coverImage ? (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={event.coverImage}
                   alt={event.title}
