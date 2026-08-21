@@ -263,6 +263,20 @@ export default function Page() {
                 {sendStatus}
               </div>
             ) : null}
+
+            {/* MASCOTA CONTACTO - CARTA DE INVITACIÓN (PET 2) UBICADA DEBAJO DEL BOTÓN */}
+            <div className="contact-pet-footer-badge" aria-hidden="true">
+              <div className="contact-pet-pop-wrapper">
+                <img
+                  src="/assets/pet/pet2.png"
+                  alt="Mascota LEAD con carta de invitación"
+                  className="contact-pet-img"
+                />
+                <div className="contact-pet-speech-bubble">
+                  <span>¡Escríbenos, te leemos! ✉️</span>
+                </div>
+              </div>
+            </div>
           </form>
         </article>
 

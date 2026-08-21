@@ -1,6 +1,7 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import { SiteShell } from '@/components/SiteShell'
+import { CustomCursor } from '@/components/CustomCursor'
 import '@/styles/index.css'
 import '@/styles/App.css'
 import '@/styles/Admin.css'
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
       <body>
+        <CustomCursor />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

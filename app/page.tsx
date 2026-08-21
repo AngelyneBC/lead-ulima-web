@@ -5,6 +5,8 @@ import { FaRocket, FaTowerObservation, FaAward, FaGraduationCap } from 'react-ic
 
 import { HomeFooter } from '@/components/home/HomeFooter'
 import { SectionHeading } from '@/components/SectionHeading'
+import { HeroLeadTitle } from '@/components/HeroLeadTitle'
+import { ScrollReveal } from '@/components/ScrollReveal'
 
 const homeAssets = {
   member1: '/assets/figma/user1.png',
@@ -43,6 +45,15 @@ export default function Page() {
   const [pillars, setPillars] = useState<DbPillar[]>([])
   const [activePillarIndex, setActivePillarIndex] = useState(0)
   const [alianzas, setAlianzas] = useState<DbAlianza[]>([])
+  const [scrollY, setScrollY] = useState(0)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY)
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   // Fetch pilares y alianzas desde NeonDB
   useEffect(() => {
@@ -95,7 +106,7 @@ export default function Page() {
         </div>
         <div className="hero-content">
           <p className="kicker hero-kicker-cyan">CAPÍTULO ESTUDIANTIL</p>
-          <h1 className="hero-lead-title">LEAD</h1>
+          <HeroLeadTitle text="LEAD" />
           <p className="subtitle hero-subtitle">
             Empoderando futuros líderes
           </p>
@@ -119,199 +130,226 @@ export default function Page() {
             <span className="member-holo-tag">+50 miembros activos</span>
           </div>
         </div>
+
+        {/* MASCOTA HERO - EFECTO ESCONDITE (PET 1) */}
+        <div
+          className="hero-pet-hideout"
+          style={{
+            transform: `translateY(${Math.min(scrollY * 0.45, 180)}px) rotate(${Math.min(scrollY * 0.03, 10)}deg)`,
+            opacity: Math.max(1 - scrollY / 650, 0),
+          }}
+          aria-hidden="true"
+        >
+          <img
+            src="/assets/pet/pet1.png"
+            alt="Mascota LEAD con casco espacial"
+            className="hero-pet-img"
+          />
+        </div>
       </section>
 
       {/* NUESTROS VALORES & INFINITE TICKER MARQUEE BAND */}
-      <section className="section-gap values-section-wrap" aria-label="Nuestros Valores">
-        <div className="marquee-ticker-container">
-          <div className="marquee-ticker-track">
-            {[...Array(4)].map((_, loopIdx) => (
-              <div key={loopIdx} className="marquee-ticker-group">
-                {marqueeWords.map((word) => (
-                  <div key={`${loopIdx}-${word}`} className="marquee-ticker-unit">
-                    <span className="marquee-word">{word}</span>
-                    <span className="marquee-sparkle">✦</span>
-                  </div>
-                ))}
-              </div>
-            ))}
+      <ScrollReveal>
+        <section className="section-gap values-section-wrap" aria-label="Nuestros Valores">
+          <div className="marquee-ticker-container">
+            <div className="marquee-ticker-track">
+              {[...Array(4)].map((_, loopIdx) => (
+                <div key={loopIdx} className="marquee-ticker-group">
+                  {marqueeWords.map((word) => (
+                    <div key={`${loopIdx}-${word}`} className="marquee-ticker-unit">
+                      <span className="marquee-word">{word}</span>
+                      <span className="marquee-sparkle">✦</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* MISSION & VISION */}
-      <section className="mission-grid section-gap">
-        <article className="panel-card">
-          <div className="tab-row">
-            <button
-              type="button"
-              className={`chip ${activeMissionTab === 'mission' ? 'chip-solid' : 'chip-ghost'}`}
-              onClick={() => setActiveMissionTab('mission')}
-              aria-pressed={activeMissionTab === 'mission'}
-            >
-              Misión
-            </button>
-            <button
-              type="button"
-              className={`chip ${activeMissionTab === 'vision' ? 'chip-solid' : 'chip-ghost'}`}
-              onClick={() => setActiveMissionTab('vision')}
-              aria-pressed={activeMissionTab === 'vision'}
-            >
-              Visión
-            </button>
-          </div>
-          {activeMissionTab === 'mission' ? (
-            <>
-              <h2>Nuestra Misión</h2>
-              <p>
-                Crear oportunidades de aprendizaje, mediante mentoría, desarrollo de habilidades y experiencias prácticas para asegurar el éxito en entornos globales y STEM.
-              </p>
-              <blockquote>
-                Buscamos desarrollar estudiantes capaces de generar cambios positivos y liderar con ética.
-              </blockquote>
-            </>
-          ) : (
-            <>
-              <h2>Nuestra Visión</h2>
-              <p>
-                Crear un espacio donde todo estudiante de cualquier carrera cuente con el apoyo para aprender del mundo de la tecnología, definir un perfil de liderazgo y construir un futuro mejor.
-              </p>
-            </>
-          )}
-        </article>
-        <article className="media-card">
-          <img src={homeAssets.excelencia} alt="Excelencia e innovación" />
-          <div className="media-caption">
-            <span>Enfoque</span>
-            <p>Excelencia &amp; Innovación</p>
-          </div>
-        </article>
-      </section>
+      <ScrollReveal delayMs={100}>
+        <section className="mission-grid section-gap">
+          <article className="panel-card">
+            <div className="tab-row">
+              <button
+                type="button"
+                className={`chip ${activeMissionTab === 'mission' ? 'chip-solid' : 'chip-ghost'}`}
+                onClick={() => setActiveMissionTab('mission')}
+                aria-pressed={activeMissionTab === 'mission'}
+              >
+                Misión
+              </button>
+              <button
+                type="button"
+                className={`chip ${activeMissionTab === 'vision' ? 'chip-solid' : 'chip-ghost'}`}
+                onClick={() => setActiveMissionTab('vision')}
+                aria-pressed={activeMissionTab === 'vision'}
+              >
+                Visión
+              </button>
+            </div>
+            {activeMissionTab === 'mission' ? (
+              <>
+                <h2>Nuestra Misión</h2>
+                <p>
+                  Crear oportunidades de aprendizaje, mediante mentoría, desarrollo de habilidades y experiencias prácticas para asegurar el éxito en entornos globales y STEM.
+                </p>
+                <blockquote>
+                  Buscamos desarrollar estudiantes capaces de generar cambios positivos y liderar con ética.
+                </blockquote>
+              </>
+            ) : (
+              <>
+                <h2>Nuestra Visión</h2>
+                <p>
+                  Crear un espacio donde todo estudiante de cualquier carrera cuente con el apoyo para aprender del mundo de la tecnología, definir un perfil de liderazgo y construir un futuro mejor.
+                </p>
+              </>
+            )}
+          </article>
+          <article className="media-card">
+            <img src={homeAssets.excelencia} alt="Excelencia e innovación" />
+            <div className="media-caption">
+              <span>Enfoque</span>
+              <p>Excelencia &amp; Innovación</p>
+            </div>
+          </article>
+        </section>
+      </ScrollReveal>
 
       {/* NUESTROS PILARES (FORMATO CAROUSEL IMAGEN 2) POSTERIOR A LEAD EN ACCIÓN */}
       {carouselPillars.length > 0 && activePillar && (
-        <section className="section-gap pillars-preview">
-          <SectionHeading
-            title="Nuestros Pilares"
-            description="Las dimensiones que transforman estudiantes en líderes"
-            center
-          />
-          <div className="pillar-slider-wrap">
-            <button type="button" className="pillar-nav pillar-nav-prev" aria-label="Anterior" onClick={goToPrevPillar}>
-              ‹
-            </button>
-            <article className="pillar-carousel-card">
-              <div className="pillar-carousel-icon-box">
-                {activePillar.icon}
-              </div>
-              <h3 className="pillar-carousel-title">{activePillar.title}</h3>
-              <p className="pillar-carousel-desc">{activePillar.description}</p>
-            </article>
-            <button type="button" className="pillar-nav pillar-nav-next" aria-label="Siguiente" onClick={goToNextPillar}>
-              ›
-            </button>
-          </div>
-          <div className="pillar-dots" aria-label="Selección de pilares">
-            {carouselPillars.map((pillar, index) => (
-              <button
-                key={pillar.id}
-                type="button"
-                className={index === activePillarIndex ? 'is-active' : undefined}
-                aria-label={`Ir al pilar ${index + 1}`}
-                aria-pressed={index === activePillarIndex}
-                onClick={() => setActivePillarIndex(index)}
-              />
-            ))}
-          </div>
-        </section>
+        <ScrollReveal delayMs={100}>
+          <section className="section-gap pillars-preview">
+            <SectionHeading
+              title="Nuestros Pilares"
+              description="Las dimensiones que transforman estudiantes en líderes"
+              center
+            />
+            <div className="pillar-slider-wrap">
+              <button type="button" className="pillar-nav pillar-nav-prev" aria-label="Anterior" onClick={goToPrevPillar}>
+                ‹
+              </button>
+              <article className="pillar-carousel-card">
+                <div className="pillar-carousel-icon-box">
+                  {activePillar.icon}
+                </div>
+                <h3 className="pillar-carousel-title">{activePillar.title}</h3>
+                <p className="pillar-carousel-desc">{activePillar.description}</p>
+              </article>
+              <button type="button" className="pillar-nav pillar-nav-next" aria-label="Siguiente" onClick={goToNextPillar}>
+                ›
+              </button>
+            </div>
+            <div className="pillar-dots" aria-label="Selección de pilares">
+              {carouselPillars.map((pillar, index) => (
+                <button
+                  key={pillar.id}
+                  type="button"
+                  className={index === activePillarIndex ? 'is-active' : undefined}
+                  aria-label={`Ir al pilar ${index + 1}`}
+                  aria-pressed={index === activePillarIndex}
+                  onClick={() => setActivePillarIndex(index)}
+                />
+              ))}
+            </div>
+          </section>
+        </ScrollReveal>
       )}
 
       {/* LEAD EN ACCIÓN */}
-      <section className="section-gap">
-        <SectionHeading
-          title="Lead At ULima en Acción"
-          description="El espacio donde el liderazgo estudiantil cobra vida. Impulsamos tu participación con herramientas de alto nivel, aprendizaje práctico y proyectos con propósito real."
-        >
-          <div className="tab-row section-tabs">
-            <button
-              type="button"
-              className={`chip ${activeActionTab === 'events' ? 'chip-solid' : 'chip-ghost'}`}
-              onClick={() => setActiveActionTab('events')}
-              aria-pressed={activeActionTab === 'events'}
-            >
-              Eventos 2026
-            </button>
-
+      <ScrollReveal delayMs={100}>
+        <section className="section-gap">
+          <SectionHeading
+            title="Lead At ULima en Acción"
+            description="El espacio donde el liderazgo estudiantil cobra vida. Impulsamos tu participación con herramientas de alto nivel, aprendizaje práctico y proyectos con propósito real."
+          >
+            <div className="tab-row section-tabs">
+              <button
+                type="button"
+                className={`chip ${activeActionTab === 'events' ? 'chip-solid' : 'chip-ghost'}`}
+                onClick={() => setActiveActionTab('events')}
+                aria-pressed={activeActionTab === 'events'}
+              >
+                Eventos 2026
+              </button>
+            </div>
+          </SectionHeading>
+          <div className="action-grid">
+            <article className="action-main">
+              <img src={homeAssets.talleres} alt="Talleres de innovación" />
+              <div className="action-main-copy">
+                <span className="action-label">DESTACADO</span>
+                <h3>Talleres Inovadores</h3>
+                <p>
+                  Desarrolla tu potencial de liderazgo y aprende a resolver problemas reales dentro y fuera del campus.
+                </p>
+              </div>
+            </article>
+            <article className="action-side">
+              <img src={homeAssets.networking} alt="Networking Lead" />
+              <div className="action-side-copy">
+                <h3>Networking Sessions</h3>
+                <p>Conecta con líderes para impulsar tu futuro profesional.</p>
+              </div>
+            </article>
+            <article className="action-side">
+              <img src={homeAssets.impacto} alt="Proyectos de impacto" />
+              <div className="action-side-copy">
+                <h3>Proyectos de Impacto</h3>
+                <p>Lidera iniciativas que generan un cambio real.</p>
+              </div>
+            </article>
           </div>
-        </SectionHeading>
-        <div className="action-grid">
-          <article className="action-main">
-            <img src={homeAssets.talleres} alt="Talleres de innovación" />
-            <div className="action-main-copy">
-              <span className="action-label">DESTACADO</span>
-              <h3>Talleres Inovadores</h3>
-              <p>
-                Desarrolla tu potencial de liderazgo y aprende a resolver problemas reales dentro y fuera del campus.
-              </p>
-            </div>
-          </article>
-          <article className="action-side">
-            <img src={homeAssets.networking} alt="Networking Lead" />
-            <div className="action-side-copy">
-              <h3>Networking Sessions</h3>
-              <p>Conecta con líderes para impulsar tu futuro profesional.</p>
-            </div>
-          </article>
-          <article className="action-side">
-            <img src={homeAssets.impacto} alt="Proyectos de impacto" />
-            <div className="action-side-copy">
-              <h3>Proyectos de Impacto</h3>
-              <p>Lidera iniciativas que generan un cambio real.</p>
-            </div>
-          </article>
-        </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* ALIANZAS ESTRATÉGICAS */}
       {alianzas.length > 0 && (
-        <section className="section-gap alianzas-section">
-          <SectionHeading
-            title="Alianzas Estratégicas"
-            description="Organizaciones y comunidades aliadas que impulsan el crecimiento y desarrollo de nuestros líderes."
-            center
-          />
-          <div className="alianzas-grid">
-            {alianzas.map((alianza) => (
-              <div key={alianza.id} className="alianza-card" title={alianza.title}>
-                {alianza.img ? (
-                  <img
-                    src={alianza.img}
-                    alt={alianza.title}
-                    className="alianza-img"
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      // Fallback si la URL externa está bloqueada o expira
-                      const target = e.currentTarget
-                      target.style.display = 'none'
-                      if (target.nextElementSibling) {
-                        (target.nextElementSibling as HTMLElement).style.display = 'block'
-                      }
-                    }}
-                  />
-                ) : null}
-                <span
-                  className="alianza-placeholder-text"
-                  style={{ display: alianza.img ? 'none' : 'block' }}
-                >
-                  {alianza.title}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
+        <ScrollReveal delayMs={100}>
+          <section className="section-gap alianzas-section">
+            <SectionHeading
+              title="Alianzas Estratégicas"
+              description="Organizaciones y comunidades aliadas que impulsan el crecimiento y desarrollo de nuestros líderes."
+              center
+            />
+            <div className="alianzas-grid">
+              {alianzas.map((alianza) => (
+                <div key={alianza.id} className="alianza-card" title={alianza.title}>
+                  {alianza.img ? (
+                    <img
+                      src={alianza.img}
+                      alt={alianza.title}
+                      className="alianza-img"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        // Fallback si la URL externa está bloqueada o expira
+                        const target = e.currentTarget
+                        target.style.display = 'none'
+                        if (target.nextElementSibling) {
+                          (target.nextElementSibling as HTMLElement).style.display = 'block'
+                        }
+                      }}
+                    />
+                  ) : null}
+                  <span
+                    className="alianza-placeholder-text"
+                    style={{ display: alianza.img ? 'none' : 'block' }}
+                  >
+                    {alianza.title}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+        </ScrollReveal>
       )}
 
-      <HomeFooter />
+      <ScrollReveal delayMs={100}>
+        <HomeFooter />
+      </ScrollReveal>
     </article>
   )
 }

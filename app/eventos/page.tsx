@@ -82,7 +82,17 @@ export default function Page() {
       <PageIntro
         title="Nuestros Eventos"
         description="Experiencias transformadoras que desarrollan líderes."
+        className="events-page-intro"
       >
+        {/* MASCOTA EVENTOS - FESTIVA CON LENTES Y DADO LEAD (PET 3) */}
+        <div className="event-pet-badge" aria-hidden="true" title="¡Vamos con todo a los eventos LEAD!">
+          <img
+            src="/assets/pet/pet3.png"
+            alt="Mascota festiva con lentes y dado LEAD"
+            className="event-pet-img"
+          />
+        </div>
+
         <div className="filter-row">
           <button
             className={`filter-btn ${filter === 'ALL' ? 'is-active' : ''}`}

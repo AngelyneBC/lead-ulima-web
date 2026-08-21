@@ -59,8 +59,7 @@ export function HomeFooter() {
       <article className="cta-box">
         <h3>¿Listo para liderar?</h3>
         <p>
-          Únete a la próxima generación de líderes que están transformando el Perú
-          desfdoil.
+          Únete a la próxima generación de líderes que están transformando el Perú.
         </p>
         <a href="/contacto" className="light-btn">
           Postular al capítulo
