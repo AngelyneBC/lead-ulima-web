@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s | Lead At ULima',
   },
   description:
-    'Lead At ULima impulsa liderazgo, innovación e impacto social en la Universidad de Lima con eventos, formación y una comunidad estudiantil activa.',
+    'Lead At ULima impulsa liderazgo, innovación e impacto social con eventos, formación y una comunidad estudiantil activa.',
   keywords: [
     'Lead At ULima',
     'Lead at Ulima',

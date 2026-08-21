@@ -13,7 +13,9 @@ const LUMA_ICS_URL =
   'https://api.luma.com/ics/get?entity=calendar&id=cal-d7uAiHEeC12fm6I'
 
 /**
- * Fetches the og:image cover from a Luma event page.
+ * Fetches the clean event cover image (gallery artwork) from a Luma event page.
+ * Prioritizes event.cover_url (clean artwork without text/RSVP watermarks)
+ * and falls back to og:image meta tag if needed.
  * Cached for 1 hour alongside the rest of the feed.
  */
 async function fetchLumaCoverImage(eventUrl: string): Promise<string | null> {
@@ -24,7 +26,24 @@ async function fetchLumaCoverImage(eventUrl: string): Promise<string | null> {
     })
     if (!res.ok) return null
     const html = await res.text()
-    // Try both attribute orderings of the og:image meta tag
+
+    // 1. Try extracting clean event artwork from __NEXT_DATA__
+    const nextDataMatch = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)
+    if (nextDataMatch) {
+      try {
+        const json = JSON.parse(nextDataMatch[1])
+        const rawCover =
+          json.props?.pageProps?.initialData?.data?.event?.cover_url ??
+          json.props?.pageProps?.initialData?.event?.cover_url
+        if (typeof rawCover === 'string' && rawCover.startsWith('http')) {
+          return rawCover
+        }
+      } catch {
+        // continue to meta fallback
+      }
+    }
+
+    // 2. Fallback to og:image meta tag
     const match =
       html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i) ??
       html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i)

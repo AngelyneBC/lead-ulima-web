@@ -2,13 +2,12 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { PageIntro } from '@/components/PageIntro'
-import { FaArrowRight, FaCalendarDays, FaClock, FaLocationDot } from 'react-icons/fa6'
+import { FaArrowRight, FaCalendarDays, FaLocationDot } from 'react-icons/fa6'
 import { HomeFooter } from '@/components/home/HomeFooter'
 
 type LumaEvent = {
   id: string
   title: string
-  description?: string | null
   location?: string | null
   date?: string | null
   url?: string | null
@@ -58,11 +57,11 @@ export default function Page() {
         status: isUpcoming ? ('PROXIMO' as const) : ('REALIZADO' as const),
         dateText: event.date
           ? new Date(event.date).toLocaleDateString('es-PE', {
-              weekday: 'long',
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          })
           : 'Fecha por confirmar',
       }
     })
@@ -136,52 +135,29 @@ export default function Page() {
                 <img
                   src={event.coverImage}
                   alt={event.title}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  className="event-image-cover"
                 />
               ) : (
-                // Gradient placeholder when no cover image is available
-                <div
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    background:
-                      event.status === 'PROXIMO'
-                        ? 'linear-gradient(135deg, #1a0533 0%, #3d0d6b 50%, #1e0847 100%)'
-                        : 'linear-gradient(135deg, #0a0f2e 0%, #1a1f4b 100%)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <span style={{ fontSize: '3rem', opacity: 0.3 }}>🗓️</span>
+                <div className="event-image-placeholder">
+                  <span style={{ fontSize: '3rem', opacity: 0.35 }}>🗓️</span>
                 </div>
               )}
               <span className={`badge ${event.status === 'PROXIMO' ? 'upcoming' : 'done'}`}>
                 {event.status === 'PROXIMO' ? 'PRÓXIMO' : 'REALIZADO'}
               </span>
-              <span className="event-type">Lead At ULima</span>
             </div>
+
             <div className="event-content">
               <h3>{event.title}</h3>
-              <p>
-                {event.description
-                  ? event.description.length > 160
-                    ? event.description.slice(0, 157) + '…'
-                    : event.description
-                  : 'Próximamente compartiremos más detalles de este evento.'}
-              </p>
+
               <ul className="event-meta-list">
                 <li>
                   <FaCalendarDays aria-hidden="true" />
                   <span>{event.dateText}</span>
                 </li>
                 <li>
-                  <FaClock aria-hidden="true" />
-                  <span>{event.status === 'PROXIMO' ? 'Próximo' : 'Realizado'}</span>
-                </li>
-                <li>
                   <FaLocationDot aria-hidden="true" />
-                  <span>{event.location || 'Ubicación por confirmar'}</span>
+                  <span>{event.location || 'Universidad de Lima'}</span>
                 </li>
               </ul>
               {event.url ? (
