@@ -1,3 +1,10 @@
 {
-  "/eventos/page": "app/eventos/page.js"
+  "/api/public/social-links/route": "app/api/public/social-links/route.js",
+  "/api/public/pillars/route": "app/api/public/pillars/route.js",
+  "/api/public/alianzas/route": "app/api/public/alianzas/route.js",
+  "/api/public/faqs/route": "app/api/public/faqs/route.js",
+  "/api/public/contact-info/route": "app/api/public/contact-info/route.js",
+  "/api/public/contact-messages/route": "app/api/public/contact-messages/route.js",
+  "/page": "app/page.js",
+  "/contacto/page": "app/contacto/page.js"
 }

@@ -22,11 +22,7 @@ const fallbackFaqs = [
   {
     q: '¿Cuándo son las convocatorias?',
     a: 'Realizamos convocatorias dos veces al año: al inicio de cada semestre académico.',
-  },
-  {
-    q: '¿Tienen algún costo los eventos?',
-    a: 'La mayoría de eventos son gratuitos para miembros de LEAD. Algunos eventos especiales pueden tener un costo simbólico.',
-  },
+  }
 ]
 
 type ContactInfoItem = {
@@ -137,49 +133,49 @@ export default function Page() {
   const contactItemsToRender =
     contactInfo.length > 0
       ? contactInfo.map((item) => {
-          if (item.type.toLowerCase() === 'email') {
-            return {
-              title: 'Email',
-              value: item.value,
-              icon: <FaEnvelope aria-hidden="true" />,
-              iconClassName: 'contact-icon--email',
-            }
-          }
-          if (item.type.toLowerCase() === 'telefono') {
-            return {
-              title: 'Teléfono',
-              value: item.value,
-              icon: <FaPhone aria-hidden="true" />,
-              iconClassName: 'contact-icon--phone',
-            }
-          }
+        if (item.type.toLowerCase() === 'email') {
           return {
-            title: 'Ubicación',
-            value: item.value,
-            icon: <FaLocationDot aria-hidden="true" />,
-            iconClassName: 'contact-icon--location',
-          }
-        })
-      : [
-          {
             title: 'Email',
-            value: 'lead.at.ulima@gmail.com',
+            value: item.value,
             icon: <FaEnvelope aria-hidden="true" />,
             iconClassName: 'contact-icon--email',
-          },
-          {
+          }
+        }
+        if (item.type.toLowerCase() === 'telefono') {
+          return {
             title: 'Teléfono',
-            value: '+51 987 654 321',
+            value: item.value,
             icon: <FaPhone aria-hidden="true" />,
             iconClassName: 'contact-icon--phone',
-          },
-          {
-            title: 'Ubicación',
-            value: 'Universidad de Lima, Surco, Lima',
-            icon: <FaLocationDot aria-hidden="true" />,
-            iconClassName: 'contact-icon--location',
-          },
-        ]
+          }
+        }
+        return {
+          title: 'Ubicación',
+          value: item.value,
+          icon: <FaLocationDot aria-hidden="true" />,
+          iconClassName: 'contact-icon--location',
+        }
+      })
+      : [
+        {
+          title: 'Email',
+          value: 'lead.at.ulima@gmail.com',
+          icon: <FaEnvelope aria-hidden="true" />,
+          iconClassName: 'contact-icon--email',
+        },
+        {
+          title: 'Teléfono',
+          value: '+51 987 654 321',
+          icon: <FaPhone aria-hidden="true" />,
+          iconClassName: 'contact-icon--phone',
+        },
+        {
+          title: 'Ubicación',
+          value: 'Universidad de Lima, Surco, Lima',
+          icon: <FaLocationDot aria-hidden="true" />,
+          iconClassName: 'contact-icon--location',
+        },
+      ]
 
   const faqsToRender =
     faqs.length > 0
