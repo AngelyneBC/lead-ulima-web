@@ -60,7 +60,7 @@ export function HomeFooter() {
         <h3>¿Listo para liderar?</h3>
         <p>
           Únete a la próxima generación de líderes que están transformando el Perú
-          desde la Universidad de Lima.
+          desfdoil.
         </p>
         <a href="/contacto" className="light-btn">
           Postular al capítulo
@@ -93,7 +93,7 @@ export function HomeFooter() {
 
       <div className="footer-bottom">
         <p>© 2026 Lead At ULima. Todos los derechos reservados.</p>
-        <p>Organización estudiantil de la Universidad de Lima</p>
+        <p>Organización estudiantil con el respaldo de Lead Américas</p>
       </div>
     </footer>
   )

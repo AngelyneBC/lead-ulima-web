@@ -138,10 +138,10 @@ export default function Page() {
           {pilares.map((pilar, index) => {
             const pillarImage =
               index === 0
-                ? '/assets/figma/29788245-42f1-409f-a71a-003600b6a8b7.jpg'
+                ? '/assets/figma/pilar1.png'
                 : index === 1
-                ? '/assets/figma/d4b1e0a5-16a4-4f41-ac70-ea8f09334835.jpg'
-                : '/assets/figma/4b90b3f8-e06b-4532-8b45-2fd98ac8c62f.jpg'
+                ? '/assets/figma/pilar2.png'
+                : '/assets/figma/pilar3.png'
 
             return (
               <article className={`pillar-row ${index % 2 === 1 ? 'reverse' : ''}`} key={pilar.title}>
