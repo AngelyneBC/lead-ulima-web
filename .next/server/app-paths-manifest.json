@@ -1,6 +1,4 @@
 {
-  "/api/public/social-links/route": "app/api/public/social-links/route.js",
-  "/api/luma-events/route": "app/api/luma-events/route.js",
-  "/eventos/page": "app/eventos/page.js",
-  "/page": "app/page.js"
+  "/page": "app/page.js",
+  "/eventos/page": "app/eventos/page.js"
 }
