@@ -1,5 +1,32 @@
 import { getPoolConnection } from './db';
 
+// INTEGRANTES (directiva real desde NeonDB)
+export async function getIntegrantes() {
+  const client = await getPoolConnection();
+  try {
+    const result = await client.query(`
+      SELECT
+        i.id,
+        i.area_id,
+        i.puesto_id,
+        TRIM(COALESCE(i.nombres, '')) AS nombres,
+        TRIM(COALESCE(i.apellido, '')) AS apellido,
+        i.linkedin_url,
+        i.foto_url,
+        COALESCE(a.nombre, '') AS area_nombre,
+        COALESCE(p.nombre, '') AS puesto_nombre
+      FROM integrantes i
+      LEFT JOIN areas a ON i.area_id = a.id
+      LEFT JOIN puestos p ON i.puesto_id = p.id
+      ORDER BY i.puesto_id ASC, i.area_id ASC, i.id ASC
+    `);
+    return result.rows;
+  } finally {
+    client.release();
+  }
+}
+
+
 type TeamMemberInput = {
   name?: string;
   role?: string;

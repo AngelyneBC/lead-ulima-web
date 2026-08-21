@@ -82,8 +82,8 @@ export function HomeFooter() {
       </article>
 
       <div className="footer-bottom">
-        <p>© 2026 LEAD Ulima. Todos los derechos reservados.</p>
-        <p>Organizacion estudiantil de la Universidad de Lima</p>
+        <p>© 2026 Lead @ Ulima. Todos los derechos reservados.</p>
+        <p>Organización estudiantil de la Universidad de Lima</p>
       </div>
     </footer>
   )

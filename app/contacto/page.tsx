@@ -206,7 +206,7 @@ export default function Page() {
       setEmail('')
       setSubject('')
       setMessage('')
-      setSendStatus('Mensaje enviado correctamente. Te responderemos pronto.')
+      setSendStatus('¡Mensaje enviado con éxito! Nos pondremos en contacto.')
     } catch {
       setSendStatus('No se pudo enviar el mensaje. Intenta nuevamente.')
     } finally {
@@ -253,11 +253,20 @@ export default function Page() {
                 required
               />
             </label>
+            <div className="contact-form-notice">
+              <FaEnvelope aria-hidden="true" />
+              <span>Tu mensaje será enviado a <strong>lead.at.ulima@gmail.com</strong></span>
+            </div>
+
             <button type="submit" className="primary-btn full contact-submit-btn" disabled={isSending}>
               <span>{isSending ? 'Enviando...' : 'Enviar Mensaje'}</span>
               <FaArrowRight aria-hidden="true" />
             </button>
-            {sendStatus ? <p>{sendStatus}</p> : null}
+            {sendStatus ? (
+              <div className={`contact-status-box ${sendStatus.includes('éxito') || sendStatus.includes('correctamente') ? 'is-success' : 'is-error'}`}>
+                {sendStatus}
+              </div>
+            ) : null}
           </form>
         </article>
 

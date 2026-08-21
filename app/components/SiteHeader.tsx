@@ -10,10 +10,12 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link className="brand" href="/">
-        <img src="/logo.svg" alt="Logo de Lead Ulima" />
-        <div>
-          <strong>Lead Ulima</strong>
-          <span>Capitulo Universidad de Lima</span>
+        <img src="/logo.svg" alt="Logo de Lead at Ulima" />
+        <div className="brand-text-wrap">
+          <strong className="brand-title">
+            Lead <span className="brand-at">@</span> Ulima
+          </strong>
+          <span className="brand-subtitle">Capitulo Universidad de Lima</span>
         </div>
       </Link>
 

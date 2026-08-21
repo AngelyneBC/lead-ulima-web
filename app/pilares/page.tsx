@@ -160,7 +160,7 @@ export default function Page() {
       <section className="section-card cta-inline pilares-cta">
         <h2>¿Listo para Desarrollarte?</h2>
         <p>
-          Unete a LEAD Ulima y comienza tu transformacion en un lider emprendedor
+          Únete a Lead @ Ulima y comienza tu transformación en un líder emprendedor
           integral.
         </p>
         <button type="button" className="primary-btn">

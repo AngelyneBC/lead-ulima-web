@@ -1,10 +1,9 @@
 "use client"
 
 import { useEffect, useState } from 'react'
-import { FaBoltLightning, FaHandshakeSimple, FaMedal, FaRocket, FaRegHeart } from 'react-icons/fa6'
+import { FaRocket, FaTowerObservation, FaAward, FaGraduationCap } from 'react-icons/fa6'
 import { HomeFooter } from '@/components/home/HomeFooter'
 import { HomeTeamCard } from '@/components/home/HomeTeamCard'
-import { HomeValueCard } from '@/components/home/HomeValueCard'
 import { SectionHeading } from '@/components/SectionHeading'
 
 const homeAssets = {
@@ -17,156 +16,144 @@ const homeAssets = {
   impacto: '/assets/figma/32de4314-3f29-4336-b0ef-924e644c0d8b.jpg',
 }
 
-const values = [
-  {
-    title: 'Liderazgo con propósito',
-    description: 'Los estudiantes desarrollan habilidades de liderazgo orientadas a generar un impacto positivo en su comunidad.',
-    footer: 'IMPACTO POSITIVO EN LA COMUNIDAD',
-    icon: <FaRocket aria-hidden="true" />,
-    tone: 'rose',
-  },
-  {
-    title: 'Excelencia',
-    description: 'Promovemos el compromiso con la calidad, el aprendizaje continuo y el desarrollo académico y profesional.',
-    footer: 'APRENDIZAJE CONTINUO Y DESARROLLO',
-    icon: <FaMedal aria-hidden="true" />,
-    tone: 'blue',
-  },
-  {
-    title: 'Empoderamiento',
-    description: 'Cada miembro reconoce su potencial y fortalece la confianza necesaria para impulsar ideas y proyectos.',
-    footer: 'CONFIANZA PARA IMPULSAR IDEAS',
-    icon: <FaBoltLightning aria-hidden="true" />,
-    tone: 'orange',
-  },
-  {
-    title: 'Colaboracion',
-    description: 'El trabajo en equipo construye proyectos sólidos, fomenta el intercambio de ideas y fortalece la comunidad.',
-    footer: 'TRABAJO EN EQUIPO Y COMUNIDAD',
-    icon: <FaHandshakeSimple aria-hidden="true" />,
-    tone: 'cyan',
-  },
-  {
-    title: 'Impacto Social',
-    description: 'Aplicamos conocimientos y liderazgo para contribuir positivamente a la sociedad de la Universidad de Lima.',
-    footer: 'CONTRIBUCIÓN A LA SOCIEDAD ULIMA',
-    icon: <FaRegHeart aria-hidden="true" />,
-    tone: 'violet',
-  },
-] as const
+const marqueeWords = ['INNOVACIÓN', 'IMPACTO', 'COMUNIDAD', 'LIDERAZGO']
 
-const fallbackTeam = [
-  { name: 'Carol Berropsi', role: 'PRESIDENTA', meta: 'Texto' },
-  { name: 'Nombre y apellido', role: 'VICEPRESIDENTE', meta: 'Texto' },
-  { name: 'Nombre y apellido', role: 'COORDINADORA DE CHIEF OF STAFF', meta: 'Texto' },
-  { name: 'Nombre y apellido', role: 'COORDINADORA DE MARKETING', meta: 'Texto' },
-  { name: 'Nombre y Apellido', role: 'COORDINADORA DE TREASURE AND FUNDRAISING', meta: 'Texto' },
+const PILLAR_ICONS = [
+  <FaRocket key="rocket" aria-hidden="true" />,
+  <FaTowerObservation key="tower" aria-hidden="true" />,
+  <FaAward key="award" aria-hidden="true" />,
+  <FaGraduationCap key="grad" aria-hidden="true" />,
 ]
 
-type TeamMember = {
+type DbPillar = {
   id: number
-  name: string
-  role: string
-  bio?: string | null
-  meta?: string | null
-  profile_url?: string | null
+  title: string
+  description: string
 }
 
-const pillars = [
-  {
-    icon: '🚀',
-    title: 'Desarrollo Profesional',
-    description: 'Formacion practica para fortalecer habilidades de liderazgo y empleabilidad.',
-  },
-  {
-    icon: '💡',
-    title: 'Innovacion',
-    description: 'Espacios para crear soluciones con metodologias agiles y pensamiento creativo.',
-  },
-  {
-    icon: '🤝',
-    title: 'Comunidad',
-    description: 'Red de estudiantes y mentores que colaboran para crecer juntos.',
-  },
-  {
-    icon: '🌍',
-    title: 'Impacto Social',
-    description: 'Proyectos con proposito que generan cambios reales dentro y fuera del campus.',
-  },
-] as const
+type Integrante = {
+  id: number
+  area_id: number
+  puesto_id: number
+  nombres: string
+  apellido: string
+  linkedin_url?: string | null
+  foto_url?: string | null
+  area_nombre?: string | null
+  puesto_nombre?: string | null
+}
 
 export default function Page() {
-  const marqueeItems = ['INNOVACION', 'IMPACTO', 'COMUNIDAD', 'LIDERAZGO', 'EMPRENDIMIENTO']
-  const [activePillarIndex, setActivePillarIndex] = useState(0)
   const [activeMissionTab, setActiveMissionTab] = useState<'mission' | 'vision'>('mission')
-  const [teamMembers, setTeamMembers] = useState<TeamMember[]>([])
-  const activePillar = pillars[activePillarIndex]
+  const [integrantes, setIntegrantes] = useState<Integrante[]>([])
+  const [pillars, setPillars] = useState<DbPillar[]>([])
+  const [activePillarIndex, setActivePillarIndex] = useState(0)
 
+  // Fetch pilares desde NeonDB
   useEffect(() => {
     let active = true
-
-    fetch('/api/public/team-members')
+    fetch('/api/public/pillars')
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
-        if (active && Array.isArray(data)) {
-          setTeamMembers(data)
-        }
+        if (active && Array.isArray(data)) setPillars(data)
       })
-      .catch(() => {
-        if (active) setTeamMembers([])
-      })
-
-    return () => {
-      active = false
-    }
+      .catch(() => { if (active) setPillars([]) })
+    return () => { active = false }
   }, [])
 
-  const teamToRender =
-    teamMembers.length > 0
-      ? teamMembers.map((member) => ({
-          name: member.name,
-          role: member.role,
-          meta: member.meta || member.bio || 'Texto',
-          profileUrl: member.profile_url || undefined,
-        }))
-      : fallbackTeam
+  // Fetch integrantes desde NeonDB
+  useEffect(() => {
+    let active = true
+    fetch('/api/public/integrantes')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (active && Array.isArray(data)) setIntegrantes(data)
+      })
+      .catch(() => { if (active) setIntegrantes([]) })
+    return () => { active = false }
+  }, [])
+
+  const carouselPillars = pillars.map((p, i) => ({
+    icon: PILLAR_ICONS[i % PILLAR_ICONS.length],
+    title: p.title,
+    description: p.description,
+    id: p.id,
+  }))
+
+  const activePillar = carouselPillars[activePillarIndex]
+
+  const teamToRender = integrantes.map((m) => ({
+    id: m.id,
+    name: `${m.nombres} ${m.apellido}`.trim(),
+    role: m.puesto_nombre === 'Dirección' ? m.area_nombre || m.puesto_nombre : `${m.puesto_nombre} de ${m.area_nombre}`,
+    meta: m.area_nombre || '',
+    profileUrl: m.linkedin_url || undefined,
+    imageUrl: m.foto_url || undefined,
+  }))
 
   const goToPrevPillar = () => {
-    setActivePillarIndex((prev) => (prev - 1 + pillars.length) % pillars.length)
+    if (carouselPillars.length === 0) return
+    setActivePillarIndex((prev) => (prev - 1 + carouselPillars.length) % carouselPillars.length)
   }
 
   const goToNextPillar = () => {
-    setActivePillarIndex((prev) => (prev + 1) % pillars.length)
+    if (carouselPillars.length === 0) return
+    setActivePillarIndex((prev) => (prev + 1) % carouselPillars.length)
   }
 
   return (
     <article className="lead-page home-page" data-node-id="1:92">
+      {/* HERO SECTION */}
       <section className="home-hero section-card">
-        <p className="kicker">CAPITULO ULIMA</p>
-        <h1>LEAD</h1>
-        <p className="subtitle">Motor de cambio en la Universidad de Lima</p>
-        <button type="button" className="primary-btn">
-          Unete al movimiento
-        </button>
-        <div className="member-strip">
-          <div className="avatars">
-            <img src={homeAssets.member1} alt="Miembro LEAD 1" />
-            <img src={homeAssets.member2} alt="Miembro LEAD 2" />
-            <img src={homeAssets.member3} alt="Miembro LEAD 3" />
+        <div className="hero-cyber-ambient">
+          <div className="ambient-beam beam-1" />
+          <div className="ambient-beam beam-2" />
+        </div>
+        <p className="kicker hero-kicker-cyan">CAPÍTULO ULIMA</p>
+        <h1 className="hero-lead-title">LEAD</h1>
+        <p className="subtitle hero-subtitle">
+          Empoderando futuros líderes en la Universidad de Lima
+        </p>
+        <div className="hero-cta-group">
+          <a href="/contacto" className="hero-glass-cta-btn">
+            <span>Únete al movimiento</span>
+          </a>
+        </div>
+        <div className="member-strip hero-member-strip">
+          <div className="avatars halo-avatars">
+            <div className="avatar-halo-wrap">
+              <img src={homeAssets.member1} alt="Miembro LEAD 1" />
+            </div>
+            <div className="avatar-halo-wrap">
+              <img src={homeAssets.member2} alt="Miembro LEAD 2" />
+            </div>
+            <div className="avatar-halo-wrap">
+              <img src={homeAssets.member3} alt="Miembro LEAD 3" />
+            </div>
           </div>
-          <span>+30 miembros activos</span>
+          <span className="member-holo-tag">+50 miembros activos</span>
         </div>
       </section>
 
-      <section className="marquee" aria-label="Valores LEAD">
-        {marqueeItems.map((item, index) => (
-          <div key={item} className="marquee-item">
-            <p>{item}</p>
-            {index < marqueeItems.length - 1 ? <span className="marquee-star">✦</span> : null}
+      {/* NUESTROS VALORES & INFINITE TICKER MARQUEE BAND */}
+      <section className="section-gap values-section-wrap" aria-label="Nuestros Valores">
+        <div className="marquee-ticker-container">
+          <div className="marquee-ticker-track">
+            {[...Array(4)].map((_, loopIdx) => (
+              <div key={loopIdx} className="marquee-ticker-group">
+                {marqueeWords.map((word) => (
+                  <div key={`${loopIdx}-${word}`} className="marquee-ticker-unit">
+                    <span className="marquee-word">{word}</span>
+                    <span className="marquee-sparkle">✦</span>
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
       </section>
 
+      {/* MISSION & VISION */}
       <section className="mission-grid section-gap">
         <article className="panel-card">
           <div className="tab-row">
@@ -207,18 +194,19 @@ export default function Page() {
           )}
         </article>
         <article className="media-card">
-          <img src={homeAssets.excelencia} alt="Excelencia e innovacion" />
+          <img src={homeAssets.excelencia} alt="Excelencia e innovación" />
           <div className="media-caption">
             <span>Enfoque</span>
-            <p>Excelencia &amp; Innovacion</p>
+            <p>Excelencia &amp; Innovación</p>
           </div>
         </article>
       </section>
 
+      {/* LEAD EN ACCIÓN */}
       <section className="section-gap">
         <SectionHeading
-          title="LEAD en Accion"
-          description="Descubre como transformamos ideas en impacto real a traves de eventos, talleres y proyectos que empoderan a nuestra comunidad estudiantil."
+          title="Lead @ Ulima en Acción"
+          description="Descubre cómo transformamos ideas en impacto real a través de eventos, talleres y proyectos que empoderan a nuestra comunidad estudiantil."
         >
           <div className="tab-row section-tabs">
             <span className="chip chip-solid">Eventos 2026</span>
@@ -227,18 +215,18 @@ export default function Page() {
         </SectionHeading>
         <div className="action-grid">
           <article className="action-main">
-            <img src={homeAssets.talleres} alt="Talleres de innovacion" />
+            <img src={homeAssets.talleres} alt="Talleres de innovación" />
             <div className="action-main-copy">
               <span className="action-label">DESTACADO</span>
-              <h3>Talleres de Innovacion 2026</h3>
+              <h3>Talleres de Innovación 2026</h3>
               <p>
-                Aprendiendo nuevas metodologias de liderazgo y design thinking para
+                Aprendiendo nuevas metodologías de liderazgo y design thinking para
                 resolver problemas reales del campus.
               </p>
             </div>
           </article>
           <article className="action-side">
-            <img src={homeAssets.networking} alt="Networking LEAD" />
+            <img src={homeAssets.networking} alt="Networking Lead" />
             <div className="action-side-copy">
               <h3>Networking Sessions</h3>
               <p>Conexiones profesionales</p>
@@ -254,56 +242,49 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section-gap">
-        <SectionHeading
-          title="Nuestros Valores"
-          description="Los pilares que guian cada una de nuestras acciones."
-          center
-        />
-        <div className="values-grid">
-          {values.map((value) => (
-            <HomeValueCard key={value.title} {...value} />
-          ))}
-        </div>
-      </section>
+      {/* NUESTROS PILARES (FORMATO CAROUSEL IMAGEN 2) POSTERIOR A LEAD EN ACCIÓN */}
+      {carouselPillars.length > 0 && activePillar && (
+        <section className="section-gap pillars-preview">
+          <SectionHeading
+            title="Nuestros Pilares"
+            description="Las dimensiones que transforman estudiantes en líderes"
+            center
+          />
+          <div className="pillar-slider-wrap">
+            <button type="button" className="pillar-nav pillar-nav-prev" aria-label="Anterior" onClick={goToPrevPillar}>
+              ‹
+            </button>
+            <article className="pillar-carousel-card">
+              <div className="pillar-carousel-icon-box">
+                {activePillar.icon}
+              </div>
+              <h3 className="pillar-carousel-title">{activePillar.title}</h3>
+              <p className="pillar-carousel-desc">{activePillar.description}</p>
+            </article>
+            <button type="button" className="pillar-nav pillar-nav-next" aria-label="Siguiente" onClick={goToNextPillar}>
+              ›
+            </button>
+          </div>
+          <div className="pillar-dots" aria-label="Selección de pilares">
+            {carouselPillars.map((pillar, index) => (
+              <button
+                key={pillar.id}
+                type="button"
+                className={index === activePillarIndex ? 'is-active' : undefined}
+                aria-label={`Ir al pilar ${index + 1}`}
+                aria-pressed={index === activePillarIndex}
+                onClick={() => setActivePillarIndex(index)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
-      <section className="section-gap pillars-preview">
-        <SectionHeading
-          title="Nuestros Pilares"
-          description="Las dimensiones que transforman estudiantes en lideres"
-          center
-        />
-        <div className="pillar-slider-wrap">
-          <button type="button" className="pillar-nav" aria-label="Anterior" onClick={goToPrevPillar}>
-            ‹
-          </button>
-          <article className="pillar-card">
-            <span className="pillar-icon">{activePillar.icon}</span>
-            <h3>{activePillar.title}</h3>
-            <p>{activePillar.description}</p>
-          </article>
-          <button type="button" className="pillar-nav" aria-label="Siguiente" onClick={goToNextPillar}>
-            ›
-          </button>
-        </div>
-        <div className="pillar-dots" aria-label="Seleccion de pilares">
-          {pillars.map((pillar, index) => (
-            <button
-              key={pillar.title}
-              type="button"
-              className={index === activePillarIndex ? 'is-active' : undefined}
-              aria-label={`Ir al pilar ${index + 1}`}
-              aria-pressed={index === activePillarIndex}
-              onClick={() => setActivePillarIndex(index)}
-            />
-          ))}
-        </div>
-      </section>
-
+      {/* NUESTRO EQUIPO */}
       <section className="section-gap">
         <SectionHeading
           title="Nuestro Equipo"
-          description="Las mentes detras de la vision de LEAD Ulima."
+          description="Las mentes detrás de la visión de Lead @ Ulima."
         />
         <div className="team-preview-grid">
           {teamToRender.map((member) => (
