@@ -22,19 +22,21 @@ async function seedDefaults() {
     }
 
     const defaultSocialLinks = [
-      { platform: 'Instagram', url: 'https://instagram.com/leadulima', handle: '@leadulima', icon: 'instagram', order: 1 },
-      { platform: 'LinkedIn', url: 'https://linkedin.com/company/leadulima', handle: 'LEAD Ulima', icon: 'linkedin', order: 2 },
-      { platform: 'TikTok', url: 'https://tiktok.com/@leadulima', handle: '@leadulima', icon: 'tiktok', order: 3 },
-      { platform: 'Facebook', url: 'https://facebook.com/leadulima', handle: 'LEAD Ulima', icon: 'facebook', order: 4 },
+      { platform: 'Linktree', url: 'https://linktr.ee/lead.at.ulima', handle: 'Todos nuestros enlaces', icon: 'link', order: 1 },
+      { platform: 'Instagram', url: 'https://www.instagram.com/lead.at.ulima/', handle: '@lead.at.ulima', icon: 'instagram', order: 2 },
+      { platform: 'LinkedIn', url: 'https://www.linkedin.com/company/lead-at-ulimaa/posts/?feedView=all', handle: 'LEAD at Ulima', icon: 'linkedin', order: 3 },
+      { platform: 'TikTok', url: 'https://www.tiktok.com/@lead.at.ulima', handle: '@lead.at.ulima', icon: 'tiktok', order: 4 },
     ];
 
     for (const social of defaultSocialLinks) {
-      const existsResult = await client.query(
-        'SELECT id FROM social_links WHERE LOWER(platform)=LOWER($1) LIMIT 1',
-        [social.platform]
+      const result = await client.query(
+        `UPDATE social_links
+         SET url=$1, handle=$2, icon=$3, "order"=$4, published=true, updated_at=NOW()
+         WHERE LOWER(platform)=LOWER($5)
+         RETURNING id`,
+        [social.url, social.handle, social.icon, social.order, social.platform]
       );
-
-      if (existsResult.rowCount === 0) {
+      if (result.rowCount === 0) {
         await client.query(
           `INSERT INTO social_links (platform, url, handle, icon, "order", published, created_at, updated_at)
            VALUES ($1, $2, $3, $4, $5, true, NOW(), NOW())`,
@@ -42,20 +44,23 @@ async function seedDefaults() {
         );
       }
     }
+    await client.query(`DELETE FROM social_links WHERE LOWER(platform) = 'facebook'`);
 
     const defaultContactInfo = [
-      { type: 'email', value: 'contacto@leadulima.pe', icon: 'email', order: 1 },
+      { type: 'email', value: 'lead.at.ulima@gmail.com', icon: 'email', order: 1 },
       { type: 'telefono', value: '+51 987 654 321', icon: 'phone', order: 2 },
       { type: 'ubicacion', value: 'Universidad de Lima, Surco, Lima', icon: 'location', order: 3 },
     ];
 
     for (const item of defaultContactInfo) {
-      const existsResult = await client.query(
-        'SELECT id FROM contact_info WHERE LOWER(type)=LOWER($1) LIMIT 1',
-        [item.type]
+      const result = await client.query(
+        `UPDATE contact_info
+         SET value=$1, icon=$2, "order"=$3, published=true, updated_at=NOW()
+         WHERE LOWER(type)=LOWER($4)
+         RETURNING id`,
+        [item.value, item.icon, item.order, item.type]
       );
-
-      if (existsResult.rowCount === 0) {
+      if (result.rowCount === 0) {
         await client.query(
           `INSERT INTO contact_info (type, value, icon, "order", published, created_at, updated_at)
            VALUES ($1, $2, $3, $4, true, NOW(), NOW())`,
@@ -64,15 +69,26 @@ async function seedDefaults() {
       }
     }
 
-    const pillarsCount = (await client.query('SELECT COUNT(*)::int AS c FROM pillars')).rows[0].c as number;
-    if (pillarsCount === 0) {
-      await client.query(`
-        INSERT INTO pillars (title, description, icon, "order", published, created_at, updated_at)
-        VALUES
-          ('LEAD Academia', 'Aprendizaje continuo para potenciar habilidades clave.', 'lightbulb', 1, true, NOW(), NOW()),
-          ('Liderazgo', 'Transformacion personal para liderar con proposito.', 'people', 2, true, NOW(), NOW()),
-          ('Excelencia Femenina', 'Mentalidad de crecimiento y alto rendimiento.', 'rocket', 3, true, NOW(), NOW())
-      `);
+    const defaultPillars = [
+      ['LEAD Academia', 'Espacio enfocado en desarrollar habilidades profesionales y tecnológicas a través de clases prácticas, talleres y actividades que permitan experimentar al participante.', 'lightbulb', 1],
+      ['Liderazgo', 'Permitimos que los participantes desarrollen habilidades para ser líderes en las áreas de su interés mediante talleres, mentorías, charlas y eventos didácticos de networking.', 'people', 2],
+      ['Excelencia Femenina', 'Promovemos la participación y liderazgo de las mujeres en espacios académicos, profesionales y de toma de decisiones, fomentando la igualdad de oportunidades.', 'rocket', 3],
+    ];
+    for (const pillar of defaultPillars) {
+      const result = await client.query(
+        `UPDATE pillars
+         SET description=$1, icon=$2, "order"=$3, published=true, updated_at=NOW()
+         WHERE LOWER(title)=LOWER($4)
+         RETURNING id`,
+        [pillar[1], pillar[2], pillar[3], pillar[0]]
+      );
+      if (result.rowCount === 0) {
+        await client.query(
+          `INSERT INTO pillars (title, description, icon, "order", published, created_at, updated_at)
+           VALUES ($1, $2, $3, $4, true, NOW(), NOW())`,
+          pillar
+        );
+      }
     }
 
     const eventsCount = (await client.query('SELECT COUNT(*)::int AS c FROM events')).rows[0].c as number;

@@ -19,37 +19,37 @@ const homeAssets = {
 
 const values = [
   {
-    title: 'Liderazgo con proposito',
-    description: 'Insertar Texto',
-    footer: 'DESARROLLO DE LIDERAZGO E IMPACTO COMUNITARIO',
+    title: 'Liderazgo con propósito',
+    description: 'Los estudiantes desarrollan habilidades de liderazgo orientadas a generar un impacto positivo en su comunidad.',
+    footer: 'IMPACTO POSITIVO EN LA COMUNIDAD',
     icon: <FaRocket aria-hidden="true" />,
     tone: 'rose',
   },
   {
     title: 'Excelencia',
-    description: 'Insertar Texto',
-    footer: 'PREPARACION INTEGRAL DE LOS MIEMBROS',
+    description: 'Promovemos el compromiso con la calidad, el aprendizaje continuo y el desarrollo académico y profesional.',
+    footer: 'APRENDIZAJE CONTINUO Y DESARROLLO',
     icon: <FaMedal aria-hidden="true" />,
     tone: 'blue',
   },
   {
     title: 'Empoderamiento',
-    description: 'Insertar Texto',
-    footer: 'DESARROLLO PERSONAL',
+    description: 'Cada miembro reconoce su potencial y fortalece la confianza necesaria para impulsar ideas y proyectos.',
+    footer: 'CONFIANZA PARA IMPULSAR IDEAS',
     icon: <FaBoltLightning aria-hidden="true" />,
     tone: 'orange',
   },
   {
     title: 'Colaboracion',
-    description: 'Insertar Texto',
-    footer: 'PROACTIVIDAD Y ADAPTARSE A LAS SITUACIONES',
+    description: 'El trabajo en equipo construye proyectos sólidos, fomenta el intercambio de ideas y fortalece la comunidad.',
+    footer: 'TRABAJO EN EQUIPO Y COMUNIDAD',
     icon: <FaHandshakeSimple aria-hidden="true" />,
     tone: 'cyan',
   },
   {
     title: 'Impacto Social',
-    description: 'Insertar Texto',
-    footer: 'MEJORA DE CLASE MUNDIAL',
+    description: 'Aplicamos conocimientos y liderazgo para contribuir positivamente a la sociedad de la Universidad de Lima.',
+    footer: 'CONTRIBUCIÓN A LA SOCIEDAD ULIMA',
     icon: <FaRegHeart aria-hidden="true" />,
     tone: 'violet',
   },
@@ -98,6 +98,7 @@ const pillars = [
 export default function Page() {
   const marqueeItems = ['INNOVACION', 'IMPACTO', 'COMUNIDAD', 'LIDERAZGO', 'EMPRENDIMIENTO']
   const [activePillarIndex, setActivePillarIndex] = useState(0)
+  const [activeMissionTab, setActiveMissionTab] = useState<'mission' | 'vision'>('mission')
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([])
   const activePillar = pillars[activePillarIndex]
 
@@ -169,19 +170,41 @@ export default function Page() {
       <section className="mission-grid section-gap">
         <article className="panel-card">
           <div className="tab-row">
-            <span className="chip chip-solid">Mision</span>
-            <span className="chip chip-ghost">Vision</span>
+            <button
+              type="button"
+              className={`chip ${activeMissionTab === 'mission' ? 'chip-solid' : 'chip-ghost'}`}
+              onClick={() => setActiveMissionTab('mission')}
+              aria-pressed={activeMissionTab === 'mission'}
+            >
+              Misión
+            </button>
+            <button
+              type="button"
+              className={`chip ${activeMissionTab === 'vision' ? 'chip-solid' : 'chip-ghost'}`}
+              onClick={() => setActiveMissionTab('vision')}
+              aria-pressed={activeMissionTab === 'vision'}
+            >
+              Visión
+            </button>
           </div>
-          <h2>Nuestra Mision</h2>
-          <p>
-            Crear oportunidades de aprendizaje, mediante mentoria, desarrollo de
-            habilidades y experiencias practicas para asegurar el exito en entornos
-            globales y STEM.
-          </p>
-          <blockquote>
-            Buscamos desarrollar estudiantes capaces de generar cambios positivos y
-            liderar con etica.
-          </blockquote>
+          {activeMissionTab === 'mission' ? (
+            <>
+              <h2>Nuestra Misión</h2>
+              <p>
+                Crear oportunidades de aprendizaje, mediante mentoría, desarrollo de habilidades y experiencias prácticas para asegurar el éxito en entornos globales y STEM.
+              </p>
+              <blockquote>
+                Buscamos desarrollar estudiantes capaces de generar cambios positivos y liderar con ética.
+              </blockquote>
+            </>
+          ) : (
+            <>
+              <h2>Nuestra Visión</h2>
+              <p>
+                Crear un espacio donde todo estudiante de cualquier carrera cuente con el apoyo para aprender del mundo de la tecnología, definir un perfil de liderazgo y construir un futuro mejor.
+              </p>
+            </>
+          )}
         </article>
         <article className="media-card">
           <img src={homeAssets.excelencia} alt="Excelencia e innovacion" />

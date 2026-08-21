@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useState } from 'react'
-import { FaFacebookF, FaGlobe, FaInstagram, FaLinkedinIn, FaTiktok } from 'react-icons/fa6'
+import { FaGlobe, FaInstagram, FaLink, FaLinkedinIn, FaTiktok } from 'react-icons/fa6'
 
 type SocialLinkItem = {
   id: number
@@ -37,18 +37,21 @@ export function HomeFooter() {
       instagram: <FaInstagram aria-hidden="true" />,
       linkedin: <FaLinkedinIn aria-hidden="true" />,
       tiktok: <FaTiktok aria-hidden="true" />,
-      facebook: <FaFacebookF aria-hidden="true" />,
+      linktree: <FaLink aria-hidden="true" />,
     }),
     []
   )
 
   const fallbackLinks: SocialLinkItem[] = [
-    { id: 1, platform: 'Instagram', url: '#', handle: '@leadulima' },
-    { id: 2, platform: 'LinkedIn', url: '#', handle: 'LEAD Ulima' },
-    { id: 3, platform: 'TikTok', url: '#', handle: '@leadulima' },
+    { id: 1, platform: 'Linktree', url: 'https://linktr.ee/lead.at.ulima', handle: 'Todos nuestros enlaces' },
+    { id: 2, platform: 'Instagram', url: 'https://www.instagram.com/lead.at.ulima/', handle: '@lead.at.ulima' },
+    { id: 3, platform: 'LinkedIn', url: 'https://www.linkedin.com/company/lead-at-ulimaa/posts/?feedView=all', handle: 'LEAD at Ulima' },
+    { id: 4, platform: 'TikTok', url: 'https://www.tiktok.com/@lead.at.ulima', handle: '@lead.at.ulima' },
   ]
 
-  const linksToRender = socialLinks.length > 0 ? socialLinks : fallbackLinks
+  const linksToRender = socialLinks.length > 0
+    ? socialLinks.filter((item) => ['linktree', 'instagram', 'linkedin', 'tiktok'].includes(item.platform.toLowerCase()))
+    : fallbackLinks
 
   return (
     <footer className="home-footer section-gap">

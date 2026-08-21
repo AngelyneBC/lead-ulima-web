@@ -6,11 +6,12 @@ import { HomeFooter } from '@/components/home/HomeFooter'
 import {
   FaArrowRight,
   FaEnvelope,
-  FaFacebookF,
   FaInstagram,
   FaLinkedinIn,
   FaLocationDot,
   FaPhone,
+  FaLink,
+  FaTiktok,
 } from 'react-icons/fa6'
 
 const fallbackFaqs = [
@@ -42,22 +43,32 @@ type FaqItem = {
 
 const socialItems = [
   {
-    name: 'Instagram',
-    handle: '@leadulima',
-    icon: <FaInstagram aria-hidden="true" />,
-    iconClassName: 'contact-icon--instagram',
+    name: 'Linktree',
+    handle: 'Todos nuestros enlaces',
+    icon: <FaLink aria-hidden="true" />,
+    iconClassName: 'contact-icon--linktree',
+    url: 'https://linktr.ee/lead.at.ulima',
   },
   {
-    name: 'Facebook',
-    handle: 'LEAD Ulima',
-    icon: <FaFacebookF aria-hidden="true" />,
-    iconClassName: 'contact-icon--facebook',
+    name: 'Instagram',
+    handle: '@lead.at.ulima',
+    icon: <FaInstagram aria-hidden="true" />,
+    iconClassName: 'contact-icon--instagram',
+    url: 'https://www.instagram.com/lead.at.ulima/',
   },
   {
     name: 'LinkedIn',
-    handle: 'LEAD Ulima',
+    handle: 'LEAD at Ulima',
     icon: <FaLinkedinIn aria-hidden="true" />,
     iconClassName: 'contact-icon--linkedin',
+    url: 'https://www.linkedin.com/company/lead-at-ulimaa/posts/?feedView=all',
+  },
+  {
+    name: 'TikTok',
+    handle: '@lead.at.ulima',
+    icon: <FaTiktok aria-hidden="true" />,
+    iconClassName: 'contact-icon--tiktok',
+    url: 'https://www.tiktok.com/@lead.at.ulima',
   },
 ]
 
@@ -66,6 +77,7 @@ type SocialLinkItem = {
   platform: string
   url: string
   handle?: string | null
+  icon?: string | null
 }
 
 export default function Page() {
@@ -118,7 +130,7 @@ export default function Page() {
     return {
       ...item,
       handle: backendItem?.handle || item.handle,
-      url: backendItem?.url || '#',
+      url: item.url,
     }
   })
 
@@ -151,7 +163,7 @@ export default function Page() {
       : [
           {
             title: 'Email',
-            value: 'contacto@leadulima.pe',
+            value: 'lead.at.ulima@gmail.com',
             icon: <FaEnvelope aria-hidden="true" />,
             iconClassName: 'contact-icon--email',
           },

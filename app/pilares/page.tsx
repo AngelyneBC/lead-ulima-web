@@ -22,24 +22,24 @@ type Pilar = {
 
 const fallbackPilares: Pilar[] = [
   {
-    label: 'Aprendizaje Continuo',
+    label: 'Formación y tecnología',
     title: 'LEAD Academia',
-    description: 'Insertar Texto',
-    bullets: ['Texto', 'Texto', 'Texto', 'Texto'],
+    description: 'Espacio enfocado en desarrollar habilidades profesionales y tecnológicas a través de clases prácticas, talleres y actividades que permitan experimentar al participante.',
+    bullets: ['Desarrollo de habilidades académicas.', 'Vocación por la enseñanza.', 'Búsqueda constante de nuevo conocimiento.'],
     icon: <FaLightbulb aria-hidden="true" />,
   },
   {
-    label: 'Transformacion Personal',
+    label: 'Gestión y liderazgo',
     title: 'Liderazgo',
-    description: 'Insertar Texto',
-    bullets: ['Texto', 'Texto', 'Texto', 'Texto'],
+    description: 'Permitimos que los participantes desarrollen habilidades para ser líderes en las áreas de su interés mediante talleres, mentorías, charlas y eventos didácticos de networking.',
+    bullets: ['Gestión de equipos, comunicación asertiva, objetividad y accountability.', 'Charlas para potenciar la gestión emocional.', 'Mentorías en gestión empresarial, desarrollo de carrera, emprendimiento y transformación digital.'],
     icon: <FaPeopleGroup aria-hidden="true" />,
   },
   {
-    label: 'Mentalidad de Crecimiento',
+    label: 'Liderazgo femenino',
     title: 'Excelencia Femenina',
-    description: 'Insertar Texto',
-    bullets: ['Texto', 'Texto', 'Texto', 'Texto'],
+    description: 'Promovemos la participación y liderazgo de las mujeres en espacios académicos, profesionales y de toma de decisiones, fomentando la igualdad de oportunidades.',
+    bullets: ['Participación activa en actividades académicas y debates.', 'Empoderamiento y liderazgo femenino.', 'Programas de mentoría y networking para mujeres.', 'Visibilización de referentes femeninos mediante charlas y paneles.'],
     icon: <FaRocket aria-hidden="true" />,
   },
 ]
@@ -75,11 +75,14 @@ export default function Page() {
   const pilares = useMemo(() => {
     if (pillarsData.length === 0) return fallbackPilares
 
-    return pillarsData.map((item, index) => ({
+    return pillarsData.map((item, index) => {
+      const fallback = fallbackPilares.find((pilar) => pilar.title.toLowerCase() === item.title.toLowerCase()) || fallbackPilares[index]
+
+      return {
       label: `Pilar ${index + 1}`,
       title: item.title,
-      description: item.description,
-      bullets: ['Planificacion', 'Formacion', 'Mentoria', 'Impacto'],
+      description: fallback.description || item.description,
+      bullets: fallback.bullets,
       icon:
         index % 3 === 0 ? (
           <FaLightbulb aria-hidden="true" />
@@ -88,7 +91,8 @@ export default function Page() {
         ) : (
           <FaRocket aria-hidden="true" />
         ),
-    }))
+      }
+    })
   }, [pillarsData])
 
   return (
