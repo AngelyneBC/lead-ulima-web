@@ -63,10 +63,12 @@ function formatMemberRole(m: {
 function memberStrengths(area?: string | null) {
   const normalizedArea = (area || '').toLowerCase()
   if (normalizedArea.includes('marketing')) return ['Estrategia', 'Comunidad', 'Creatividad']
-  if (normalizedArea.includes('fundraising') || normalizedArea.includes('treasury')) return ['Fundraising', 'Alianzas', 'Impacto']
-  if (normalizedArea.includes('gestiÃ³n humana') || normalizedArea.includes('gestion humana')) return ['Talento', 'Comunidad', 'Cultura']
-  if (normalizedArea.includes('academia')) return ['FacilitaciÃ³n', 'Aprendizaje', 'TecnologÃ­a']
-  return ['Liderazgo', 'Comunidad', 'Impacto']
+  if (normalizedArea.includes('fundraising') || normalizedArea.includes('treasury')) return ['Fundraising', 'Estrategia', 'Impacto']
+  if (normalizedArea.includes('gestión humana') || normalizedArea.includes('gestion humana')) return ['Talento', 'Comunidad', 'Cultura']
+  if (normalizedArea.includes('academia')) return ['Inclusión', 'Aprendizaje', 'Tecnología']
+  if (normalizedArea.includes('excelencia femenina')) return ['Inclusión', 'Aprendizaje', 'Comunidad']
+  if (normalizedArea.includes('liderazgo')) return ['Creatividad', 'Tecnología', 'Comunidad']
+  return ['Liderazgo', 'Desarrollo', 'Impacto']
 }
 
 function TeamFlipCard({ member, role, executive = false, variant, delayMs = 0 }: {
