@@ -10,6 +10,7 @@ const motionSelectors = [
   '.alianzas-section',
   '.home-footer .cta-box',
   '.pillar-row',
+  '.pillar-stack-mobile',
   '.contact-layout',
   '.events-grid',
   '.team-group-grid',

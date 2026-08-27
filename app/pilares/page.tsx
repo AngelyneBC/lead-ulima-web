@@ -118,7 +118,7 @@ export default function Page() {
       </PageIntro>
 
       {isMobile ? (
-        <section className="pillar-stack-mobile section-gap">
+        <section className="pillar-stack-mobile section-gap is-in-view">
           {pilares.map((pilar, index) => (
             <article className="pillar-mobile-card" key={pilar.title}>
               <button
@@ -134,6 +134,13 @@ export default function Page() {
               </button>
               {expandedIndex === index ? (
                 <div className="pillar-mobile-body">
+                  <div className="pillar-mobile-visual" aria-hidden="true">
+                    <img
+                      src={index === 0 ? '/assets/figma/pilar1.png' : index === 1 ? '/assets/figma/pilar2.png' : '/assets/figma/pilar3.png'}
+                      alt=""
+                    />
+                    <span>{pilar.label}</span>
+                  </div>
                   <p>{pilar.description}</p>
                   <h3>Areas de Desarrollo</h3>
                   <ul className="pillar-list">

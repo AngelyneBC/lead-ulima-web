@@ -17,6 +17,7 @@ type Integrante = {
   apellido: string
   linkedin_url?: string | null
   foto_url?: string | null
+  cita?: string | null
   area_nombre?: string | null
   puesto_nombre?: string | null
 }
@@ -59,15 +60,6 @@ function formatMemberRole(m: {
   return area || m.puesto_nombre || ''
 }
 
-function memberStatement(name: string, isExecutive: boolean) {
-  const firstName = name.split(' ')[0].toLowerCase()
-  if (firstName === 'carol') return 'Lead para mí es el espacio donde dejé de esperar oportunidades y empecé a crearlas.'
-  if (firstName === 'paolo') return 'Aquí aprendí que el liderazgo no es un cargo, es una responsabilidad diaria con la comunidad.'
-  return isExecutive
-    ? 'Creo en un liderazgo cercano, capaz de convertir el propósito compartido en acción.'
-    : 'En Lead encuentro un espacio para aprender, aportar y crear oportunidades junto a mi comunidad.'
-}
-
 function memberStrengths(area?: string | null) {
   const normalizedArea = (area || '').toLowerCase()
   if (normalizedArea.includes('marketing')) return ['Estrategia', 'Comunidad', 'Creatividad']
@@ -86,7 +78,7 @@ function TeamFlipCard({ member, role, executive = false, variant, delayMs = 0 }:
 }) {
   const fullName = `${member.nombres} ${member.apellido}`.trim()
   const initials = `${member.nombres?.[0] || ''}${member.apellido?.[0] || ''}`
-  const statement = memberStatement(fullName, executive)
+  const statement = member.cita?.trim()
   const strengths = memberStrengths(member.area_nombre)
 
   return (
@@ -106,7 +98,7 @@ function TeamFlipCard({ member, role, executive = false, variant, delayMs = 0 }:
               <span className="team-flip-card__role">{role}</span>
             </span>
             <span className="team-flip-card__face team-flip-card__back">
-              <span className="team-flip-card__quote">{statement}</span>
+              {statement ? <span className="team-flip-card__quote">{statement}</span> : null}
               <span className="team-flip-card__tags" aria-label="Fortalezas">
                 {strengths.map((strength) => <span key={strength}>{strength}</span>)}
               </span>

@@ -4857,6 +4857,322 @@ body {
   }
 }
 
+/* Final mobile and loading-state overrides. They must remain last because this
+   stylesheet also contains legacy component variants above. */
+.motion-ready .events-grid,
+.motion-ready .events-grid .event-card {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 720px) {
+  .pillars-preview {
+    width: 100%;
+    min-width: 0;
+    margin-inline: 0;
+    padding: 34px 16px 30px;
+    clip-path: none;
+    border-radius: 18px;
+  }
+
+  .pillar-slider-wrap { display: block; width: 100%; }
+  .pillar-slider-wrap .pillar-nav { display: none; }
+  .pillar-carousel-card,
+  .pillar-carousel-link { width: 100%; min-width: 0; }
+  .pillar-carousel-card { min-height: 0; padding: 0; }
+  .pillar-carousel-link { min-height: 0; grid-template-columns: 1fr; gap: 18px; padding: 62px 20px 28px; text-align: center; }
+  .pillar-carousel-copy,
+  .pillar-carousel-desc { max-width: 100%; text-align: center; }
+  .pillar-carousel-icon-box { width: 104px; height: 104px; font-size: 3.25rem; }
+  .pillar-carousel-number { top: 18px; right: 20px; font-size: 4.6rem; }
+  .pillar-carousel-title { font-size: clamp(1.85rem, 8.5vw, 2.45rem); }
+  .pillar-carousel-desc { font-size: .94rem; line-height: 1.5; }
+  .pillar-carousel-explore { margin-top: 16px; opacity: 1; transform: none; }
+  .pillar-progress { width: min(100%, 280px); grid-template-columns: auto minmax(0, 1fr) auto; margin-top: 20px; }
+  .pillar-progress .pillar-dots { display: flex; max-width: 100%; justify-content: center; flex-wrap: wrap; }
+  .pillar-dots button { width: 34px; }
+  .pillar-dots button::after { left: 13px; }
+  .pillar-dots button.is-active::after { left: 11px; }
+
+  .action-section-fullbleed { margin-top: 0; padding-top: 58px; }
+  .action-section-fullbleed .section-gap { width: 100%; min-width: 0; padding-inline: 16px; }
+  .action-grid { gap: 14px; }
+  .action-main,
+  .action-side { min-height: 0; display: grid; overflow: hidden; }
+  .action-main { grid-template-columns: 1fr; }
+  .action-side { grid-template-columns: minmax(112px, 38%) minmax(0, 1fr); }
+  .action-main img,
+  .action-side img { width: 100%; min-height: 0; height: auto; aspect-ratio: 16 / 9; }
+  .action-side img { height: 100%; aspect-ratio: auto; }
+  .action-main-copy,
+  .action-side-copy { position: static; min-width: 0; padding: 16px; background: rgba(5, 12, 55, .9); }
+  .action-main::after,
+  .action-side::after { display: none; }
+  .action-main h3,
+  .action-side h3 { font-size: 1.16rem; }
+  .action-main p,
+  .action-side p { font-size: .88rem; line-height: 1.45; }
+  .action-label { margin: 0 0 10px; }
+
+  .pillar-stack-mobile { width: 100%; min-width: 0; gap: 14px; padding-inline: 12px; }
+  .pillar-mobile-card { border-radius: 16px; background: radial-gradient(circle at 100% 0, rgba(255, 42, 141, .18), transparent 35%), rgba(10, 19, 72, .86); box-shadow: 0 14px 30px rgba(1, 5, 38, .25); }
+  .pillar-mobile-header { min-height: 84px; padding: 14px; text-align: left; }
+  .pillar-mobile-title { min-width: 0; gap: 12px; font-size: 1.08rem; }
+  .pillar-mobile-title .pillar-chip-icon { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 13px 21px 13px 21px; }
+  .pillar-mobile-title .pillar-chip-icon svg { width: 23px; height: 23px; }
+  .pillar-mobile-toggle { flex: 0 0 auto; }
+  .pillar-mobile-body { padding: 18px 14px 16px; animation: pillarMobileOpen 340ms cubic-bezier(.16, 1, .3, 1) both; }
+  .pillar-mobile-visual { position: relative; height: 146px; margin: 0 0 18px; overflow: hidden; border: 1px solid rgba(255, 170, 216, .26); border-radius: 12px; animation: pillarVisualReveal 620ms cubic-bezier(.16, 1, .3, 1) both; }
+  .pillar-mobile-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 12, 55, .72), rgba(230, 0, 126, .08)); }
+  .pillar-mobile-visual img { width: 100%; height: 100%; object-fit: cover; animation: pillarVisualFloat 5s ease-in-out infinite alternate; }
+  .pillar-mobile-visual span { position: absolute; z-index: 1; right: 12px; bottom: 11px; padding: 6px 9px; border: 1px solid rgba(255, 255, 255, .28); background: rgba(5, 12, 55, .62); color: #fff; font: 700 .62rem/1 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+  .pillar-mobile-body p { margin: 0; font-size: .96rem; line-height: 1.48; }
+  .pillar-mobile-body h3 { margin: 20px 0 12px; font-size: 1.06rem; }
+  .pillar-mobile-body .pillar-list { display: grid; gap: 8px; margin: 0; }
+  .pillar-mobile-body .pillar-list li { width: 100%; padding: 10px 12px; font-size: .82rem; }
+}
+
+.motion-ready .pillar-stack-mobile .pillar-mobile-card { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity 580ms cubic-bezier(.16, 1, .3, 1), transform 580ms cubic-bezier(.16, 1, .3, 1); }
+.motion-ready .pillar-stack-mobile.is-in-view .pillar-mobile-card { opacity: 1; transform: translateY(0) scale(1); }
+.motion-ready .pillar-stack-mobile.is-in-view .pillar-mobile-card:nth-child(2) { transition-delay: 110ms; }
+.motion-ready .pillar-stack-mobile.is-in-view .pillar-mobile-card:nth-child(3) { transition-delay: 220ms; }
+
+@keyframes pillarMobileOpen { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pillarVisualReveal { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes pillarVisualFloat { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+/* The mobile stack is rendered after hydration. Animate it on mount instead
+   of depending on IntersectionObserver, which could otherwise leave it hidden. */
+.motion-ready .pillar-stack-mobile .pillar-mobile-card {
+  opacity: 1;
+  transform: none;
+  animation: pillarMobileCardIn 580ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.motion-ready .pillar-stack-mobile .pillar-mobile-card:nth-child(2) { animation-delay: 110ms; }
+.motion-ready .pillar-stack-mobile .pillar-mobile-card:nth-child(3) { animation-delay: 220ms; }
+
+@keyframes pillarMobileCardIn {
+  from { opacity: 0; transform: translateY(28px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile layout safeguard
+   These rules intentionally live last: the page has a few earlier desktop
+   variants for the same components. Keeping the mobile composition here
+   prevents those variants from clipping content at narrow viewport widths.
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .section-gap,
+  .pillars-preview,
+  .action-section-fullbleed .section-gap,
+  .pillar-stack-mobile {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Home pillars: one complete slide, with controls below it. */
+  .pillars-preview {
+    margin-inline: 0;
+    padding: 34px 16px 30px;
+    clip-path: none;
+    border-radius: 18px;
+  }
+
+  .pillars-preview .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .pillars-preview .section-heading h2 {
+    font-size: clamp(2rem, 10vw, 2.65rem);
+    line-height: 1;
+  }
+
+  .pillar-slider-wrap {
+    display: block;
+    width: 100%;
+  }
+
+  .pillar-slider-wrap .pillar-nav {
+    display: none;
+  }
+
+  .pillar-carousel-card,
+  .pillar-carousel-link {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pillar-carousel-card {
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .pillar-carousel-link {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 62px 20px 28px;
+    text-align: center;
+  }
+
+  .pillar-carousel-copy,
+  .pillar-carousel-desc {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .pillar-carousel-icon-box {
+    width: 104px;
+    height: 104px;
+    font-size: 3.25rem;
+  }
+
+  .pillar-carousel-number {
+    top: 18px;
+    right: 20px;
+    font-size: 4.6rem;
+  }
+
+  .pillar-carousel-title {
+    font-size: clamp(1.85rem, 8.5vw, 2.45rem);
+  }
+
+  .pillar-carousel-desc {
+    font-size: .94rem;
+    line-height: 1.5;
+  }
+
+  .pillar-carousel-explore {
+    margin-top: 16px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .pillar-progress {
+    width: min(100%, 280px);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    margin-top: 20px;
+  }
+
+  .pillar-progress .pillar-dots {
+    display: flex;
+    max-width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .pillar-dots button {
+    width: 34px;
+  }
+
+  .pillar-dots button::after { left: 13px; }
+  .pillar-dots button.is-active::after { left: 11px; }
+
+  /* Lead en Acción: readable editorial cards instead of oversized crops. */
+  .action-section-fullbleed {
+    margin-top: 0;
+    padding-top: 58px;
+  }
+
+  .action-section-fullbleed .section-gap {
+    padding-inline: 16px;
+  }
+
+  .action-grid {
+    gap: 14px;
+  }
+
+  .action-main,
+  .action-side {
+    min-height: 0;
+    display: grid;
+    overflow: hidden;
+  }
+
+  .action-main { grid-template-columns: 1fr; }
+  .action-side { grid-template-columns: minmax(112px, 38%) minmax(0, 1fr); }
+
+  .action-main img,
+  .action-side img {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .action-side img { height: 100%; aspect-ratio: auto; }
+
+  .action-main-copy,
+  .action-side-copy {
+    position: static;
+    min-width: 0;
+    padding: 16px;
+    background: rgba(5, 12, 55, .9);
+  }
+
+  .action-main::after,
+  .action-side::after { display: none; }
+  .action-main h3,
+  .action-side h3 { font-size: 1.16rem; }
+  .action-main p,
+  .action-side p { font-size: .88rem; line-height: 1.45; }
+  .action-label { margin: 0 0 10px; }
+
+  /* Full Pilares: a compact, animated accordion that keeps every line visible. */
+  .pillar-stack-mobile {
+    gap: 14px;
+    padding-inline: 12px;
+  }
+
+  .pillar-mobile-card {
+    border-radius: 16px;
+    background:
+      radial-gradient(circle at 100% 0, rgba(255, 42, 141, .18), transparent 35%),
+      rgba(10, 19, 72, .86);
+    box-shadow: 0 14px 30px rgba(1, 5, 38, .25);
+  }
+
+  .pillar-mobile-header {
+    min-height: 84px;
+    padding: 14px;
+    text-align: left;
+  }
+
+  .pillar-mobile-title {
+    min-width: 0;
+    gap: 12px;
+    font-size: 1.08rem;
+  }
+
+  .pillar-mobile-title .pillar-chip-icon {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px 21px 13px 21px;
+  }
+
+  .pillar-mobile-title .pillar-chip-icon svg { width: 23px; height: 23px; }
+  .pillar-mobile-toggle { flex: 0 0 auto; }
+
+  .pillar-mobile-body {
+    padding: 18px 14px 16px;
+    animation: pillarMobileOpen 340ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  .pillar-mobile-body p { margin: 0; font-size: .96rem; line-height: 1.48; }
+  .pillar-mobile-body h3 { margin: 20px 0 12px; font-size: 1.06rem; }
+  .pillar-mobile-body .pillar-list { display: grid; gap: 8px; margin: 0; }
+  .pillar-mobile-body .pillar-list li { width: 100%; padding: 10px 12px; font-size: .82rem; }
+}
+
+@keyframes pillarMobileOpen {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* ── HOME / PRESENCIA EDITORIAL ─────────────────────────────────────── */
 .home-hero {
   min-height: clamp(690px, 53vw, 790px);
@@ -5556,3 +5872,79 @@ body {
     box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
   }
 }
+
+/* Keep asynchronously loaded event cards visible even if the section was
+   already observed before its data arrived. */
+.motion-ready .events-grid,
+.motion-ready .events-grid .event-card {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 720px) {
+  .pillars-preview { width: 100%; min-width: 0; margin-inline: 0; padding: 34px 16px 30px; clip-path: none; border-radius: 18px; }
+  .pillar-slider-wrap { display: block; width: 100%; }
+  .pillar-slider-wrap .pillar-nav { display: none; }
+  .pillar-carousel-card,
+  .pillar-carousel-link { width: 100%; min-width: 0; }
+  .pillar-carousel-card { min-height: 0; padding: 0; }
+  .pillar-carousel-link { min-height: 0; grid-template-columns: 1fr; gap: 18px; padding: 62px 20px 28px; text-align: center; }
+  .pillar-carousel-copy,
+  .pillar-carousel-desc { max-width: 100%; text-align: center; }
+  .pillar-carousel-icon-box { width: 104px; height: 104px; font-size: 3.25rem; }
+  .pillar-carousel-number { top: 18px; right: 20px; font-size: 4.6rem; }
+  .pillar-carousel-title { font-size: clamp(1.85rem, 8.5vw, 2.45rem); }
+  .pillar-carousel-desc { font-size: .94rem; line-height: 1.5; }
+  .pillar-carousel-explore { margin-top: 16px; opacity: 1; transform: none; }
+  .pillar-progress { width: min(100%, 280px); grid-template-columns: auto minmax(0, 1fr) auto; margin-top: 20px; }
+  .pillar-progress .pillar-dots { display: flex; max-width: 100%; justify-content: center; flex-wrap: wrap; }
+  .pillar-dots button { width: 34px; }
+  .pillar-dots button::after { left: 13px; }
+  .pillar-dots button.is-active::after { left: 11px; }
+
+  .action-section-fullbleed { margin-top: 0; padding-top: 58px; }
+  .action-section-fullbleed .section-gap { width: 100%; min-width: 0; padding-inline: 16px; }
+  .action-grid { gap: 14px; }
+  .action-main,
+  .action-side { min-height: 0; display: grid; overflow: hidden; }
+  .action-main { grid-template-columns: 1fr; }
+  .action-side { grid-template-columns: minmax(112px, 38%) minmax(0, 1fr); }
+  .action-main img,
+  .action-side img { width: 100%; min-height: 0; height: auto; aspect-ratio: 16 / 9; }
+  .action-side img { height: 100%; aspect-ratio: auto; }
+  .action-main-copy,
+  .action-side-copy { position: static; min-width: 0; padding: 16px; background: rgba(5, 12, 55, .9); }
+  .action-main::after,
+  .action-side::after { display: none; }
+  .action-main h3,
+  .action-side h3 { font-size: 1.16rem; }
+  .action-main p,
+  .action-side p { font-size: .88rem; line-height: 1.45; }
+  .action-label { margin: 0 0 10px; }
+
+  .pillar-stack-mobile { width: 100%; min-width: 0; gap: 14px; padding-inline: 12px; }
+  .pillar-mobile-card { border-radius: 16px; background: radial-gradient(circle at 100% 0, rgba(255, 42, 141, .18), transparent 35%), rgba(10, 19, 72, .86); box-shadow: 0 14px 30px rgba(1, 5, 38, .25); }
+  .pillar-mobile-header { min-height: 84px; padding: 14px; text-align: left; }
+  .pillar-mobile-title { min-width: 0; gap: 12px; font-size: 1.08rem; }
+  .pillar-mobile-title .pillar-chip-icon { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 13px 21px 13px 21px; }
+  .pillar-mobile-title .pillar-chip-icon svg { width: 23px; height: 23px; }
+  .pillar-mobile-toggle { flex: 0 0 auto; }
+  .pillar-mobile-body { padding: 18px 14px 16px; animation: pillarMobileOpen 340ms cubic-bezier(.16, 1, .3, 1) both; }
+  .pillar-mobile-visual { position: relative; height: 146px; margin: 0 0 18px; overflow: hidden; border: 1px solid rgba(255, 170, 216, .26); border-radius: 12px; animation: pillarVisualReveal 620ms cubic-bezier(.16, 1, .3, 1) both; }
+  .pillar-mobile-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 12, 55, .72), rgba(230, 0, 126, .08)); }
+  .pillar-mobile-visual img { width: 100%; height: 100%; object-fit: cover; animation: pillarVisualFloat 5s ease-in-out infinite alternate; }
+  .pillar-mobile-visual span { position: absolute; z-index: 1; right: 12px; bottom: 11px; padding: 6px 9px; border: 1px solid rgba(255, 255, 255, .28); background: rgba(5, 12, 55, .62); color: #fff; font: 700 .62rem/1 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+  .pillar-mobile-body p { margin: 0; font-size: .96rem; line-height: 1.48; }
+  .pillar-mobile-body h3 { margin: 20px 0 12px; font-size: 1.06rem; }
+  .pillar-mobile-body .pillar-list { display: grid; gap: 8px; margin: 0; }
+  .pillar-mobile-body .pillar-list li { width: 100%; padding: 10px 12px; font-size: .82rem; }
+}
+
+.motion-ready .pillar-stack-mobile .pillar-mobile-card { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity 580ms cubic-bezier(.16, 1, .3, 1), transform 580ms cubic-bezier(.16, 1, .3, 1); }
+.motion-ready .pillar-stack-mobile.is-in-view .pillar-mobile-card { opacity: 1; transform: translateY(0) scale(1); }
+.motion-ready .pillar-stack-mobile.is-in-view .pillar-mobile-card:nth-child(2) { transition-delay: 110ms; }
+.motion-ready .pillar-stack-mobile.is-in-view .pillar-mobile-card:nth-child(3) { transition-delay: 220ms; }
+
+@keyframes pillarMobileOpen { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pillarVisualReveal { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes pillarVisualFloat { from { transform: scale(1); } to { transform: scale(1.08); } }

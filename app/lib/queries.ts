@@ -13,6 +13,7 @@ export async function getIntegrantes() {
         TRIM(COALESCE(i.apellido, '')) AS apellido,
         i.linkedin_url,
         i.foto_url,
+        i.cita,
         COALESCE(a.nombre, '') AS area_nombre,
         COALESCE(p.nombre, '') AS puesto_nombre
       FROM integrantes i
