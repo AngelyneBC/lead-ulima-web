@@ -6,6 +6,7 @@ export function CustomCursor() {
   const [position, setPosition] = useState({ x: -100, y: -100 })
   const [trailPosition, setTrailPosition] = useState({ x: -100, y: -100 })
   const [isHovered, setIsHovered] = useState(false)
+  const [isContactFeaturePanel, setIsContactFeaturePanel] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -30,6 +31,7 @@ export function CustomCursor() {
       if (target) {
         const interactive = target.closest('a, button, input, textarea, select, [role="button"], .chip, .media-card, .action-main, .action-side, .alianza-card')
         setIsHovered(!!interactive)
+        setIsContactFeaturePanel(!!target.closest('.contact-feature-panel'))
       }
     }
 
@@ -68,14 +70,14 @@ export function CustomCursor() {
     <>
       {/* Outer blurred crystallization ring */}
       <div
-        className={`custom-cursor-ring ${isHovered ? 'is-hovered' : ''}`}
+        className={`custom-cursor-ring ${isHovered ? 'is-hovered' : ''} ${isContactFeaturePanel ? 'is-contact-feature-panel' : ''}`}
         style={{
           transform: `translate3d(${trailPosition.x}px, ${trailPosition.y}px, 0) translate(-50%, -50%)`,
         }}
       />
       {/* Inner neon magenta dot */}
       <div
-        className={`custom-cursor-dot ${isHovered ? 'is-hovered' : ''}`}
+        className={`custom-cursor-dot ${isHovered ? 'is-hovered' : ''} ${isContactFeaturePanel ? 'is-contact-feature-panel' : ''}`}
         style={{
           transform: `translate3d(${position.x}px, ${position.y}px, 0) translate(-50%, -50%)`,
         }}

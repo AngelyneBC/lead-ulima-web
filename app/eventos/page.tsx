@@ -19,6 +19,14 @@ type MappedEvent = LumaEvent & {
   dateText: string
 }
 
+function eventCategory(title: string) {
+  const value = title.toLowerCase()
+  if (value.includes('network') || value.includes('mentor')) return 'Networking'
+  if (value.includes('taller') || value.includes('workshop')) return 'Aprendizaje'
+  if (value.includes('charla') || value.includes('panel')) return 'Comunidad'
+  return 'Experiencia LEAD'
+}
+
 export default function Page() {
   const [events, setEvents] = useState<LumaEvent[]>([])
   const [filter, setFilter] = useState<'ALL' | 'UPCOMING' | 'PAST'>('ALL')
@@ -76,6 +84,10 @@ export default function Page() {
       }),
     [mappedEvents, filter]
   )
+  const featuredEventId = filteredEvents.find((event) => event.status === 'PROXIMO')?.id
+  const upcomingCount = mappedEvents.filter((event) => event.status === 'PROXIMO').length
+  const isPastView = filter === 'PAST' || (filter === 'ALL' && upcomingCount === 0)
+  const showUpcomingEmptyState = !loading && !error && filter === 'UPCOMING' && upcomingCount === 0
 
   return (
     <article className="lead-page" data-node-id="12:1060">
@@ -116,9 +128,10 @@ export default function Page() {
             Pasados
           </button>
         </div>
+        <p className="events-context">{upcomingCount > 0 ? `${upcomingCount} próximo${upcomingCount === 1 ? '' : 's'} en agenda` : 'Nueva agenda en preparación'} · {mappedEvents.length} evento{mappedEvents.length === 1 ? '' : 's'} registrados</p>
       </PageIntro>
 
-      <section className="events-grid section-gap">
+      <section className={`events-grid section-gap ${isPastView ? 'events-grid--past' : ''}`}>
         {loading && (
           <p style={{ color: 'rgba(255,255,255,0.55)', textAlign: 'center', gridColumn: '1/-1' }}>
             Cargando eventos desde Luma…
@@ -131,14 +144,26 @@ export default function Page() {
           </p>
         )}
 
-        {!loading && !error && filteredEvents.length === 0 && (
+        {showUpcomingEmptyState && (
+          <article className="events-empty-state">
+            <img src="/assets/pet/pet3.png" alt="Mascota LEAD anunciando próximos eventos" />
+            <div>
+              <span className="events-empty-kicker">Nueva agenda en camino</span>
+              <h2>Pronto anunciaremos el siguiente evento.</h2>
+              <p>Déjanos tus datos y te avisaremos cuando abramos nuevas inscripciones.</p>
+              <a href="/contacto">Avísame cuando haya uno nuevo <FaArrowRight aria-hidden="true" /></a>
+            </div>
+          </article>
+        )}
+
+        {!loading && !error && filteredEvents.length === 0 && !showUpcomingEmptyState && (
           <p style={{ color: 'rgba(255,255,255,0.55)', textAlign: 'center', gridColumn: '1/-1' }}>
             No hay eventos en esta categoría.
           </p>
         )}
 
         {filteredEvents.map((event) => (
-          <article className="event-card" key={event.id}>
+          <article className={`event-card ${event.status === 'REALIZADO' ? 'event-card--past' : 'event-card--upcoming'} ${event.id === featuredEventId && !isPastView ? 'event-card--featured' : ''}`} key={`${filter}-${event.id}`}>
             <div className="event-image">
               {event.coverImage ? (
                 <img
@@ -157,6 +182,7 @@ export default function Page() {
             </div>
 
             <div className="event-content">
+              <span className="event-category">{eventCategory(event.title)}</span>
               <h3>{event.title}</h3>
 
               <ul className="event-meta-list">

@@ -2,6 +2,7 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { SiteShell } from '@/components/SiteShell'
 import { CustomCursor } from '@/components/CustomCursor'
+import { ScrollMotion } from '@/components/ScrollMotion'
 import '@/styles/index.css'
 import '@/styles/App.css'
 import '@/styles/Admin.css'
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <CustomCursor />
+        <ScrollMotion />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

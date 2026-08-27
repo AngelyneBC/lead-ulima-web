@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { HomeFooter } from '@/components/home/HomeFooter'
 import { SectionHeading } from '@/components/SectionHeading'
+import { ScrollReveal } from '@/components/ScrollReveal'
 
 const teamAssets = {
   hero: '/assets/figma/4fdf3cd0-4b28-487f-8b7d-a534150a58e1.jpg',
@@ -56,6 +57,66 @@ function formatMemberRole(m: {
   }
 
   return area || m.puesto_nombre || ''
+}
+
+function memberStatement(name: string, isExecutive: boolean) {
+  const firstName = name.split(' ')[0].toLowerCase()
+  if (firstName === 'carol') return 'Lead para mí es el espacio donde dejé de esperar oportunidades y empecé a crearlas.'
+  if (firstName === 'paolo') return 'Aquí aprendí que el liderazgo no es un cargo, es una responsabilidad diaria con la comunidad.'
+  return isExecutive
+    ? 'Creo en un liderazgo cercano, capaz de convertir el propósito compartido en acción.'
+    : 'En Lead encuentro un espacio para aprender, aportar y crear oportunidades junto a mi comunidad.'
+}
+
+function memberStrengths(area?: string | null) {
+  const normalizedArea = (area || '').toLowerCase()
+  if (normalizedArea.includes('marketing')) return ['Estrategia', 'Comunidad', 'Creatividad']
+  if (normalizedArea.includes('fundraising') || normalizedArea.includes('treasury')) return ['Fundraising', 'Alianzas', 'Impacto']
+  if (normalizedArea.includes('gestiÃ³n humana') || normalizedArea.includes('gestion humana')) return ['Talento', 'Comunidad', 'Cultura']
+  if (normalizedArea.includes('academia')) return ['FacilitaciÃ³n', 'Aprendizaje', 'TecnologÃ­a']
+  return ['Liderazgo', 'Comunidad', 'Impacto']
+}
+
+function TeamFlipCard({ member, role, executive = false, variant, delayMs = 0 }: {
+  member: Integrante
+  role: string
+  executive?: boolean
+  variant?: 'area' | 'pillar'
+  delayMs?: number
+}) {
+  const fullName = `${member.nombres} ${member.apellido}`.trim()
+  const initials = `${member.nombres?.[0] || ''}${member.apellido?.[0] || ''}`
+  const statement = memberStatement(fullName, executive)
+  const strengths = memberStrengths(member.area_nombre)
+
+  return (
+    <ScrollReveal className="team-card-reveal" delayMs={delayMs}>
+      <div className={`team-flip-scene ${executive ? 'team-flip-scene--executive' : ''}`}>
+        <a
+          className={`team-flip-card ${variant ? `team-flip-card--${variant}` : ''}`}
+          href={member.linkedin_url || undefined}
+          target={member.linkedin_url ? '_blank' : undefined}
+          rel={member.linkedin_url ? 'noreferrer' : undefined}
+          aria-label={member.linkedin_url ? `Ver el perfil de LinkedIn de ${fullName}` : fullName}
+        >
+          <span className="team-flip-card__inner">
+            <span className="team-flip-card__face team-flip-card__front">
+              {member.foto_url ? <img src={member.foto_url} alt={fullName} className="team-flip-card__photo" /> : <span className="team-flip-card__initials" aria-hidden="true">{initials}</span>}
+              <span className="team-flip-card__name">{fullName}</span>
+              <span className="team-flip-card__role">{role}</span>
+            </span>
+            <span className="team-flip-card__face team-flip-card__back">
+              <span className="team-flip-card__quote">{statement}</span>
+              <span className="team-flip-card__tags" aria-label="Fortalezas">
+                {strengths.map((strength) => <span key={strength}>{strength}</span>)}
+              </span>
+              {member.linkedin_url ? <span className="team-flip-card__link">Ver LinkedIn ↗</span> : <span className="team-flip-card__link">Conoce su historia</span>}
+            </span>
+          </span>
+        </a>
+      </div>
+    </ScrollReveal>
+  )
 }
 
 export default function Page() {
@@ -126,6 +187,7 @@ export default function Page() {
           </div>
           <h1>Nuestro Equipo</h1>
           <p>Las personas que hacen posible la transformación de Lead At ULima.</p>
+          <p className="team-hero-manifesto">Donde el potencial estudiantil encuentra su propósito.</p>
           <div className="hero-progress">
             <span />
             <span className="is-active" />
@@ -136,34 +198,14 @@ export default function Page() {
 
       {/* 1. LIDERAZGO EJECUTIVO */}
       {executiveTeam.length > 0 && (
-        <section className="section-gap">
-          <SectionHeading title="Liderazgo Ejecutivo" center />
+        <section className="section-gap exec-editorial-section">
+          <ScrollReveal>
+            <SectionHeading title="Las personas detrás de la transformación" description="Liderazgo cercano que convierte propósito compartido en acción." center />
+          </ScrollReveal>
           <div className="exec-grid">
-            {executiveTeam.map((leader) => {
-              const fullName = `${leader.nombres} ${leader.apellido}`.trim()
-              const roleText = formatMemberRole(leader)
-              return (
-                <article className="exec-card" key={leader.id}>
-                  {leader.foto_url ? (
-                    <img src={leader.foto_url} alt={fullName} className="avatar-lg-img" />
-                  ) : (
-                    <div className="avatar-lg avatar-initials-lg" aria-hidden="true">
-                      {leader.nombres?.[0]}{leader.apellido?.[0]}
-                    </div>
-                  )}
-                  <h3>
-                    {leader.linkedin_url ? (
-                      <a href={leader.linkedin_url} target="_blank" rel="noreferrer">
-                        {fullName}
-                      </a>
-                    ) : (
-                      fullName
-                    )}
-                  </h3>
-                  <p className="exec-role-text">{roleText}</p>
-                </article>
-              )
-            })}
+            {executiveTeam.map((leader, index) => (
+              <TeamFlipCard key={leader.id} member={leader} role={formatMemberRole(leader)} executive delayMs={index * 120} />
+            ))}
           </div>
         </section>
       )}
@@ -177,33 +219,9 @@ export default function Page() {
             center
           />
           <div className="team-group-grid areas-grid">
-            {areasTeam.map((member) => {
-              const fullName = `${member.nombres} ${member.apellido}`.trim()
-              const roleText = formatMemberRole(member)
-              return (
-                <article key={member.id} className="team-member-box area-member-box">
-                  {member.foto_url ? (
-                    <img src={member.foto_url} alt={fullName} className="team-member-avatar" />
-                  ) : (
-                    <div className="team-member-avatar-placeholder team-member-avatar-initials" aria-hidden="true">
-                      {member.nombres?.[0]}{member.apellido?.[0]}
-                    </div>
-                  )}
-                  <div className="team-member-content">
-                    <h3 className="team-member-name">
-                      {member.linkedin_url ? (
-                        <a href={member.linkedin_url} target="_blank" rel="noreferrer">
-                          {fullName}
-                        </a>
-                      ) : (
-                        fullName
-                      )}
-                    </h3>
-                    <p className="team-member-role area-badge">{roleText}</p>
-                  </div>
-                </article>
-              )
-            })}
+            {areasTeam.map((member, index) => (
+              <TeamFlipCard key={member.id} member={member} role={formatMemberRole(member)} variant="area" delayMs={index * 100} />
+            ))}
           </div>
         </section>
       )}
@@ -217,39 +235,19 @@ export default function Page() {
             center
           />
           <div className="team-group-grid pillars-grid">
-            {pillarsTeam.map((member) => {
-              const fullName = `${member.nombres} ${member.apellido}`.trim()
-              const roleText = formatMemberRole(member)
-              return (
-                <article key={member.id} className="team-member-box pillar-member-box">
-                  {member.foto_url ? (
-                    <img src={member.foto_url} alt={fullName} className="team-member-avatar pillar-avatar-border" />
-                  ) : (
-                    <div className="team-member-avatar-placeholder team-member-avatar-initials pillar-avatar-border" aria-hidden="true">
-                      {member.nombres?.[0]}{member.apellido?.[0]}
-                    </div>
-                  )}
-                  <div className="team-member-content">
-                    <h3 className="team-member-name">
-                      {member.linkedin_url ? (
-                        <a href={member.linkedin_url} target="_blank" rel="noreferrer">
-                          {fullName}
-                        </a>
-                      ) : (
-                        fullName
-                      )}
-                    </h3>
-                    <p className="team-member-role pillar-badge">{roleText}</p>
-                  </div>
-                </article>
-              )
-            })}
+            {pillarsTeam.map((member, index) => (
+              <TeamFlipCard key={member.id} member={member} role={formatMemberRole(member)} variant="pillar" delayMs={index * 100} />
+            ))}
           </div>
         </section>
       )}
+
+      <section className="team-purpose-cta" aria-label="Únete al equipo LEAD">
+        <p>El próximo capítulo de LEAD también puede llevar tu nombre.</p>
+        <a href="/contacto">¿Quieres ser parte? <span aria-hidden="true">↗</span></a>
+      </section>
 
       <HomeFooter />
     </article>
   )
 }
-

@@ -164,12 +164,6 @@ export default function Page() {
           iconClassName: 'contact-icon--email',
         },
         {
-          title: 'Teléfono',
-          value: '+51 987 654 321',
-          icon: <FaPhone aria-hidden="true" />,
-          iconClassName: 'contact-icon--phone',
-        },
-        {
           title: 'Ubicación',
           value: 'Universidad de Lima, Surco, Lima',
           icon: <FaLocationDot aria-hidden="true" />,
@@ -220,6 +214,7 @@ export default function Page() {
       <section className="contact-layout section-gap">
         <article className="contact-form-card">
           <h2>Envíanos un Mensaje</h2>
+          <p className="contact-form-intro">Cuéntanos qué tienes en mente. Somos estudiantes como tú y respondemos rápido.</p>
           <form onSubmit={handleSubmit}>
             <label>
               Nombre Completo
@@ -280,24 +275,27 @@ export default function Page() {
           </form>
         </article>
 
-        <aside className="contact-side-stack">
-          <article className="side-card">
-            <h3>Información de Contacto</h3>
-            <ul className="contact-info-list">
-              {contactItemsToRender.map((item) => (
-                <li key={item.title} className="contact-info-item">
-                  <span className={`contact-icon ${item.iconClassName}`}>{item.icon}</span>
-                  <div>
-                    <strong>{item.title}</strong>
-                    <span>{item.value}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </article>
+        <aside className="contact-feature-panel">
+          <p className="contact-feature-kicker">Lead At ULima</p>
+          <h2>Hablemos</h2>
+          <p className="contact-feature-intro">Las buenas ideas empiezan con una conversación.</p>
 
-          <article className="side-card">
-            <h3>Redes Sociales</h3>
+          <p className="contact-response-time">Normalmente respondemos en menos de 24 horas.</p>
+          <blockquote className="contact-team-quote">“Toda gran idea empieza con alguien que se anima a escribir.”</blockquote>
+
+          <ul className="contact-info-list">
+            {contactItemsToRender.map((item) => (
+              <li key={item.title} className="contact-info-item">
+                <span className={`contact-icon ${item.iconClassName}`}>{item.icon}</span>
+                <div>
+                  <span>{item.value}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div className="contact-feature-socials">
+            <p>Síguenos</p>
             {socialItemsToRender.map((item) => (
               <a key={item.name} href={item.url} className="contact-social-link" target="_blank" rel="noreferrer">
                 <span className={`contact-icon ${item.iconClassName}`}>{item.icon}</span>
@@ -307,19 +305,23 @@ export default function Page() {
                 </span>
               </a>
             ))}
-          </article>
+          </div>
 
-          <article className="side-card">
-            <h3>Preguntas Frecuentes</h3>
-            {faqsToRender.map((faq) => (
-              <div key={faq.q} className="faq-item">
-                <h4>{faq.q}</h4>
-                <p>{faq.a}</p>
-              </div>
-            ))}
-          </article>
+          <a className="contact-feature-cta" href="/#unete">Únete al movimiento <FaArrowRight aria-hidden="true" /></a>
         </aside>
       </section>
+
+      {faqsToRender.length > 0 && (
+        <section className="contact-faq-section">
+          <h2>Preguntas Frecuentes</h2>
+          {faqsToRender.map((faq) => (
+            <div key={faq.q} className="faq-item">
+              <h4>{faq.q}</h4>
+              <p>{faq.a}</p>
+            </div>
+          ))}
+        </section>
+      )}
 
       <HomeFooter />
     </article>

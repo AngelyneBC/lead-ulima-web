@@ -14,9 +14,9 @@ const homeAssets = {
   member2: '/assets/figma/user2.png',
   member3: '/assets/figma/user3.png',
   excelencia: '/assets/figma/leadEvento.png',
-  talleres: '/assets/figma/LeadHome1.png',
-  networking: '/assets/figma/LeadHome2.jpeg',
-  impacto: '/assets/figma/LeadHome3.png',
+  talleres: '/assets/figma/LeadHome1.jpg',
+  networking: '/assets/figma/LeadHome2.jpg',
+  impacto: '/assets/figma/LeadHome3.jpg',
 }
 
 const marqueeWords = ['INNOVACIÓN', 'IMPACTO', 'COMUNIDAD', 'LIDERAZGO']
@@ -85,6 +85,7 @@ export default function Page() {
   }))
 
   const activePillar = carouselPillars[activePillarIndex]
+  const heroScrollProgress = Math.min(scrollY / 900, 1)
 
 
   const goToPrevPillar = () => {
@@ -100,11 +101,24 @@ export default function Page() {
   return (
     <article className="lead-page" data-node-id="1:92">
       {/* HERO SECTION — LAYOUT ASIMÉTRICO AWWWARDS / WINSCATS */}
-      <section className="home-hero">
+      <section
+        className="home-hero"
+        style={{
+          WebkitMaskImage: `linear-gradient(to bottom, rgba(0, 0, 0, ${1 - heroScrollProgress}) 0%, rgba(0, 0, 0, 1) ${20 + heroScrollProgress * 30}%)`,
+          maskImage: `linear-gradient(to bottom, rgba(0, 0, 0, ${1 - heroScrollProgress}) 0%, rgba(0, 0, 0, 1) ${20 + heroScrollProgress * 30}%)`,
+        }}
+      >
         {/* Fondo ambiental */}
         <div className="hero-cyber-ambient">
           <div className="ambient-beam beam-1" />
           <div className="ambient-beam beam-2" />
+        </div>
+        <div className="hero-geometry" aria-hidden="true">
+          <span className="hero-geometry-line hero-geometry-line-a" />
+          <span className="hero-geometry-line hero-geometry-line-b" />
+          <span className="hero-geometry-node hero-geometry-node-a" />
+          <span className="hero-geometry-node hero-geometry-node-b" />
+          <span className="hero-geometry-node hero-geometry-node-c" />
         </div>
 
         {/* ── COLUMNA IZQUIERDA: Texto + CTA ── */}
@@ -123,6 +137,7 @@ export default function Page() {
           </p>
 
           {/* CTA Magenta pill con efecto Ripple */}
+          <p className="hero-support-line">Más de 60 estudiantes construyendo liderazgo real, juntos.</p>
           <div className="hero-cta-group">
             <a href="/contacto" className="hero-glass-cta-btn">
               <span>Únete al movimiento</span>
@@ -190,7 +205,7 @@ export default function Page() {
       </section>
 
       {/* NUESTROS VALORES & INFINITE TICKER MARQUEE BAND */}
-      <ScrollReveal>
+      <ScrollReveal className="values-reveal">
         <section className="section-gap values-section-wrap" aria-label="Nuestros Valores">
           <div className="marquee-ticker-container">
             <div className="marquee-ticker-track">
@@ -210,8 +225,8 @@ export default function Page() {
       </ScrollReveal>
 
       {/* MISSION & VISION */}
-      <ScrollReveal delayMs={100}>
-        <section className="mission-grid section-gap">
+      <section className="mission-grid mission-flow-section section-gap">
+        <ScrollReveal className="mission-copy-reveal">
           <article className="panel-card">
             <div className="tab-row">
               <button
@@ -231,6 +246,7 @@ export default function Page() {
                 Visión
               </button>
             </div>
+            <div className="mission-tab-content" key={activeMissionTab}>
             {activeMissionTab === 'mission' ? (
               <>
                 <h2>Nuestra Misión</h2>
@@ -249,18 +265,20 @@ export default function Page() {
                 </p>
               </>
             )}
+            </div>
           </article>
-          <article className="media-card">
+        </ScrollReveal>
+        <ScrollReveal className="mission-media-reveal" delayMs={200}>
+          <article className="media-card mission-media-card">
             <img src={homeAssets.excelencia} alt="Excelencia e innovación" />
             <div className="media-caption">
               <span>Enfoque</span>
               <p>Excelencia &amp; Innovación</p>
             </div>
           </article>
-        </section>
-      </ScrollReveal>
+        </ScrollReveal>
+      </section>
 
-      {/* NUESTROS PILARES (FORMATO CAROUSEL IMAGEN 2) POSTERIOR A LEAD EN ACCIÓN */}
       {carouselPillars.length > 0 && activePillar && (
         <ScrollReveal delayMs={100}>
           <section className="section-gap pillars-preview">
@@ -273,18 +291,31 @@ export default function Page() {
               <button type="button" className="pillar-nav pillar-nav-prev" aria-label="Anterior" onClick={goToPrevPillar}>
                 ‹
               </button>
-              <article className="pillar-carousel-card">
-                <div className="pillar-carousel-icon-box">
-                  {activePillar.icon}
-                </div>
-                <h3 className="pillar-carousel-title">{activePillar.title}</h3>
-                <p className="pillar-carousel-desc">{activePillar.description}</p>
+              <article className="pillar-carousel-card" key={activePillar.id}>
+                <a className="pillar-carousel-link" href={`/pilares?pillar=${activePillarIndex + 1}`} aria-label={`Explorar el pilar ${activePillar.title}`}>
+                  <span className="pillar-carousel-number" aria-hidden="true">{String(activePillarIndex + 1).padStart(2, '0')}</span>
+                  <div className="pillar-carousel-icon-box">
+                    {activePillar.icon}
+                  </div>
+                  <div className="pillar-carousel-copy">
+                    <span className="pillar-carousel-kicker">
+                      Pilar {String(activePillarIndex + 1).padStart(2, '0')} / {String(carouselPillars.length).padStart(2, '0')}
+                    </span>
+                    <h3 className="pillar-carousel-title">{activePillar.title}</h3>
+                    <p className="pillar-carousel-desc">{activePillar.description}</p>
+                    <span className="pillar-carousel-explore">Explora este pilar <b aria-hidden="true">→</b></span>
+                  </div>
+                </a>
               </article>
               <button type="button" className="pillar-nav pillar-nav-next" aria-label="Siguiente" onClick={goToNextPillar}>
                 ›
               </button>
             </div>
-            <div className="pillar-dots" aria-label="Selección de pilares">
+            <div className="pillar-progress" aria-label="Selección de pilares">
+              <span className="pillar-progress-current">{String(activePillarIndex + 1).padStart(2, '0')}</span>
+              <span className="pillar-progress-track" aria-hidden="true"><span style={{ width: `${((activePillarIndex + 1) / carouselPillars.length) * 100}%` }} /></span>
+              <span className="pillar-progress-total">{String(carouselPillars.length).padStart(2, '0')}</span>
+              <div className="pillar-dots">
               {carouselPillars.map((pillar, index) => (
                 <button
                   key={pillar.id}
@@ -295,6 +326,7 @@ export default function Page() {
                   onClick={() => setActivePillarIndex(index)}
                 />
               ))}
+              </div>
             </div>
           </section>
         </ScrollReveal>
@@ -302,6 +334,7 @@ export default function Page() {
 
       {/* LEAD EN ACCIÓN */}
       <ScrollReveal delayMs={100}>
+      <div className="action-section-fullbleed">
         <section className="section-gap">
           <SectionHeading
             title="Lead At ULima en Acción"
@@ -344,8 +377,13 @@ export default function Page() {
               </div>
             </article>
           </div>
+          <div className="action-footer-cta">
+            <a href="/eventos">Ver todos los eventos <span aria-hidden="true">→</span></a>
+          </div>
         </section>
-      </ScrollReveal>
+      </div>
+    </ScrollReveal>
+
 
       {/* ALIANZAS ESTRATÉGICAS */}
       {alianzas.length > 0 && (

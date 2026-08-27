@@ -47,7 +47,20 @@ const fallbackPilares: Pilar[] = [
 export default function Page() {
   const [pillarsData, setPillarsData] = useState<PilarApi[]>([])
   const [isMobile, setIsMobile] = useState(false)
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(0)
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(() => {
+    if (typeof window === 'undefined') return 0
+    const requestedPillar = Number(new URLSearchParams(window.location.search).get('pillar'))
+    return Number.isInteger(requestedPillar) && requestedPillar > 0 ? requestedPillar - 1 : 0
+  })
+
+  useEffect(() => {
+    const requestedPillar = Number(new URLSearchParams(window.location.search).get('pillar'))
+    if (!Number.isInteger(requestedPillar) || requestedPillar < 1) return
+
+    window.setTimeout(() => {
+      document.getElementById(`pilar-${requestedPillar}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }, 180)
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -135,6 +148,7 @@ export default function Page() {
         </section>
       ) : (
         <section className="pillar-stack section-gap">
+          <div className="pillar-scroll-progress" aria-hidden="true"><span /></div>
           {pilares.map((pilar, index) => {
             const pillarImage =
               index === 0
@@ -144,8 +158,9 @@ export default function Page() {
                 : '/assets/figma/pilar3.png'
 
             return (
-              <article className={`pillar-row ${index % 2 === 1 ? 'reverse' : ''}`} key={pilar.title}>
+              <article id={`pilar-${index + 1}`} className={`pillar-row ${index % 2 === 1 ? 'reverse' : ''} ${index === 2 ? 'pillar-row--feature' : ''}`} key={pilar.title}>
                 <div className="pillar-copy">
+                  <span className="pillar-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   <span className="pillar-chip-icon">{pilar.icon}</span>
                   <span className="pillar-label">{pilar.label}</span>
                   <h2>{pilar.title}</h2>
