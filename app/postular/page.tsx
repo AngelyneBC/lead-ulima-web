@@ -12,3 +12,4 @@ export default async function PostularPage() {
   if (config.status === 'coming_soon') return <PostularComingSoon config={config} />
   return <PostularClosed config={config} />
 }
+

@@ -171,11 +171,6 @@ export default function Page() {
         },
       ]
 
-  const faqsToRender =
-    faqs.length > 0
-      ? faqs.map((faq) => ({ q: faq.question, a: faq.answer }))
-      : fallbackFaqs
-
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setSendStatus('')
