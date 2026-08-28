@@ -14,16 +14,6 @@ import {
   FaTiktok,
 } from 'react-icons/fa6'
 
-const fallbackFaqs = [
-  {
-    q: '¿Cómo puedo unirme a LEAD?',
-    a: 'Puedes postular a través del formulario de postulación en nuestra página principal durante nuestro proceso de convocatoria.',
-  },
-  {
-    q: '¿Cuándo son las convocatorias?',
-    a: 'Realizamos convocatorias dos veces al año: al inicio de cada semestre académico.',
-  }
-]
 
 type ContactInfoItem = {
   id: number
@@ -31,11 +21,6 @@ type ContactInfoItem = {
   value: string
 }
 
-type FaqItem = {
-  id: number
-  question: string
-  answer: string
-}
 
 const socialItems = [
   {
@@ -85,7 +70,6 @@ export default function Page() {
   const [sendStatus, setSendStatus] = useState<string>('')
   const [socialLinks, setSocialLinks] = useState<SocialLinkItem[]>([])
   const [contactInfo, setContactInfo] = useState<ContactInfoItem[]>([])
-  const [faqs, setFaqs] = useState<FaqItem[]>([])
 
   useEffect(() => {
     let active = true
@@ -93,19 +77,16 @@ export default function Page() {
     Promise.all([
       fetch('/api/public/social-links').then((res) => (res.ok ? res.json() : [])),
       fetch('/api/public/contact-info').then((res) => (res.ok ? res.json() : [])),
-      fetch('/api/public/faqs').then((res) => (res.ok ? res.json() : [])),
     ])
-      .then(([socialData, contactData, faqData]) => {
+      .then(([socialData, contactData]) => {
         if (!active) return
         if (Array.isArray(socialData)) setSocialLinks(socialData)
         if (Array.isArray(contactData)) setContactInfo(contactData)
-        if (Array.isArray(faqData)) setFaqs(faqData)
       })
       .catch(() => {
         if (!active) return
         setSocialLinks([])
         setContactInfo([])
-        setFaqs([])
       })
 
     return () => {
