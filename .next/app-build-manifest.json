@@ -16,15 +16,20 @@
       "static/chunks/main-app.js",
       "static/chunks/app/api/public/social-links/route.js"
     ],
+    "/api/public/alianzas/route": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/api/public/alianzas/route.js"
+    ],
     "/api/public/pillars/route": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/api/public/pillars/route.js"
     ],
-    "/api/public/alianzas/route": [
+    "/postular/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/api/public/alianzas/route.js"
+      "static/chunks/app/postular/page.js"
     ],
     "/nosotros/page": [
       "static/chunks/webpack.js",
@@ -50,6 +55,21 @@
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/pilares/page.js"
+    ],
+    "/contacto/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/contacto/page.js"
+    ],
+    "/api/public/faqs/route": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/api/public/faqs/route.js"
+    ],
+    "/api/public/contact-info/route": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/api/public/contact-info/route.js"
     ]
   }
 }

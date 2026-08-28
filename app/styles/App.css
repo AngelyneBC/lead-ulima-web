@@ -4424,16 +4424,28 @@
    SCROLL REVEAL (FADE-IN & SLIDE UP 20PX)
    ========================================================================== */
 .scroll-reveal-container {
-  opacity: 0.85;
-  transform: translateY(30px);
-  transition: opacity 0.80s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
 .scroll-reveal-container.is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+.postular-benefit-reveal {
+  opacity: 0;
+  transform: translateY(50px) scale(0.95);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.postular-benefit-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 /* ==========================================================================
@@ -4940,6 +4952,234 @@ body {
 @keyframes pillarMobileOpen { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes pillarVisualReveal { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0); } }
 @keyframes pillarVisualFloat { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+/* =========================================
+   SECCIÓN POSTULAR - PALETA MAGENTA/LEAD
+   (Con Ancla de Impacto Visual)
+   ========================================= */
+
+.postular-page { 
+  min-height: 100vh; 
+  padding: 118px 20px 80px; 
+  background: #020c41; 
+  scrollbar-width: thin;
+  scrollbar-color: #e6007e #020c41;
+}
+.postular-page::-webkit-scrollbar { width: 8px; }
+.postular-page::-webkit-scrollbar-track { background: #020c41; }
+.postular-page::-webkit-scrollbar-thumb { background: #e6007e; border-radius: 4px; }
+
+.postular-page ::selection { background: rgba(230, 0, 126, 0.3); color: #fff; }
+
+.postular-hero, .postular-section { width: min(1120px, 100%); margin-inline: auto; }
+.postular-hero { max-width: 850px; padding: clamp(42px, 8vw, 88px) 0 0; text-align: center; } /* Quitado padding bottom para tensión */
+.postular-eyebrow, .postular-section-heading > p { margin: 0 0 14px; color: #ef2f7f; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; font-size: .76rem; }
+.postular-hero h1, .postular-section h2 { margin: 0; color: #fff; letter-spacing: -.045em; line-height: 1.04; }
+.postular-hero h1 { font-size: clamp(3rem, 8vw, 6.2rem); }
+.postular-lead { margin: 22px 0 0; color: #fff; font-size: clamp(1.35rem, 2.9vw, 1.85rem); font-weight: 800; text-shadow: 0 0 28px rgba(230,0,126,.25), 0 2px 8px rgba(0,0,0,.4); }
+.postular-message { max-width: 620px; margin: 14px auto 0; color: rgba(255,255,255,.75); font-size: 1.05rem; line-height: 1.6; } /* Margin bottom a 0 */
+.postular-dates { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 24px 0; color: #ef2f7f; font-weight: 600; }
+
+/* Prueba social contundente en #ef2f7f */
+.postular-social-proof { margin: 10px 0 0; color: #ef2f7f; text-align: center; font-weight: 800; font-size: 1.1rem; text-shadow: 0 0 18px rgba(230,0,126,.3); }
+
+/* Formulario e Inputs */
+.waitlist-form { display: grid; max-width: 100%; margin: 0 auto; gap: 16px; } 
+.waitlist-form input { width: 100%; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 15px 16px; color: #fff; background: rgba(2, 12, 65, 0.6); font: inherit; outline: none; transition: border-color .2s, box-shadow .2s; }
+.waitlist-form input:focus { border-color: #e6007e; box-shadow: 0 0 0 3px rgba(230, 0, 126, 0.2); }
+.waitlist-form label { margin-bottom: 14px; display: block; }
+
+/* Botón Principal */
+.postular-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; border: 0; border-radius: 12px; padding: 14px 22px; color: #fff; background: linear-gradient(100deg, #e6007e, #ef2f7f); box-shadow: 0 12px 30px rgba(230,0,126,.4); font: 800 1rem/1 'Inter', sans-serif; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.postular-button:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(230,0,126,.6); }
+.postular-button:disabled { cursor: wait; opacity: .7; transform: none; }
+.postular-button--link { margin-top: 12px; }
+
+.waitlist-message, .postular-form-disabled { margin: 2px 0 0; color: rgba(255,255,255,.76); line-height: 1.45; }
+.waitlist-message { display: flex; justify-content: center; align-items: center; gap: 8px; }
+.waitlist-message.is-success { color: #86efac; }
+.waitlist-message.is-error { color: #fda4af; }
+
+.postular-section { margin-top: clamp(52px, 8vw, 100px); }
+.postular-section-heading { text-align: center; }
+.postular-section h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+.postular-benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
+
+/* Cards con presencia */
+.postular-benefit-card { border: 1px solid #e6007e; border-radius: 18px; padding: 24px; background: rgba(2,12,65,.7); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; box-shadow: 0 8px 24px rgba(230,0,126,.12); } 
+.postular-benefit-card:hover { transform: scale(1.025); border-color: rgba(230,0,126,.85); box-shadow: 0 18px 40px rgba(230,0,126,.25); }
+.postular-benefit-card svg { color: #ef2f7f; font-size: 1.55rem; }
+.postular-benefit-card h3 { margin: 18px 0 9px; font-size: 1.06rem; color: #fff; }
+.postular-benefit-card p, .postular-explore p { margin: 0; color: rgba(255,255,255,.68); line-height: 1.55; }
+
+.postular-divider { border-color: rgba(230, 0, 126, 0.15); }
+
+.postular-explore { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; padding: clamp(28px, 5vw, 52px); border: 1px solid rgba(230,0,126,.25); border-radius: 22px; background: linear-gradient(135deg, rgba(230,0,126,.14), rgba(2,12,65,.5)); }
+.postular-explore h2 { margin-bottom: 12px; }
+.postular-links { display: grid; align-content: center; gap: 12px; }
+.postular-links a, .postular-company-link { display:flex; justify-content: space-between; align-items:center; gap: 12px; color: #fff; text-decoration: none; font-weight: 750; }
+.postular-links a { padding: 15px; border: 1px solid rgba(255,255,255,.13); border-radius: 12px; }
+.postular-company-link { grid-column: 1 / -1; color: #ef2f7f; }
+
+.postular-testimonials { text-align: center; }
+.postular-testimonials > div { display:grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 32px; }
+.postular-testimonials blockquote { margin:0; padding: 24px; border-left: 3px solid #e6007e; border-radius: 0 15px 15px 0; background: rgba(2,12,65,.5); color: rgba(255,255,255,.86); text-align:left; line-height:1.55; }
+.postular-testimonials cite { display:block; margin-top:14px; color:#ef2f7f; font-style:normal; font-weight:700; }
+
+@media (max-width: 760px) { .postular-page { padding-inline: 16px; } .postular-benefits, .postular-testimonials > div, .postular-explore { grid-template-columns: 1fr; } .postular-company-link { grid-column: auto; } .postular-benefit-card { padding: 20px; } }
+
+/* Hero Convocatoria Cerrada */
+.postular-hero--closed { position: relative; isolation: isolate; overflow: hidden; }
+.postular-hero--closed::before { position: absolute; z-index: -1; inset: 5% 12%; border-radius: 50%; background: rgba(230,0,126,.12); filter: blur(45px); content: ''; }
+
+/* Badge Convocatoria Cerrada */
+.postular-status-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 22px; border: 1px solid #e6007e; border-radius: 999px; padding: 9px 13px; color: rgba(255, 255, 255, 0.7) ; background: rgba(230,0,126,.15); font-size: .7rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.postular-status-badge span { width: 8px; height: 8px; border-radius: 50%; background: #ef2f7f; box-shadow: 0 0 12px 4px rgba(239, 47, 127, 0.6); animation: postularBadgeDotPulse 1.5s ease-in-out infinite; }
+
+.postular-urgency { margin: 18px auto 0; max-width: 610px; color: rgba(255, 255, 255, 0.8) ; font-weight: 700; line-height: 1.5; }
+.postular-form-note { margin: 13px 0 0; color: rgba(255,255,255,.52); font-size: .82rem; }
+
+/* Zorrito Flotante (Base oculto, se muestra en form-shell) */
+.postular-fox { display: none; } 
+
+.postular-hero h1 { animation: postularHeroIn 760ms cubic-bezier(.16,1,.3,1) both; }
+.postular-hero .postular-lead { animation: postularHeroIn 760ms cubic-bezier(.16,1,.3,1) 150ms both; }
+.postular-hero .postular-urgency { animation: postularHeroIn 760ms cubic-bezier(.16,1,.3,1) 280ms both; }
+.postular-hero .postular-message { animation: postularHeroIn 760ms cubic-bezier(.16,1,.3,1) 380ms both; }
+.postular-hero .waitlist-form { animation: none; } /* Quitamos animación de slide up al form para que no choque con el contenedor */
+
+.postular-benefit-reveal { min-width: 0; }
+.postular-benefit-card { position: relative; height: 100%; overflow: hidden; }
+.postular-benefit-card > svg { font-size: 2rem; transition: transform .25s cubic-bezier(.16,1,.3,1); }
+.postular-benefit-card:hover > svg { transform: translateY(-4px) scale(1.12); animation: postularIconBounce .5s ease; }
+
+.postular-card-badge { position: absolute; top: 15px; right: 14px; border-radius: 99px; padding: 5px 7px; color: #ef2f7f; background: rgba(230,0,126,.2); font-size: .61rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+
+/* Marquee */
+.postular-members-marquee { margin-top: 30px; overflow: hidden; mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%); }
+.postular-members-track { display: flex; width: max-content; gap: 12px; animation: postularMarquee 16s linear infinite; }
+.postular-member { display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 7px 14px 7px 7px; color: #fff; background: rgba(2,12,65,.6); font-size: .86rem; font-weight: 700; }
+.postular-member img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+
+.postular-explore { display: block; }
+.postular-explore-heading { max-width: 670px; }
+.postular-explore-heading h2 { margin-bottom: 12px; }
+.postular-explore-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 30px; }
+
+.postular-explore-card { display: block; min-height: 238px; border: 1px solid #e6007e; border-radius: 17px; padding: 25px; color: #fff; background: rgba(2,12,65,.7); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; box-shadow: 0 8px 24px rgba(230,0,126,.12); } 
+.postular-explore-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px rgba(230,0,126,.25); }
+
+.postular-explore-card > svg { color: #ef2f7f; font-size: 2rem; }
+.postular-explore-card h3 { margin: 22px 0 9px; font-size: 1.25rem; }
+.postular-explore-card p { min-height: 48px; }
+.postular-explore-card span { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; color: rgba(255, 255, 255, 0.5) ; font-weight: 800; }
+.postular-explore-card span svg, .postular-company-link svg { transition: transform .2s ease; }
+.postular-explore-card:hover span svg, .postular-company-link:hover svg { transform: translateX(5px); }
+
+/* Card WhatsApp */
+.postular-whatsapp-card { border-color: rgba(230,0,126,.44); background: linear-gradient(145deg, #e6007e, #7b2d8e); box-shadow: 0 12px 30px rgba(230,0,126,.3); }
+.postular-whatsapp-card > svg { color: #fff; }
+.postular-whatsapp-card span { color: #ef2f7f; }
+
+.postular-company-link { margin-top: 26px; width: fit-content; }
+
+.motion-ready .postular-value, .motion-ready .postular-explore { opacity: 0; transform: translateY(38px) scale(.985); transition: opacity 720ms cubic-bezier(.16,1,.3,1), transform 720ms cubic-bezier(.16,1,.3,1); }
+.motion-ready .postular-value.is-in-view, .motion-ready .postular-explore.is-in-view { opacity: 1; transform: translateY(0) scale(1); }
+
+@keyframes postularHeroIn { from { opacity: 0; transform: translateY(22px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } } 
+@keyframes postularHeroFoxFloat { 0%, 100% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(-5deg) translateY(-6px); } } 
+@keyframes postularPulse { 70% { box-shadow: 0 0 0 7px rgba(230,0,126,0); } 100% { box-shadow: 0 0 0 0 rgba(230,0,126,0); } } 
+@keyframes postularBadgeDotPulse { 0%, 100% { opacity: 1; box-shadow: 0 0 12px 4px rgba(239,47,127,0.6); } 50% { opacity: .65; box-shadow: 0 0 20px 6px rgba(239,47,127,0.2); } }
+@keyframes postularIconBounce { 50% { transform: translateY(-8px) scale(1.18); } } 
+@keyframes postularMarquee { to { transform: translateX(-50%); } } 
+@keyframes postularFormGlow { 0%, 100% { box-shadow: 0 20px 60px rgba(230,0,126,.22), inset 0 1px rgba(255,255,255,.07); } 50% { box-shadow: 0 20px 60px rgba(230,0,126,.35), 0 0 50px rgba(230,0,126,.15), inset 0 1px rgba(255,255,255,.07); } }
+
+@media (prefers-reduced-motion: reduce) { .postular-status-badge span, .postular-hero h1, .postular-hero .waitlist-form, .postular-hero .postular-lead, .postular-hero .postular-urgency, .postular-hero .postular-message, .postular-members-track, .postular-form-shell { animation: none; } .motion-ready .postular-value, .motion-ready .postular-explore { opacity: 1; transform: none; } }
+@media (max-width: 760px) { .postular-explore-cards { grid-template-columns: 1fr; } .postular-explore-card { min-height: 0; } .postular-explore-card p { min-height: 0; } }
+
+/* =========================================
+   REFUERZO DE IDENTIDAD VISUAL POSTULAR
+   ========================================= */
+
+/* Hero Background Agresivo */
+.postular-page { background: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(230, 0, 126, 0.28) 0%, rgba(180, 77, 255, 0.12) 45%, #020c41 75%); }
+
+.postular-status-badge { box-shadow: 0 0 22px rgba(230,0,126,.34), inset 0 0 14px rgba(230,0,126,.08); }
+.postular-lead { color: #fff; text-shadow: 0 0 30px rgba(230,0,126,.35), 0 2px 10px rgba(0,0,0,.5); font-weight: 800; letter-spacing: -.01em; }
+.postular-urgency { color: #fce7f3; text-shadow: 0 0 24px rgba(230,0,126,.35), 0 2px 8px rgba(0,0,0,.4); font-weight: 800; font-size: 1.08rem; }
+
+/* Contenedor del Formulario: EL ANCLA DE PESO VISUAL */
+.postular-form-shell { 
+  position: relative;
+  max-width: 560px; /* Ancho con presencia */
+  margin: 20px auto 0; /* Tensión: muy pegado al hero */
+  border: 1px solid rgba(230, 0, 126, 0.5); /* Borde más visible */
+  border-bottom: 5px solid #e6007e; /* Corte de color fuerte inferior */
+  border-radius: 20px; 
+  padding: 32px 28px; /* Más aire interno */
+  background: rgba(7, 15, 52, 0.95); /* Fondo casi sólido */
+  box-shadow: 0 20px 60px rgba(230,0,126,.22), inset 0 1px rgba(255,255,255,.07); 
+  animation: postularFormGlow 4s ease-in-out infinite; 
+  overflow: visible; /* Para que el zorrito pueda salirse */
+}
+.postular-form-shell .waitlist-form { animation: none; }
+.postular-form-shell:focus-within { border-color: rgba(239,47,127,.82); border-bottom-color: #ef2f7f; box-shadow: 0 20px 60px rgba(230,0,126,.35), 0 0 0 4px rgba(230,0,126,.12); }
+.postular-form-shell .postular-form-note { margin-bottom: 0; }
+
+/* Zorrito Integrado de Peso */
+.postular-form-shell .postular-fox { 
+  display: block;
+  position: absolute;
+  right: -25px; 
+  bottom: -18px; 
+  width: 140px; /* Más grande */
+  opacity: .85; /* Más opaco y presente */
+  z-index: 2;
+  pointer-events: none;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+  animation: postularFoxBreathe 3.2s ease-in-out infinite; 
+}
+.postular-form-shell:has(.postular-button:hover) .postular-fox { transform: translateY(-8px) rotate(2deg) scale(1.05); animation: postularFoxBounce .6s ease; }
+
+/* Iconos en Círculos */
+.postular-benefit-icon { display: grid; place-items: center; width: 58px; height: 58px; border: 1px solid rgba(230,0,126,.32); border-radius: 50%; color: #ef2f7f; background: rgba(230,0,126,.15); box-shadow: inset 0 0 18px rgba(230,0,126,.11), 0 8px 20px rgba(230,0,126,.12); }
+.postular-benefit-card > .postular-benefit-icon svg { font-size: 1.65rem; }
+.postular-benefit-card:hover { border-color: #e6007e; box-shadow: 0 18px 40px rgba(230,0,126,.25), inset 0 0 22px rgba(230,0,126,.07); }
+.postular-benefit-card:hover .postular-benefit-icon { background: rgba(230,0,126,.28); box-shadow: 0 0 24px rgba(230,0,126,.32); }
+.postular-benefit-card:hover .postular-benefit-icon svg { animation: postularIconBounce .5s ease; }
+
+.postular-members-marquee { margin-top: 30px; overflow: hidden; mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%); }
+.postular-members-track { animation-duration: 9s; }
+.postular-member-fox { object-fit: contain !important; background: rgba(230,0,126,.18); }
+
+.postular-explore { position: relative; overflow: hidden; }
+.postular-explore-card:first-child > svg { border-radius: 14px; padding: 10px; box-sizing: content-box; color: #ef2f7f; background: rgba(230,0,126,.22); box-shadow: 0 0 22px rgba(230,0,126,.2); }
+.postular-explore-card:first-child span { color: #ef2f7f; }
+.postular-explore-fox { position: absolute; right: -17px; bottom: -32px; width: 130px; opacity: .54; pointer-events: none; transform: rotate(-6deg); }
+
+.waitlist-message { flex-direction: column; margin-top: 8px; }
+.waitlist-message p { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; }
+.waitlist-message img { width: 78px; height: 78px; object-fit: contain; animation: postularSuccessPop .48s cubic-bezier(.16,1,.3,1) both; }
+
+/* Puntos decorativos flotantes */
+.postular-floating-dot { position: absolute; width: 6px; height: 6px; background-color: #ef2f7f; border-radius: 50%; animation: postularDotFloat 6s ease-in-out infinite; pointer-events: none; }
+.dot-1 { top: 15%; left: 10%; opacity: 0.9; }
+.dot-2 { top: 25%; right: 15%; opacity: 0.6; animation-delay: 2s; }
+.dot-3 { bottom: 20%; left: 20%; opacity: 0.8; animation-delay: 4s; }
+
+@keyframes postularFoxBreathe { 0%, 100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translateY(-7px) rotate(-4deg); } }
+@keyframes postularFoxBounce { 0% { transform: translateY(0) rotate(-7deg) scale(1); } 40% { transform: translateY(-14px) rotate(3deg) scale(1.08); } 70% { transform: translateY(-4px) rotate(-2deg) scale(1.03); } 100% { transform: translateY(0) rotate(-7deg) scale(1); } }
+@keyframes postularSuccessPop { from { opacity: 0; transform: scale(.45) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes postularDotFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+@media (prefers-reduced-motion: reduce) { .postular-fox, .waitlist-message img, .postular-form-shell, .postular-floating-dot { animation: none; } .postular-form-shell:has(.postular-button:hover) .postular-fox { animation: none; } }
+@media (max-width: 760px) { 
+  .postular-form-shell { padding: 24px 18px; margin-top: 12px; } 
+  .postular-form-shell .postular-fox { width: 100px; right: -15px; bottom: -12px; opacity: .7; }
+  .postular-explore-fox { width: 85px; opacity: .35; } 
+}
+
 
 /* The mobile stack is rendered after hydration. Animate it on mount instead
    of depending on IntersectionObserver, which could otherwise leave it hidden. */

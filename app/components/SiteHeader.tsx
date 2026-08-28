@@ -53,7 +53,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <Link className="header-cta" href="/contacto" onClick={() => setIsMenuOpen(false)}>
+        <Link className="header-cta" href="/postular" onClick={() => setIsMenuOpen(false)}>
           Postular
         </Link>
       </div>

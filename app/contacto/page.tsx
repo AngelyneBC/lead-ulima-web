@@ -214,7 +214,7 @@ export default function Page() {
       <section className="contact-layout section-gap">
         <article className="contact-form-card">
           <h2>Envíanos un Mensaje</h2>
-          <p className="contact-form-intro">Cuéntanos qué tienes en mente. Somos estudiantes como tú y respondemos rápido.</p>
+          <p className="contact-form-intro">Cuéntanos qué tienes en mente.</p>
           <form onSubmit={handleSubmit}>
             <label>
               Nombre Completo
@@ -311,17 +311,7 @@ export default function Page() {
         </aside>
       </section>
 
-      {faqsToRender.length > 0 && (
-        <section className="contact-faq-section">
-          <h2>Preguntas Frecuentes</h2>
-          {faqsToRender.map((faq) => (
-            <div key={faq.q} className="faq-item">
-              <h4>{faq.q}</h4>
-              <p>{faq.a}</p>
-            </div>
-          ))}
-        </section>
-      )}
+      
 
       <HomeFooter />
     </article>

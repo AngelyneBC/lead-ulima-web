@@ -14,6 +14,8 @@ const motionSelectors = [
   '.contact-layout',
   '.events-grid',
   '.team-group-grid',
+  '.postular-value',
+  '.postular-explore',
 ]
 
 export function ScrollMotion() {

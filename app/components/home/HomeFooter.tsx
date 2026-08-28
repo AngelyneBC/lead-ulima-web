@@ -61,7 +61,7 @@ export function HomeFooter() {
         <p>
           Únete a la próxima generación de líderes que están transformando el Perú.
         </p>
-        <a href="/contacto" className="light-btn">
+        <a href="/postular" className="light-btn">
           Postular al capítulo
         </a>
 
