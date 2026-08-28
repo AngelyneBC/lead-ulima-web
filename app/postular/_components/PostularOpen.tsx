@@ -4,8 +4,14 @@ import type { PostulacionConfig } from '@/lib/postulacion'
 
 function dateLabel(value: string | null) {
   if (!value) return null
+
   const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? null : new Intl.DateTimeFormat('es-PE', { dateStyle: 'long' }).format(date)
+  if (Number.isNaN(date.getTime())) return null
+
+  return new Intl.DateTimeFormat('es-PE', {
+    day: '2-digit',
+    month: 'short',
+  }).format(date).replace('.', '') 
 }
 
 export function PostularOpen({ config }: { config: PostulacionConfig }) {

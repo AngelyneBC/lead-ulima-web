@@ -9,7 +9,7 @@ export function PostularClosed({ config }: { config: PostulacionConfig }) {
       <p className="postular-eyebrow">Postula a LEAD At ULima</p>
       <h1>Convocatoria cerrada</h1>
       <p className="postular-lead">Tu próxima oportunidad empieza aquí.</p>
-      <p className="postular-urgency">Más personas ya están en la lista de espera de la última convocatoria.</p>
+      <p className="postular-urgency">Más personas ya están en la lista de espera.</p>
       <p className="postular-message">{config.next_open_message}</p>
       <div className="postular-form-shell">
         <WaitlistForm enabled={config.waitlist_enabled} />

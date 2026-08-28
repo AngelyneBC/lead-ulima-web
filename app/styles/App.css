@@ -4978,8 +4978,15 @@ body {
 .postular-hero h1 { font-size: clamp(3rem, 8vw, 6.2rem); }
 .postular-lead { margin: 22px 0 0; color: #fff; font-size: clamp(1.35rem, 2.9vw, 1.85rem); font-weight: 800; text-shadow: 0 0 28px rgba(230,0,126,.25), 0 2px 8px rgba(0,0,0,.4); }
 .postular-message { max-width: 620px; margin: 14px auto 0; color: rgba(255,255,255,.75); font-size: 1.05rem; line-height: 1.6; } /* Margin bottom a 0 */
-.postular-dates { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 24px 0; color: #ef2f7f; font-weight: 600; }
-
+.postular-dates {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 12px 28px; /* quita el margin-top y deja más espacio abajo */
+  color: #ef2f7f;
+  font-weight: 600;
+}
 /* Prueba social contundente en #ef2f7f */
 .postular-social-proof { margin: 10px 0 0; color: #ef2f7f; text-align: center; font-weight: 800; font-size: 1.1rem; text-shadow: 0 0 18px rgba(230,0,126,.3); }
 
@@ -4990,10 +4997,10 @@ body {
 .waitlist-form label { margin-bottom: 14px; display: block; }
 
 /* Botón Principal */
-.postular-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; border: 0; border-radius: 12px; padding: 14px 22px; color: #fff; background: linear-gradient(100deg, #e6007e, #ef2f7f); box-shadow: 0 12px 30px rgba(230,0,126,.4); font: 800 1rem/1 'Inter', sans-serif; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.postular-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border: 0; border-radius: 12px; padding: 14px 14px; color: #fff; background: linear-gradient(100deg, #e6007e, #ef2f7f); box-shadow: 0 12px 30px rgba(230,0,126,.4); font: 800 1rem/1 'Inter', sans-serif; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
 .postular-button:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(230,0,126,.6); }
 .postular-button:disabled { cursor: wait; opacity: .7; transform: none; }
-.postular-button--link { margin-top: 12px; }
+.postular-button--link { margin-top: 20px; }
 
 .waitlist-message, .postular-form-disabled { margin: 2px 0 0; color: rgba(255,255,255,.76); line-height: 1.45; }
 .waitlist-message { display: flex; justify-content: center; align-items: center; gap: 8px; }
