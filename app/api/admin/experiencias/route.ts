@@ -51,7 +51,7 @@ async function handler(req: NextRequest) {
       if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 })
 
       await deleteExperiencia(id)
-      return NextResponse.json({}, { status: 204 })
+      return NextResponse.json({ success: true, message: 'Experiencia eliminada' })
     }
 
     return NextResponse.json({ error: 'Method not allowed' }, { status: 405 })

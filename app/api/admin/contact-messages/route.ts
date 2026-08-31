@@ -15,7 +15,7 @@ async function handler(req: NextRequest) {
       if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
 
       await deleteContactMessage(id);
-      return NextResponse.json({}, { status: 204 });
+      return NextResponse.json({ success: true });
     }
 
     return NextResponse.json({ error: 'Method not allowed' }, { status: 405 });

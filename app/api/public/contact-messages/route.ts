@@ -30,11 +30,12 @@ export async function POST(req: NextRequest) {
     // 2. Enviar correo a través de Resend
     const resend = new Resend(resendApiKey);
 
+    const messageId = result?.id ? `(#${result.id})` : ''
     const { error: resendError } = await resend.emails.send({
       from: 'LEAD ULima Contacto <onboarding@resend.dev>',
       to: recipient,
       replyTo: data.email,
-      subject: `[LEAD Ulima] ${data.subject}`,
+      subject: `[LEAD Ulima] Mensaje de ${data.name.trim()}: ${data.subject.trim()} ${messageId}`.trim(),
       text: `Nombre: ${data.name}\nCorreo: ${data.email}\nAsunto: ${data.subject}\n\nMensaje:\n${data.message}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #111; line-height: 1.6;">

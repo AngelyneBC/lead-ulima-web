@@ -36,7 +36,7 @@ async function handler(req: NextRequest) {
 
       await deletePillar(id);
       invalidatePattern('pillars:*');
-      return NextResponse.json({}, { status: 204 });
+      return NextResponse.json({ success: true });
     }
 
     return NextResponse.json({ error: 'Method not allowed' }, { status: 405 });

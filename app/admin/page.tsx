@@ -347,7 +347,7 @@ export default function AdminPage() {
       if (response.status === 403) {
         throw new Error('Credenciales invalidas. Verifica ADMIN_ACCESS_KEY en .env')
       }
-      if (!response.ok && response.status !== 204) {
+      if (!response.ok) {
         const data = await response.json().catch(() => ({}))
         throw new Error(data.error || 'No se pudo eliminar')
       }

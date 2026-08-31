@@ -276,6 +276,7 @@ export default function AdminExperienciasPage() {
     if (!window.confirm('¿Seguro que deseas eliminar esta entrada? Esta acción no se puede deshacer.')) return
     setSaving(true)
     setError('')
+    setMessage('')
     try {
       const res = await fetch('/api/admin/experiencias', {
         method: 'DELETE',
@@ -285,7 +286,10 @@ export default function AdminExperienciasPage() {
         },
         body: JSON.stringify({ id }),
       })
-      if (!res.ok && res.status !== 204) throw new Error('No se pudo eliminar')
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}))
+        throw new Error(d.error || 'No se pudo eliminar la entrada')
+      }
       await loadExperiencias()
       if (editingId === id) handleCancelEdit()
       setMessage('Entrada eliminada de la base de datos.')
@@ -329,6 +333,8 @@ export default function AdminExperienciasPage() {
 
   // Manejo de Comentarios
   const handleToggleAprobado = async (id: number, currentStatus: boolean) => {
+    setError('')
+    setMessage('')
     try {
       const res = await fetch('/api/admin/comentarios', {
         method: 'PUT',
@@ -338,7 +344,10 @@ export default function AdminExperienciasPage() {
         },
         body: JSON.stringify({ id, aprobado: !currentStatus }),
       })
-      if (!res.ok) throw new Error('Error al actualizar estado')
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}))
+        throw new Error(d.error || 'Error al actualizar estado')
+      }
       await loadComentarios()
       setMessage(!currentStatus ? 'Comentario aprobado y visible públicamente.' : 'Comentario ocultado.')
     } catch (err: unknown) {
@@ -348,6 +357,8 @@ export default function AdminExperienciasPage() {
 
   const handleDeleteComentario = async (id: number) => {
     if (!window.confirm('¿Eliminar este comentario permanentemente?')) return
+    setError('')
+    setMessage('')
     try {
       const res = await fetch('/api/admin/comentarios', {
         method: 'DELETE',
@@ -357,11 +368,14 @@ export default function AdminExperienciasPage() {
         },
         body: JSON.stringify({ id }),
       })
-      if (!res.ok && res.status !== 204) throw new Error('No se pudo eliminar')
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}))
+        throw new Error(d.error || 'No se pudo eliminar el comentario')
+      }
       await loadComentarios()
-      setMessage('Comentario eliminado.')
+      setMessage('Comentario eliminado correctamente.')
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Error inesperado')
+      setError(err instanceof Error ? err.message : 'Error inesperado al eliminar el comentario')
     }
   }
 
@@ -668,7 +682,7 @@ export default function AdminExperienciasPage() {
                   <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                     <div className="status-selector-card">
                       <div className="status-selector-header">
-                        <p>Los borradores se guardan en la base de datos con <code>publicado = false</code> y permanecen ocultos al público.</p>
+                        <p>Los borradores permanecen ocultos.</p>
                       </div>
                       <div className="status-radio-group">
                         <label className={`status-radio-option ${formExp.publicado ? 'is-selected is-published' : ''}`}>
@@ -893,7 +907,7 @@ export default function AdminExperienciasPage() {
                 <div>
                   <h3>Moderación de Comentarios</h3>
                   <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)' }}>
-                    Los comentarios de visitantes se guardan con <code>aprobado = false</code> y solo se muestran en la web cuando los apruebas.
+                    Los comentarios se muestran en la web cuando los apruebas.
                   </p>
                 </div>
                 <div style={{ display: 'flex', gap: '8px' }}>

@@ -26,7 +26,7 @@
 
 .admin-page {
   min-height: 100vh;
-  background: var(--color-bg);
+  background: transparent !important;
   color: var(--color-text);
 }
 
@@ -37,7 +37,7 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: linear-gradient(135deg, rgba(15, 20, 40, 1), rgba(22, 30, 82, 0.8));
+  background: transparent !important;
 }
 
 .admin-login-card {
@@ -280,6 +280,7 @@
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -475,6 +476,7 @@
     opacity: 0;
     transform: translateY(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -777,7 +779,7 @@
 }
 
 /* STATUS MESSAGES */
-p[style*="color: #9dffcb"], 
+p[style*="color: #9dffcb"],
 p[style*="color: #ff8c8c"] {
   padding: var(--spacing-md);
   border-radius: var(--radius-md);
@@ -1593,5 +1595,3 @@ p[style*="color: #ff8c8c"] {
 .blog-article-text .blog-spacer {
   height: 12px;
 }
-
-

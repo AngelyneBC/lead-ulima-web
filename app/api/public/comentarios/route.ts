@@ -66,10 +66,11 @@ export async function POST(req: NextRequest) {
     const resend = new Resend(resendApiKey)
     const adminUrl = `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/admin/experiencias`
 
+    const commentId = result?.id ? `(#${result.id})` : ''
     const { error: resendError } = await resend.emails.send({
       from: 'LEAD ULima <onboarding@resend.dev>',
       to: recipient,
-      subject: `[LEAD ULima] Nuevo comentario pendiente de aprobación`,
+      subject: `[LEAD ULima] Comentario de ${body.nombre.trim()} en "${tituloEntrada}" ${commentId}`.trim(),
       text: [
         'Nuevo comentario en Experiencia Lead',
         '',

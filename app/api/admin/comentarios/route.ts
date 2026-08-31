@@ -26,7 +26,7 @@ async function handler(req: NextRequest) {
       if (!body.id) return NextResponse.json({ error: 'ID required' }, { status: 400 })
 
       await deleteComentario(body.id)
-      return NextResponse.json({}, { status: 204 })
+      return NextResponse.json({ success: true, message: 'Comentario eliminado' })
     }
 
     return NextResponse.json({ error: 'Method not allowed' }, { status: 405 })
