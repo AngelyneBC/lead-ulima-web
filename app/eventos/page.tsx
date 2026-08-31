@@ -131,7 +131,7 @@ export default function Page() {
         <p className="events-context">{upcomingCount > 0 ? `${upcomingCount} próximo${upcomingCount === 1 ? '' : 's'} en agenda` : 'Nueva agenda en preparación'} · {mappedEvents.length} evento{mappedEvents.length === 1 ? '' : 's'} registrados</p>
       </PageIntro>
 
-      <section className={`events-grid section-gap ${isPastView ? 'events-grid--past' : ''}`}>
+      <section className={`events-grid section-gap is-in-view ${isPastView ? 'events-grid--past' : ''}`}>
         {loading && (
           <p style={{ color: 'rgba(255,255,255,0.55)', textAlign: 'center', gridColumn: '1/-1' }}>
             Cargando eventos desde Luma…

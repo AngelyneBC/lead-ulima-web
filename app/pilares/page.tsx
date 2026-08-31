@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { PageIntro } from '@/components/PageIntro'
 import { HomeFooter } from '@/components/home/HomeFooter'
+import { ScrollReveal } from '@/components/ScrollReveal'
 import { FaLightbulb, FaPeopleGroup, FaRocket } from 'react-icons/fa6'
 
 type PilarApi = {
@@ -15,6 +16,7 @@ type PilarApi = {
 type Pilar = {
   label: string
   title: string
+  quote: string
   description: string
   bullets: string[]
   icon: ReactNode
@@ -24,22 +26,25 @@ const fallbackPilares: Pilar[] = [
   {
     label: 'Formación y tecnología',
     title: 'LEAD Academia',
-    description: 'Espacio enfocado en desarrollar habilidades profesionales y tecnológicas a través de clases prácticas, talleres y actividades que permitan experimentar al participante.',
-    bullets: ['Desarrollo de habilidades académicas.', 'Vocación por la enseñanza.', 'Búsqueda constante de nuevo conocimiento.'],
+    quote: '«Donde la teoría se transforma en maestría tecnológica e innovación real.»',
+    description: 'Espacio enfocado en potenciar habilidades tecnológicas mediante talleres prácticos, bootcamps y retos técnicos de alto impacto.',
+    bullets: ['Desarrollo de habilidades académicas y técnicas aplicadas.', 'Vocación por la enseñanza y transferencia continua de conocimiento.', 'Impulso permanente a proyectos de innovación tecnológica.'],
     icon: <FaLightbulb aria-hidden="true" />,
   },
   {
     label: 'Gestión y liderazgo',
     title: 'Liderazgo',
-    description: 'Permitimos que los participantes desarrollen habilidades para ser líderes en las áreas de su interés mediante talleres, mentorías, charlas y eventos didácticos de networking.',
-    bullets: ['Gestión de equipos, comunicación asertiva, objetividad y accountability.', 'Charlas para potenciar la gestión emocional.', 'Mentorías en gestión empresarial, desarrollo de carrera, emprendimiento y transformación digital.'],
+    quote: '«Forjando el carácter, visión y empatía de los líderes que necesitamos.»',
+    description: 'Espacio orientado a desarrollar líderes estratégicos mediante mentorías ejecutivas, resolución de problemas y networking.',
+    bullets: ['Gestión de equipos, comunicación asertiva y accountability.', 'Charlas para potenciar la resiliencia y gestión emocional.', 'Mentorías en estrategia empresarial y transformación digital.'],
     icon: <FaPeopleGroup aria-hidden="true" />,
   },
   {
     label: 'Liderazgo femenino',
     title: 'Excelencia Femenina',
-    description: 'Promovemos la participación y liderazgo de las mujeres en espacios académicos, profesionales y de toma de decisiones, fomentando la igualdad de oportunidades.',
-    bullets: ['Participación activa en actividades académicas y debates.', 'Empoderamiento y liderazgo femenino.', 'Programas de mentoría y networking para mujeres.', 'Visibilización de referentes femeninos mediante charlas y paneles.'],
+    quote: '«Inspirando y acelerando el protagonismo de mujeres.»',
+    description: 'Espacio dedicado a promover el protagonismo de mujeres en STEAM a través de visibilización, empoderamiento y debate.',
+    bullets: ['Participación protagónica en espacios de debate y decisión.', 'Empoderamiento, visión y networking para mujeres en STEAM.', 'Visibilización de referentes femeninos en paneles y foros.'],
     icon: <FaRocket aria-hidden="true" />,
   },
 ]
@@ -89,21 +94,22 @@ export default function Page() {
     if (pillarsData.length === 0) return fallbackPilares
 
     return pillarsData.map((item, index) => {
-      const fallback = fallbackPilares.find((pilar) => pilar.title.toLowerCase() === item.title.toLowerCase()) || fallbackPilares[index]
+      const fallback = fallbackPilares.find((pilar) => pilar.title.toLowerCase() === item.title.toLowerCase()) || fallbackPilares[index % fallbackPilares.length]
 
       return {
-      label: `Pilar ${index + 1}`,
-      title: item.title,
-      description: fallback.description || item.description,
-      bullets: fallback.bullets,
-      icon:
-        index % 3 === 0 ? (
-          <FaLightbulb aria-hidden="true" />
-        ) : index % 3 === 1 ? (
-          <FaPeopleGroup aria-hidden="true" />
-        ) : (
-          <FaRocket aria-hidden="true" />
-        ),
+        label: `Pilar 0${index + 1}`,
+        title: item.title,
+        quote: fallback.quote,
+        description: item.description || fallback.description,
+        bullets: fallback.bullets,
+        icon:
+          index % 3 === 0 ? (
+            <FaLightbulb aria-hidden="true" />
+          ) : index % 3 === 1 ? (
+            <FaPeopleGroup aria-hidden="true" />
+          ) : (
+            <FaRocket aria-hidden="true" />
+          ),
       }
     })
   }, [pillarsData])
@@ -112,7 +118,7 @@ export default function Page() {
     <article className="lead-page" data-node-id="12:1640">
       <PageIntro
         title="Nuestros Pilares"
-        description="Los fundamentos que sostienen nuestra filosofia de desarrollo integral."
+        description="Los tres fundamentos estratégicos que sostienen nuestra filosofía de formación integral, excelencia e impacto."
       >
         <span className="pilares-intro-icon" aria-hidden="true" />
       </PageIntro>
@@ -141,8 +147,9 @@ export default function Page() {
                     />
                     <span>{pilar.label}</span>
                   </div>
+                  <p className="pillar-quote">{pilar.quote}</p>
                   <p>{pilar.description}</p>
-                  <h3>Areas de Desarrollo</h3>
+                  <h3>Áreas de Desarrollo</h3>
                   <ul className="pillar-list">
                     {pilar.bullets.map((bullet, bulletIndex) => (
                       <li key={`${pilar.title}-${bullet}-${bulletIndex}`}>{bullet}</li>
@@ -161,38 +168,76 @@ export default function Page() {
               index === 0
                 ? '/assets/figma/pilar1.png'
                 : index === 1
-                ? '/assets/figma/pilar2.png'
-                : '/assets/figma/pilar3.png'
+                  ? '/assets/figma/pilar2.png'
+                  : '/assets/figma/pilar3.png'
 
             return (
-              <article id={`pilar-${index + 1}`} className={`pillar-row ${index % 2 === 1 ? 'reverse' : ''} ${index === 2 ? 'pillar-row--feature' : ''}`} key={pilar.title}>
-                <div className="pillar-copy">
-                  <span className="pillar-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="pillar-chip-icon">{pilar.icon}</span>
-                  <span className="pillar-label">{pilar.label}</span>
-                  <h2>{pilar.title}</h2>
-                  <p>{pilar.description}</p>
-                  <h3>Áreas de Desarrollo</h3>
-                  <ul className="pillar-list">
-                    {pilar.bullets.map((bullet, bulletIndex) => (
-                      <li key={`${pilar.title}-${bullet}-${bulletIndex}`}>{bullet}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="pillar-media">
-                  <img src={pillarImage} alt={pilar.title} className="pillar-media-img" />
-                  <div className="pillar-media-overlay">
-                    <span className="pillar-media-badge">{pilar.label}</span>
-                    <div className="pillar-media-icon-ring">{pilar.icon}</div>
+              <ScrollReveal key={pilar.title} delayMs={index * 150}>
+                <article
+                  id={`pilar-${index + 1}`}
+                  className={`pillar-row ${index % 2 === 1 ? 'reverse' : ''}`}
+                >
+                  <div className="pillar-copy">
+                    {/* Número grande con presencia nítida */}
+                    <span className="pillar-index" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+
+                    {/* Icono insignia con aura */}
+                    <div className="pillar-chip-icon">
+                      {pilar.icon}
+                    </div>
+
+                    <span className="pillar-label">{pilar.label}</span>
+
+                    {/* Título de pilar */}
+                    <h2>{pilar.title}</h2>
+
+                    {/* Frase / Quote de impacto */}
+                    <blockquote className="pillar-quote">
+                      {pilar.quote}
+                    </blockquote>
+
+                    {/* Descripción */}
+                    <p>{pilar.description}</p>
+
+                    {/* Tags de desarrollo con stagger */}
+                    <h3>Áreas de Desarrollo</h3>
+                    <ul className="pillar-list">
+                      {pilar.bullets.map((bullet, bulletIndex) => (
+                        <li key={`${pilar.title}-${bullet}-${bulletIndex}`}>
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </div>
-              </article>
+
+                  {/* Imagen y media container con badges y zoom */}
+                  <div className="pillar-media">
+                    <img
+                      src={pillarImage}
+                      alt={pilar.title}
+                      className="pillar-media-img"
+                      loading="lazy"
+                    />
+                    <div className="pillar-media-overlay">
+                      <span className="pillar-media-badge">{pilar.label}</span>
+                      <div className="pillar-media-icon-ring" aria-hidden="true">
+                        {pilar.icon}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </ScrollReveal>
             )
           })}
         </section>
       )}
 
-      <HomeFooter />
+      <ScrollReveal>
+        <HomeFooter />
+      </ScrollReveal>
+
     </article>
   )
 }

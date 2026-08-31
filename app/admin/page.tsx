@@ -401,9 +401,25 @@ export default function AdminPage() {
             <h2>🎛️ Panel de Administración</h2>
             <p>Gestiona el contenido público desde un solo lugar</p>
           </div>
-          <button className="admin-logout-btn" type="button" onClick={doLogout}>
-            🚪 Cerrar Sesión
-          </button>
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <a
+              href="/admin/experiencias"
+              className="admin-logout-btn"
+              style={{
+                background: 'linear-gradient(135deg, rgba(239,47,127,0.3), rgba(126,52,160,0.3))',
+                borderColor: '#ef2f7f',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+              }}
+            >
+              ✨ Blog & Experiencias
+            </a>
+            <button className="admin-logout-btn" type="button" onClick={doLogout}>
+              🚪 Cerrar Sesión
+            </button>
+          </div>
         </header>
 
         <nav className="admin-tabs">

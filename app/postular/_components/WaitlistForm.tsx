@@ -19,9 +19,16 @@ export function WaitlistForm({ enabled = true }: { enabled?: boolean }) {
   }
   if (!enabled) return <p className="postular-form-disabled">Las inscripciones para la lista de espera estarán disponibles pronto.</p>
   return <form className="waitlist-form" onSubmit={handleSubmit} noValidate>
-    <label><span className="sr-only">Correo electrónico</span><input name="email" type="email" placeholder="tu@email.com" autoComplete="email" required disabled={isPending} /></label>
-    <label><span className="sr-only">Carrera (opcional)</span><input name="carrera" type="text" placeholder="Tu carrera (opcional)" disabled={isPending} /></label>
+    <label className="waitlist-field">
+      <span className="waitlist-label-text" aria-hidden="true">Correo electrónico</span>
+      <input name="email" type="email" placeholder="tu@email.com" autoComplete="email" required disabled={isPending} />
+    </label>
+    <label className="waitlist-field">
+      <span className="waitlist-label-text" aria-hidden="true">Carrera <span className="waitlist-label-optional">(opcional)</span></span>
+      <input name="carrera" type="text" placeholder="Tu carrera (opcional)" disabled={isPending} />
+    </label>
     <button type="submit" className="postular-button" disabled={isPending}>{isPending ? 'Registrando...' : 'Quiero enterarme'} <FaArrowRight aria-hidden="true" /></button>
     {message && <div className={`waitlist-message is-${message.type}`} role="status">{message.type === 'success' && <><img src="/assets/pet/pet5.png" alt="Mascota LEAD celebrando tu registro" /><p><FaCheck aria-hidden="true" /> {message.text}</p></>}{message.type === 'error' && <p>{message.text}</p>}</div>}
   </form>
+
 }

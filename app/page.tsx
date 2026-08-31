@@ -291,7 +291,11 @@ export default function Page() {
               <button type="button" className="pillar-nav pillar-nav-prev" aria-label="Anterior" onClick={goToPrevPillar}>
                 ‹
               </button>
-              <article className="pillar-carousel-card" key={activePillar.id}>
+              <article
+                className="pillar-carousel-card"
+                key={activePillar.id}
+                data-pillar-index={activePillarIndex}
+              >
                 <a className="pillar-carousel-link" href={`/pilares?pillar=${activePillarIndex + 1}`} aria-label={`Explorar el pilar ${activePillar.title}`}>
                   <span className="pillar-carousel-number" aria-hidden="true">{String(activePillarIndex + 1).padStart(2, '0')}</span>
                   <div className="pillar-carousel-icon-box">

@@ -5,10 +5,6 @@ import { HomeFooter } from '@/components/home/HomeFooter'
 import { SectionHeading } from '@/components/SectionHeading'
 import { ScrollReveal } from '@/components/ScrollReveal'
 
-const teamAssets = {
-  hero: '/assets/figma/4fdf3cd0-4b28-487f-8b7d-a534150a58e1.jpg',
-}
-
 type Integrante = {
   id: number
   area_id: number
@@ -172,7 +168,6 @@ export default function Page() {
   return (
     <article className="lead-page" data-node-id="12:547">
       <section className="team-hero">
-        <img src={teamAssets.hero} alt="Lead At ULima Team" />
         <div className="team-hero-overlay">
           <div className="hero-divider-row">
             <span />

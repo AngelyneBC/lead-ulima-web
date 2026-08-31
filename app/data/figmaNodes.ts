@@ -20,15 +20,21 @@ export const figmaNodes: FigmaNode[] = [
   },
   {
     id: '12:1060',
+    slug: 'pilares',
+    title: 'Pilares',
+    nodeName: 'Pilares',
+  },
+  {
+    id: '12:1640',
     slug: 'eventos',
     title: 'Eventos',
     nodeName: 'EVENTOS',
   },
   {
-    id: '12:1640',
-    slug: 'pilares',
-    title: 'Pilares',
-    nodeName: 'Pilares',
+    id: '12:2100',
+    slug: 'experiencia',
+    title: 'Experiencia',
+    nodeName: 'Experiencia',
   },
   {
     id: '12:1957',
