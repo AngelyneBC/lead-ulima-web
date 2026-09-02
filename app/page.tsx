@@ -56,7 +56,7 @@ export default function Page() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Fetch pilares y alianzas desde NeonDB
+ 
   useEffect(() => {
     let active = true
     fetch('/api/public/pillars')
@@ -100,7 +100,7 @@ export default function Page() {
 
   return (
     <article className="lead-page" data-node-id="1:92">
-      {/* HERO SECTION — LAYOUT ASIMÉTRICO AWWWARDS / WINSCATS */}
+      {}
       <section
         className="home-hero"
         style={{
@@ -108,7 +108,7 @@ export default function Page() {
           maskImage: `linear-gradient(to bottom, rgba(0, 0, 0, ${1 - heroScrollProgress}) 0%, rgba(0, 0, 0, 1) ${20 + heroScrollProgress * 30}%)`,
         }}
       >
-        {/* Fondo ambiental */}
+        {}
         <div className="hero-cyber-ambient">
           <div className="ambient-beam beam-1" />
           <div className="ambient-beam beam-2" />
@@ -121,22 +121,22 @@ export default function Page() {
           <span className="hero-geometry-node hero-geometry-node-c" />
         </div>
 
-        {/* ── COLUMNA IZQUIERDA: Texto + CTA ── */}
+        {}
         <div className="hero-content">
-          {/* Badge glassmorphism pill */}
+          {}
           <span className="hero-glass-badge">
             <span className="badge-dot" aria-hidden="true" />
             Capítulo Estudiantil
           </span>
 
-          {/* Título display gigante izquierda — Syne + gradiente blanco→gris */}
+          {}
           <HeroLeadTitle text="LEAD" />
 
           <p className="subtitle hero-subtitle">
             Empoderando futuros líderes en tecnología, innovación y propósito.
           </p>
 
-          {/* CTA Magenta pill con efecto Ripple */}
+          {}
           <p className="hero-support-line">Más de 60 estudiantes construyendo liderazgo real, juntos.</p>
           <div className="hero-cta-group">
             <a href="/contacto" className="hero-glass-cta-btn">
@@ -144,7 +144,7 @@ export default function Page() {
             </a>
           </div>
 
-          {/* Avatares + tag — alineados a la izquierda */}
+          {}
           <div className="member-strip hero-member-strip">
             <div className="avatars halo-avatars">
               <div className="avatar-halo-wrap">
@@ -161,9 +161,9 @@ export default function Page() {
           </div>
         </div>
 
-        {/* ── COLUMNA DERECHA: Mascota protagonista ── */}
+        {}
         <div className="hero-pet-col">
-          {/* Mini-widgets flotantes glassmorphism */}
+          {}
           <div className="hero-widgets" aria-hidden="true">
             <div className="hero-widget hero-widget-w1">
               <span className="hero-widget-icon">🏆</span>
@@ -188,7 +188,7 @@ export default function Page() {
             </div>
           </div>
 
-          {/* Mascota con tilt 3D — desborda levemente por debajo */}
+          {}
           <div
             className="hero-pet-hideout"
             style={{ opacity: Math.max(1 - scrollY / 650, 0) }}
@@ -204,7 +204,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* NUESTROS VALORES & INFINITE TICKER MARQUEE BAND */}
+      {}
       <ScrollReveal className="values-reveal">
         <section className="section-gap values-section-wrap" aria-label="Nuestros Valores">
           <div className="marquee-ticker-container">
@@ -224,7 +224,7 @@ export default function Page() {
         </section>
       </ScrollReveal>
 
-      {/* MISSION & VISION */}
+      {}
       <section className="mission-grid mission-flow-section section-gap">
         <ScrollReveal className="mission-copy-reveal">
           <article className="panel-card">
@@ -336,7 +336,7 @@ export default function Page() {
         </ScrollReveal>
       )}
 
-      {/* LEAD EN ACCIÓN */}
+      {}
       <ScrollReveal delayMs={100}>
       <div className="action-section-fullbleed">
         <section className="section-gap">
@@ -389,7 +389,7 @@ export default function Page() {
     </ScrollReveal>
 
 
-      {/* ALIANZAS ESTRATÉGICAS */}
+      {}
       {alianzas.length > 0 && (
         <ScrollReveal delayMs={100}>
           <section className="section-gap alianzas-section">
@@ -408,7 +408,7 @@ export default function Page() {
                       className="alianza-img"
                       referrerPolicy="no-referrer"
                       onError={(e) => {
-                        // Fallback si la URL externa está bloqueada o expira
+                       
                         const target = e.currentTarget
                         target.style.display = 'none'
                         if (target.nextElementSibling) {

@@ -33,10 +33,10 @@ export default function ExperienciaPage() {
 
   return (
     <article className="lead-page" data-node-id="12:2100">
-      {/* ── 1. HERO SECTION (Parallax + Video Vertical + Glow) ── */}
+      {}
       <ExperienciaHero scrollY={scrollY} />
 
-      {/* ── 2. SECCIÓN DE HISTORIAS CON SCROLL REVEAL ── */}
+      {}
       <section id="historias" className="section-gap">
         <ScrollReveal>
           <SectionHeading
@@ -58,7 +58,7 @@ export default function ExperienciaPage() {
         </div>
       </section>
 
-      {/* ── 3. FOOTER GENERAL ── */}
+      {}
       <HomeFooter />
     </article>
   )

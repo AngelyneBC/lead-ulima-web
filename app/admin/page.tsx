@@ -438,7 +438,7 @@ export default function AdminPage() {
         </nav>
 
         <section className="admin-content">
-          {/* MESSAGES SECTION */}
+          {}
           {message || error ? (
             <div className={`admin-message-container ${error ? 'error' : 'success'}`}>
               {message && (
@@ -454,7 +454,7 @@ export default function AdminPage() {
             </div>
           ) : null}
 
-          {/* FORM SECTION */}
+          {}
           <article className="admin-section">
             <div className="section-header">
               <h3>{config.title}</h3>
@@ -535,7 +535,7 @@ export default function AdminPage() {
             )}
           </article>
 
-          {/* LIST SECTION */}
+          {}
           <article className="admin-section items-section">
             <div className="section-header">
               <h3>📋 Registros ({currentItems.length})</h3>

@@ -7,9 +7,7 @@ const pool = new Pool({
     : undefined,
 });
 
-/**
- * Funciones de conexión a base de datos
- */
+
 export async function getPoolConnection() {
   return pool.connect();
 }

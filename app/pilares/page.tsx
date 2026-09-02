@@ -178,30 +178,30 @@ export default function Page() {
                   className={`pillar-row ${index % 2 === 1 ? 'reverse' : ''}`}
                 >
                   <div className="pillar-copy">
-                    {/* Número grande con presencia nítida */}
+                    {}
                     <span className="pillar-index" aria-hidden="true">
                       {String(index + 1).padStart(2, '0')}
                     </span>
 
-                    {/* Icono insignia con aura */}
+                    {}
                     <div className="pillar-chip-icon">
                       {pilar.icon}
                     </div>
 
                     <span className="pillar-label">{pilar.label}</span>
 
-                    {/* Título de pilar */}
+                    {}
                     <h2>{pilar.title}</h2>
 
-                    {/* Frase / Quote de impacto */}
+                    {}
                     <blockquote className="pillar-quote">
                       {pilar.quote}
                     </blockquote>
 
-                    {/* Descripción */}
+                    {}
                     <p>{pilar.description}</p>
 
-                    {/* Tags de desarrollo con stagger */}
+                    {}
                     <h3>Áreas de Desarrollo</h3>
                     <ul className="pillar-list">
                       {pilar.bullets.map((bullet, bulletIndex) => (
@@ -212,7 +212,7 @@ export default function Page() {
                     </ul>
                   </div>
 
-                  {/* Imagen y media container con badges y zoom */}
+                  {}
                   <div className="pillar-media">
                     <img
                       src={pillarImage}

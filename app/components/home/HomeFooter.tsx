@@ -55,7 +55,7 @@ export function HomeFooter() {
 
   return (
     <footer className="home-footer section-gap">
-      {/* ── CTA principal (único) ── */}
+      {}
       <article className="cta-box">
         <h3>¿Listo para liderar?</h3>
         <p>
@@ -65,7 +65,7 @@ export function HomeFooter() {
           Postular al capítulo
         </a>
 
-        {/* Redes sociales en horizontal, dentro del CTA */}
+        {}
         <div className="social-links-row">
           <p className="social-label">SÍGUENOS EN REDES</p>
           <div className="social-links-inline">

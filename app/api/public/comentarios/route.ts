@@ -35,14 +35,14 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // 1. Guardar el comentario en NeonDB (aprobado = false por defecto)
+   
     const result = await createComentario({
       experiencia_id: body.experiencia_id,
       nombre: body.nombre.trim(),
       contenido: body.contenido.trim(),
     })
 
-    // 2. Obtener el título de la entrada para incluirlo en el correo
+   
     let tituloEntrada = `Entrada #${body.experiencia_id}`
     try {
       const client = await getPoolConnection()
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
       console.warn('No se pudo obtener el título de la entrada:', e)
     }
 
-    // 3. Enviar notificación por email via Resend
+   
     const resendApiKey = process.env.RESEND_API_KEY
     if (!resendApiKey) {
       console.warn('RESEND_API_KEY no está configurada. Comentario guardado sin notificación.')
@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
 
     if (resendError) {
       console.error('Error al enviar notificación de comentario:', resendError)
-      // El comentario ya fue guardado; no fallamos la respuesta
+     
       return NextResponse.json({ ...result, emailError: resendError.message }, { status: 201 })
     }
 

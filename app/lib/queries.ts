@@ -1,6 +1,5 @@
 import { getPoolConnection } from './db';
-
-// INTEGRANTES (directiva real desde NeonDB)
+
 export async function getIntegrantes() {
   const client = await getPoolConnection();
   try {
@@ -133,8 +132,7 @@ export async function deleteTeamMember(id: number) {
     client.release();
   }
 }
-
-// EVENTS
+
 export async function getEvents() {
   const client = await getPoolConnection();
   try {
@@ -185,8 +183,7 @@ export async function deleteEvent(id: number) {
     client.release();
   }
 }
-
-// PILLARS
+
 export async function getPillars() {
   const client = await getPoolConnection();
   try {
@@ -237,8 +234,7 @@ export async function deletePillar(id: number) {
     client.release();
   }
 }
-
-// FAQS
+
 export async function getFAQs() {
   const client = await getPoolConnection();
   try {
@@ -289,8 +285,7 @@ export async function deleteFAQ(id: number) {
     client.release();
   }
 }
-
-// SOCIAL LINKS
+
 export async function getSocialLinks() {
   const client = await getPoolConnection();
   try {
@@ -349,8 +344,7 @@ export async function deleteSocialLink(id: number) {
     client.release();
   }
 }
-
-// CONTACT MESSAGES
+
 export async function createContactMessage(data: {
   name: string;
   email: string;
@@ -390,8 +384,7 @@ export async function deleteContactMessage(id: number) {
     client.release();
   }
 }
-
-// CONTACT INFO
+
 export async function getContactInfo() {
   const client = await getPoolConnection();
   try {
@@ -449,8 +442,7 @@ export async function deleteContactInfo(id: number) {
     client.release();
   }
 }
-
-// ALIANZAS ESTRATÉGICAS
+
 export async function getAlianzas() {
   const client = await getPoolConnection();
   try {

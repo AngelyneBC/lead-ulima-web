@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Faltan campos requeridos' }, { status: 400 });
     }
 
-    // 1. Guardar el mensaje en la base de datos NeonDB
+   
     const result = await createContactMessage({
       name: data.name,
       email: data.email,
@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, id: result.id, warning: 'Email no enviado por falta de API Key' }, { status: 201 });
     }
 
-    // 2. Enviar correo a través de Resend
+   
     const resend = new Resend(resendApiKey);
 
     const messageId = result?.id ? `(#${result.id})` : ''
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
 
     if (resendError) {
       console.error('Error devuelto por Resend:', resendError);
-      // Retornamos 201 porque el mensaje ya se registró en la base de datos
+     
       return NextResponse.json({ ok: true, id: result.id, emailError: resendError.message }, { status: 201 });
     }
 

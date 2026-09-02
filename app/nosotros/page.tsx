@@ -185,7 +185,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* 1. LIDERAZGO EJECUTIVO */}
+      {}
       {executiveTeam.length > 0 && (
         <section className="section-gap exec-editorial-section">
           <ScrollReveal>
@@ -199,7 +199,7 @@ export default function Page() {
         </section>
       )}
 
-      {/* 2. JEFATURAS DE ÁREAS */}
+      {}
       {areasTeam.length > 0 && (
         <section className="section-gap">
           <SectionHeading
@@ -215,7 +215,7 @@ export default function Page() {
         </section>
       )}
 
-      {/* 3. DIRECCIÓN DE PILARES */}
+      {}
       {pillarsTeam.length > 0 && (
         <section className="section-gap">
           <SectionHeading

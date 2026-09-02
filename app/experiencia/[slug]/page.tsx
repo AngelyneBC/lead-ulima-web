@@ -39,7 +39,7 @@ export default function ExperienciaSlugPage() {
   const [commentSuccess, setCommentSuccess] = useState(false)
   const [commentError, setCommentError] = useState('')
 
-  // Fetch experiencia
+ 
   useEffect(() => {
     if (!slug) return
     fetch(`/api/public/experiencias`)
@@ -49,7 +49,7 @@ export default function ExperienciaSlugPage() {
           const found = data.find((e: Experiencia) => e.slug === slug)
           setExp(found || null)
           if (found) {
-            // Fetch comentarios
+           
             fetch(`/api/public/comentarios?experiencia_id=${found.id}`)
               .then((r) => r.json())
               .then((c) => { if (Array.isArray(c)) setComentarios(c) })
@@ -129,7 +129,7 @@ export default function ExperienciaSlugPage() {
 
   return (
     <article className="lead-page">
-      {/* ── HERO DEL POST ── */}
+      {}
       <section className="blog-hero">
         {exp.imagen_principal && (
           <div className="blog-hero-img-wrapper">
@@ -157,11 +157,11 @@ export default function ExperienciaSlugPage() {
         </div>
       </section>
 
-      {/* ── CONTENIDO DEL POST ── */}
+      {}
       <section className="blog-content-section">
         <ScrollReveal>
           <div className="blog-content-body">
-            {/* Video embed si existe */}
+            {}
             {exp.video_url && (
               <div className="blog-video-wrapper">
                 <iframe
@@ -173,7 +173,7 @@ export default function ExperienciaSlugPage() {
               </div>
             )}
 
-            {/* Contenido del artículo enriquecido */}
+            {}
             <div
               className="blog-article-text"
               dangerouslySetInnerHTML={{ __html: formatRichText(exp.contenido) }}
@@ -182,7 +182,7 @@ export default function ExperienciaSlugPage() {
         </ScrollReveal>
       </section>
 
-      {/* ── SECCIÓN DE COMENTARIOS ── */}
+      {}
       <section className="blog-comments-section">
         <ScrollReveal>
           <div className="blog-comments-container">
@@ -193,7 +193,7 @@ export default function ExperienciaSlugPage() {
               )}
             </h2>
 
-            {/* Lista de comentarios aprobados */}
+            {}
             {comentarios.length > 0 ? (
               <div className="blog-comments-list">
                 {comentarios.map((c) => (
@@ -223,7 +223,7 @@ export default function ExperienciaSlugPage() {
               </p>
             )}
 
-            {/* Formulario de nuevo comentario */}
+            {}
             <div className="blog-comment-form-wrapper">
               <h3 className="blog-comment-form-title">Deja tu comentario</h3>
 
@@ -281,7 +281,7 @@ export default function ExperienciaSlugPage() {
         </ScrollReveal>
       </section>
 
-      {/* ── FOOTER ── */}
+      {}
       <HomeFooter />
     </article>
   )

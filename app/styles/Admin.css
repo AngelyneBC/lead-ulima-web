@@ -1,6 +1,4 @@
-/* ==================
-   ADMIN PAGE STYLES
-   ================== */
+
 
 :root {
   --color-primary: #ef2f7f;
@@ -30,7 +28,7 @@
   color: var(--color-text);
 }
 
-/* LOGIN SECTION */
+
 .admin-login-container {
   padding: var(--spacing-2xl) var(--spacing-md);
   display: flex;
@@ -144,14 +142,14 @@
 }
 
 
-/* ADMIN CONTAINER */
+
 .admin-container {
   padding: var(--spacing-xl) var(--spacing-md);
   max-width: 1400px;
   margin: 0 auto;
 }
 
-/* HEADER */
+
 .admin-header {
   display: flex;
   justify-content: space-between;
@@ -201,7 +199,7 @@
   transform: translateY(0);
 }
 
-/* TABS NAVIGATION */
+
 .admin-tabs {
   display: flex;
   gap: var(--spacing-md);
@@ -270,7 +268,7 @@
   letter-spacing: 0.3px;
 }
 
-/* CONTENT SECTION */
+
 .admin-content {
   animation: fadeIn 0.4s ease;
 }
@@ -287,7 +285,7 @@
   }
 }
 
-/* ADMIN SECTION */
+
 .admin-section {
   background: linear-gradient(180deg, rgba(27, 36, 96, 0.4), rgba(22, 30, 82, 0.3));
   border: 1px solid var(--color-border);
@@ -305,7 +303,7 @@
   letter-spacing: -0.5px;
 }
 
-/* FORM STYLES */
+
 .admin-form {
   display: flex;
   flex-direction: column;
@@ -384,7 +382,7 @@
   accent-color: var(--color-primary);
 }
 
-/* FORM ACTIONS */
+
 .form-actions {
   display: flex;
   gap: var(--spacing-md);
@@ -462,7 +460,7 @@
 
 
 
-/* MESSAGES CONTAINER */
+
 .admin-message-container {
   margin-bottom: var(--spacing-xl);
   display: flex;
@@ -506,7 +504,7 @@
   color: #ff8c8c;
 }
 
-/* SECTION HEADER */
+
 .section-header {
   display: flex;
   justify-content: space-between;
@@ -548,7 +546,7 @@
   font-weight: 500;
 }
 
-/* FORM HEADER */
+
 .form-header {
   margin-bottom: var(--spacing-lg);
   padding-bottom: var(--spacing-md);
@@ -562,7 +560,7 @@
   color: var(--color-text);
 }
 
-/* FORM FIELDS GRID */
+
 .form-fields-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -607,12 +605,12 @@
   margin: 0;
 }
 
-/* ITEMS SECTION */
+
 .items-section {
   margin-top: var(--spacing-2xl);
 }
 
-/* LIST ITEM ENHANCEMENTS */
+
 .list-item.editing {
   border-color: rgba(239, 47, 127, 0.4);
   background: linear-gradient(135deg, rgba(239, 47, 127, 0.08), rgba(180, 77, 255, 0.08));
@@ -641,7 +639,7 @@
   background: rgba(255, 255, 255, 0.05);
 }
 
-/* ADMIN LIST */
+
 .admin-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -752,7 +750,7 @@
   color: var(--color-primary);
 }
 
-/* PLACEHOLDER */
+
 .admin-placeholder {
   text-align: center;
   padding: var(--spacing-2xl) var(--spacing-lg);
@@ -778,7 +776,7 @@
   border-radius: var(--radius-sm);
 }
 
-/* STATUS MESSAGES */
+
 p[style*="color: #9dffcb"],
 p[style*="color: #ff8c8c"] {
   padding: var(--spacing-md);
@@ -1091,7 +1089,7 @@ p[style*="color: #ff8c8c"] {
   }
 }
 
-/* ── ESTILOS ADICIONALES PARA ADMIN EXPERIENCIAS & COMENTARIOS ── */
+
 .badge-pending {
   background: #ff2a8d;
   color: #fff;
@@ -1137,7 +1135,7 @@ p[style*="color: #ff8c8c"] {
   border: 1px solid rgba(234, 179, 8, 0.3);
 }
 
-/* ── DISEÑO LIMPIO Y DESPEJADO PARA TARJETAS DE ENTRADAS EN ADMIN ── */
+
 .item-meta-row {
   display: flex;
   align-items: center;
@@ -1303,7 +1301,7 @@ p[style*="color: #ff8c8c"] {
   background: rgba(234, 179, 8, 0.3);
 }
 
-/* ── EDITOR DE TEXTO ENRIQUECIDO (MARKDOWN TOOLBAR) ── */
+
 .editor-toolbar {
   display: flex;
   align-items: center;
@@ -1391,7 +1389,7 @@ p[style*="color: #ff8c8c"] {
   overflow-y: auto;
 }
 
-/* ── STATUS SELECTOR CARD (PUBLICADO VS BORRADOR) ── */
+
 .status-selector-card {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -1470,7 +1468,7 @@ p[style*="color: #ff8c8c"] {
   color: rgba(255, 255, 255, 0.6);
 }
 
-/* ── ESTILOS DE TIPOGRAFÍA BLOG ENRIQUECIDO (H1-H6, LISTAS, CITAS) ── */
+
 .blog-article-text .blog-h1 {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 2.2rem;

@@ -18,7 +18,7 @@ export function ExperienciaHero({ scrollY = 0 }: ExperienciaHeroProps) {
     }
   }
 
-  // Parallax suave sobre el hero
+ 
   const parallaxOffset = scrollY * 0.08
 
   return (
@@ -28,13 +28,13 @@ export function ExperienciaHero({ scrollY = 0 }: ExperienciaHeroProps) {
         transform: `translateY(${parallaxOffset}px)`,
       }}
     >
-      {/* Fondo ambiental con haz de luz */}
+      {}
       <div className="hero-cyber-ambient" aria-hidden="true">
         <div className="ambient-beam beam-1" />
         <div className="ambient-beam beam-2" />
       </div>
 
-      {/* Partículas de luz flotando en el fondo */}
+      {}
       <div className="experiencia-particles" aria-hidden="true">
         <span className="exp-particle exp-particle-1" />
         <span className="exp-particle exp-particle-2" />
@@ -42,32 +42,32 @@ export function ExperienciaHero({ scrollY = 0 }: ExperienciaHeroProps) {
         <span className="exp-particle exp-particle-4" />
       </div>
 
-      {/* ── COLUMNA IZQUIERDA: Texto del Hero ── */}
+      {}
       <div className="experiencia-hero-content">
-        {/* Eyebrow con punto pulsante animado */}
+        {}
         <span className="experiencia-eyebrow">
           <span className="experiencia-eyebrow-dot" aria-hidden="true" />
           LO QUE SE VIVE EN LEAD
         </span>
 
-        {/* Título grande con animación de entrada */}
+        {}
         <h1 className="experiencia-title">
           Experiencia Lead
         </h1>
 
-        {/* Subtítulo */}
+        {}
         <p className="experiencia-subtitle">
           Relatos reales de talleres, visitas, mentorías y momentos que marcan el crecimiento de cada miembro. Cada historia es el reflejo de nuestro propósito en acción.
         </p>
 
-        {/* Botón Explorar Historias */}
+        {}
         <div className="hero-cta-group" style={{ marginBottom: 0 }}>
           <a href="#historias" className="exp-cta-btn">
             <span>Explorar historias</span>
           </a>
         </div>
 
-        {/* Badges de estadísticas escalonados con glow */}
+        {}
         <div className="experiencia-stats-strip">
           <div className="experiencia-stat-item">
             <strong>+60</strong>
@@ -84,12 +84,12 @@ export function ExperienciaHero({ scrollY = 0 }: ExperienciaHeroProps) {
         </div>
       </div>
 
-      {/* ── COLUMNA DERECHA: Video vertical con marco flotante y glow ── */}
+      {}
       <div className="experiencia-video-col">
-        {/* Glow backdrop animado y pulsante */}
+        {}
         <div className="video-glow-backdrop" aria-hidden="true" />
 
-        {/* Marco con estética de bordes y elevación 3D */}
+        {}
         <div className="vertical-video-frame">
           <div className="vertical-video-inner">
             <span className="video-frame-badge">
@@ -111,7 +111,7 @@ export function ExperienciaHero({ scrollY = 0 }: ExperienciaHeroProps) {
 
             <div className="video-frame-overlay" />
 
-            {/* Botón interactivo de audio */}
+            {}
             <button
               type="button"
               className="video-sound-toggle"

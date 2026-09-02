@@ -674,7 +674,7 @@
   font-size: 1.15rem;
 }
 
-/* INFINITE TICKER MARQUEE */
+
 .values-section-wrap {
   overflow: hidden;
   padding: 150px 0 36px;
@@ -754,7 +754,7 @@
   }
 }
 
-/* 3 GLASSMORPHISM PILLARS GRID */
+
 .pillars-showcase-section {
   width: min(1280px, 100%);
   margin: 0 auto;
@@ -847,7 +847,7 @@
   pointer-events: none;
 }
 
-/* CONTACT FORM FEEDBACK NOTICES */
+
 .contact-form-notice {
   display: flex;
   align-items: center;
@@ -909,7 +909,7 @@
   z-index: 2;
 }
 
-/* Ambient blobs – shared layer */
+
 .hero-cyber-ambient {
   position: absolute;
   inset: 0;
@@ -959,7 +959,7 @@
   }
 }
 
-/* ── LEFT COLUMN ── */
+
 .hero-content {
   position: relative;
   z-index: 2;
@@ -973,7 +973,7 @@
   max-width: 560px;
 }
 
-/* GLASSMORPHISM BADGE PILL */
+
 .hero-glass-badge {
   display: inline-flex;
   align-items: center;
@@ -1016,31 +1016,31 @@
   }
 }
 
-/* ── DISPLAY TITLE "LEAD" — SYNE + WINSCATS GRADIENT ── */
+
 .hero-lead-title {
   margin: 0 0 8px !important;
-  /* Huge display typography — goes behind mascota shoulder via z-index */
+  
   font-size: clamp(4rem, 8vw, 7.5rem) !important;
   font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif !important;
   font-weight: 800 !important;
-  /* Winscats clean gradient: pure white → platinum gray */
+  
   background: linear-gradient(180deg, #FFFFFF 15%, #F48FB1 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
   letter-spacing: -0.01em !important;
-  /* Espaciado natural sin apretar ni estirar */
+  
   line-height: 0.88 !important;
   text-align: left !important;
   display: flex !important;
   justify-content: flex-start !important;
   align-items: center !important;
-  /* Crisp white glow for depth */
+  
   filter: drop-shadow(0 0 30px rgba(255, 42, 141, 0.45));
   transform-style: preserve-3d;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
-  /* Slightly behind the mascota: mascota z-index=3, title z-index=2 */
+  
   position: relative;
   z-index: 2;
 }
@@ -1078,7 +1078,7 @@
   }
 }
 
-/* ── SUBTITLE ── */
+
 .hero-subtitle {
   font-size: clamp(1rem, 1.8vw, 1.25rem) !important;
   color: rgba(255, 255, 255, 0.72) !important;
@@ -1091,14 +1091,14 @@
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* ── CTA GROUP ── */
+
 .hero-cta-group {
   display: flex;
   justify-content: flex-start;
   margin-bottom: 28px;
 }
 
-/* SOLID CTA WITH HOVER & GLOW */
+
 .hero-glass-cta-btn {
   position: relative;
   display: inline-flex;
@@ -1137,7 +1137,7 @@
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 
-/* ── MEMBER STRIP — now left-aligned ── */
+
 .hero-member-strip {
   position: relative;
   z-index: 1;
@@ -1197,7 +1197,7 @@
   white-space: nowrap;
 }
 
-/* ── RIGHT COLUMN — MASCOTA ZONE ── */
+
 .hero-pet-col {
   grid-column: 2;
   grid-row: 1;
@@ -1205,14 +1205,14 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  /* Extra height so mascota bleeds below */
+  
   padding-bottom: 0;
   z-index: 3;
   pointer-events: auto;
 }
 
-/* ── FLOATING MINI-WIDGETS ── */
-/* Widgets grouped into ONE clean vertical stack (top-right corner) */
+
+
 .hero-widgets {
   position: absolute;
   top: 72px;
@@ -1224,7 +1224,7 @@
   z-index: 4;
 }
 
-/* Individual glass widget card */
+
 .hero-widget {
   position: static;
   display: flex;
@@ -1294,13 +1294,13 @@
   color: #ff6ab3;
 }
 
-/* ── KICKER (now glassmorphism badge via .hero-glass-badge) ── */
+
 .hero-kicker-cyan {
-  /* Kept for backward compat but overridden by hero-glass-badge */
+  
   display: none !important;
 }
 
-/* NUESTROS PILARES - CAROUSEL FORMAT (IMAGE 2 EXACT SPEC) */
+
 .pillars-preview {
   width: min(1200px, 100%);
   margin: 0 auto;
@@ -1315,7 +1315,7 @@
   gap: 32px;
 }
 
-/* ── PILLAR CAROUSEL — open two-column layout, no boxy card ── */
+
 .pillar-carousel-card {
   background: rgba(14, 22, 66, .72);
   border: 1px solid rgba(255, 255, 255, .1);
@@ -1332,7 +1332,7 @@
   box-shadow: 0 24px 50px rgba(3, 7, 26, .6), inset 0 1px 0 rgba(255, 255, 255, .1);
 }
 
-/* Icon column — oversized hero element with pronounced glow */
+
 .pillar-carousel-icon-box {
   width: 168px;
   height: 168px;
@@ -1349,7 +1349,7 @@
   margin-bottom: 0;
 }
 
-/* Copy column — real weight on the stage */
+
 .pillar-carousel-title {
   margin: 0 0 14px;
   color: #ffffff;
@@ -1368,7 +1368,7 @@
   text-shadow: 0 2px 14px rgba(3, 7, 24, 0.7);
 }
 
-/* Kicker above the title inside each slide */
+
 .pillar-carousel-kicker {
   display: inline-flex;
   align-items: center;
@@ -1388,7 +1388,7 @@
   background: linear-gradient(90deg, #ff2a8d, #a855f7);
 }
 
-/* Bold, solid navigation arrows */
+
 .pillar-nav {
   width: 64px;
   height: 64px;
@@ -1444,7 +1444,7 @@
   border-color: transparent;
 }
 
-/* HORIZONTAL TEAM CAROUSEL */
+
 .team-carousel-section {
   width: 100%;
   position: relative;
@@ -1665,7 +1665,7 @@
   font: 600 1.05rem/1.3 'Inter', sans-serif;
 }
 
-/* SEPARATED AREAS AND PILARES IN NOSOTROS */
+
 .team-group-grid {
   width: min(1200px, 100%);
   margin: 0 auto;
@@ -1681,9 +1681,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* ── TEAM SECTIONS — editorial style: flat cards, big names, negative space ─ */
 
-/* Liderazgo Ejecutivo: distinct subtle magenta halo behind the section */
+
+
 .exec-editorial-section {
   position: relative;
 }
@@ -1697,7 +1697,7 @@
   pointer-events: none;
 }
 
-/* Exec cards: NO background, NO border — photo + name + role only */
+
 .exec-editorial-section .exec-card {
   background: transparent !important;
   border: none !important;
@@ -1717,7 +1717,7 @@
   gap: 72px 40px;
 }
 
-/* Jefaturas / Pilares: boxless layout — barely-there hairline only */
+
 .team-member-box {
   background: transparent !important;
   flex-direction: column;
@@ -1741,7 +1741,7 @@
   border-color: rgba(168, 85, 247, 0.4) !important;
 }
 
-/* Editorial typography: larger Space Grotesk names */
+
 .team-member-name {
   font-family: 'Space Grotesk', sans-serif !important;
   font-size: 1.4rem !important;
@@ -1753,7 +1753,7 @@
   color: #fff;
 }
 
-/* Neutralize the generic glass-card rules for flat team cards */
+
 .exec-card,
 .team-member-box {
   background: transparent !important;
@@ -1800,7 +1800,7 @@
   margin-bottom: 16px;
 }
 
-/* Initials avatar: display member initials inside the placeholder circle */
+
 .team-member-avatar-initials {
   display: flex;
   align-items: center;
@@ -1812,7 +1812,7 @@
   user-select: none;
 }
 
-/* Executive leader initials (larger avatar) */
+
 .avatar-initials-lg {
   display: flex;
   align-items: center;
@@ -1867,7 +1867,7 @@
   color: #c084fc;
 }
 
-/* NOSOTROS: interactive member profiles */
+
 .team-hero-manifesto {
   max-width: 680px;
   margin-top: 10px !important;
@@ -2027,7 +2027,7 @@
   }
 }
 
-/* Motion reliability: never let a decorative reveal hide real content. */
+
 .mission-media-reveal {
   clip-path: inset(0) !important;
 }
@@ -2048,7 +2048,7 @@
   transform: scaleX(0);
 }
 
-/* The carousel remounts each slide, making the change perceptible even after it is already in view. */
+
 .pillar-carousel-card .pillar-carousel-number {
   animation: pillarNumberSharp 720ms cubic-bezier(.16, 1, .3, 1) both;
 }
@@ -2090,7 +2090,7 @@
   }
 }
 
-/* Page intros now expose the hierarchy instead of entering as a single block. */
+
 .motion-ready .section-intro.is-in-view h1 {
   animation: introTitleIn 680ms cubic-bezier(.16, 1, .3, 1) both;
 }
@@ -2169,7 +2169,7 @@
   }
 }
 
-/* Team hero has its own visible editorial entrance at the top of the page. */
+
 .team-hero-overlay .hero-divider-row {
   animation: teamHeroIn 500ms cubic-bezier(.16, 1, .3, 1) both;
 }
@@ -2215,7 +2215,7 @@
   }
 }
 
-/* Executive portraits and groups use clearly separated stagger timings. */
+
 .exec-grid>.team-card-reveal {
   opacity: 0;
   transform: translateY(60px) scale(.96);
@@ -2245,7 +2245,7 @@
   transition: transform 260ms cubic-bezier(.16, 1, .3, 1);
 }
 
-/* Eventos: the featured card opens like a panel and its CTA stays gently alive. */
+
 .motion-ready .events-grid.is-in-view .event-card--featured {
   animation: featuredEventReveal 720ms cubic-bezier(.16, 1, .3, 1) both;
 }
@@ -2312,7 +2312,7 @@
   }
 }
 
-/* ── PILLARS PAGE: SCROLL NARRATIVE ─────────────────────────────────── */
+
 :root {
   --pillar-scroll-progress: 0%;
 }
@@ -2495,7 +2495,7 @@
   }
 }
 
-/* Contacto: focus, quote and contact channels respond after the split entrance. */
+
 .contact-layout label {
   transition: color 180ms ease, transform 180ms cubic-bezier(.16, 1, .3, 1);
 }
@@ -2598,7 +2598,7 @@
   }
 }
 
-/* ── NAVIGATION: COMPACT ON SCROLL, CLEAR ACTIVE STATE ──────────────── */
+
 .site-header {
   position: sticky;
   top: 12px;
@@ -2870,7 +2870,7 @@
   }
 }
 
-/* ── EVENTS: FEATURED AGENDA VS. COMPACT HISTORY ─────────────────────── */
+
 .events-grid:not(.events-grid--past) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 1120px;
@@ -3074,13 +3074,7 @@
   }
 }
 
-/* ===========================================================================
-   HOME MOBILE SAFEGUARDS
-   Keep the hero and its following sections in normal document flow on small
-   screens.  The desktop grid deliberately lets the mascot bleed out of the
-   hero, but that behaviour created an implicit grid row and a large empty
-   area on phones.
-   =========================================================================== */
+
 @media (max-width: 900px) {
 
   .lead-page,
@@ -3127,7 +3121,7 @@
     margin: 0;
   }
 
-  /* Offset the page grid gap only; the ticker now starts right after hero. */
+  
   .home-hero+.values-reveal {
     width: 100%;
     margin-top: -40px;
@@ -3204,7 +3198,7 @@
   }
 }
 
-/* ── FULL-BLEED "EN ACCIÓN" — versión estable ───────────────────────── */
+
 .action-section-fullbleed {
   width: 100vw;
   margin-left: calc(50% - 50vw);
@@ -3225,25 +3219,25 @@
 }
 
 
-/* Contenido interno centrado */
+
 .action-section-fullbleed .section-gap {
   max-width: 1200px;
-  /* o 1280px si usas ese valor */
+  
   margin-left: auto;
   margin-right: auto;
   padding-left: 24px;
-  /* mismo padding que .site-shell */
+  
   padding-right: 24px;
 }
 
-/* Restaura border-radius solo de las cards */
+
 .action-section-fullbleed .action-main,
 .action-section-fullbleed .action-side {
   border-radius: 20px !important;
   overflow: hidden;
 }
 
-/* ALIANZAS ESTRATÉGICAS — fondo más oscuro con patrón sutil (diferencia de secciones) */
+
 .alianzas-section {
   width: min(1232px, 100%);
   margin: 0 auto;
@@ -3270,7 +3264,7 @@
   margin-top: 28px;
 }
 
-/* ── Logos un poco más grandes con fondo sutil y espaciado generoso ── */
+
 .alianza-card {
   width: 155px;
   height: 108px;
@@ -3300,14 +3294,14 @@
   transform: scale(1.05);
 }
 
-/* ── Imagen de logo ─────────────────────────────── */
+
 .alianza-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   border-radius: 6px;
-  /* mix-blend-mode: screen hace invisibles los fondos negros/oscuros   */
-  /* y muestra sólo el contenido claro del logo sobre el fondo oscuro  */
+  
+  
   mix-blend-mode: screen;
   opacity: 0.75;
   transform: scale(1);
@@ -3324,7 +3318,7 @@
   filter: drop-shadow(0 0 8px rgba(233, 30, 99, 0.55));
 }
 
-/* ── Texto alternativo cuando no hay imagen ─────── */
+
 .alianza-placeholder-text {
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
@@ -3519,7 +3513,7 @@
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
-/* ── Social links horizontal inside CTA ── */
+
 .social-links-row {
   margin-top: 32px;
   display: flex;
@@ -3641,23 +3635,23 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
-  /* When few events exist, prevent single card from stretching full width */
+  
   justify-items: stretch;
 }
 
-/* Single-event: cap width so the card doesn't span 3 columns awkwardly */
+
 .events-grid:has(> :only-child) {
   grid-template-columns: minmax(0, 420px);
   justify-content: center;
 }
 
-/* Two events: two equal columns */
+
 .events-grid:has(> :nth-child(2)):not(:has(> :nth-child(3))) {
   grid-template-columns: repeat(2, minmax(0, 420px));
   justify-content: center;
 }
 
-/* EVENTS — lighter card with a marked internal gradient so content pops */
+
 .event-card {
   overflow: hidden;
   border-radius: 20px;
@@ -3688,7 +3682,7 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* "Nuestros Eventos" subtitle — higher contrast + weight */
+
 .events-page-intro p {
   color: rgba(255, 255, 255, 0.95) !important;
   font: 500 1.12rem/1.55 'Inter', sans-serif !important;
@@ -4656,7 +4650,7 @@
   transition: opacity 0.25s ease, color 0.25s ease;
 }
 
-/* CONTACTO: two-tone editorial layout */
+
 .contact-layout {
   width: min(1180px, 100%);
   margin: 0 auto;
@@ -4967,14 +4961,14 @@
   }
 }
 
-/* Los pilares colapsan a columna única solo en pantallas < 960px */
+
 @media (max-width: 960px) {
   .pillar-row {
     grid-template-columns: 1fr !important;
     gap: 24px;
   }
 
-  /* En mobile columna única: texto arriba, imagen abajo */
+  
   .pillar-row.reverse .pillar-copy {
     order: 1;
   }
@@ -4983,7 +4977,7 @@
     order: 2;
   }
 
-  /* Imagen con altura fija consistente en todas las filas en mobile */
+  
   .pillar-media {
     min-height: 280px;
     height: 280px;
@@ -5046,7 +5040,7 @@
     margin-bottom: -40px;
   }
 
-  /* Hide side widgets on medium screens */
+  
   .hero-widgets {
     display: none;
   }
@@ -5103,9 +5097,9 @@
     padding: 36px 16px 16px;
     gap: 0;
     padding-bottom: 120px;
-    /* o más */
+    
     margin-bottom: -80px;
-    /* para que el ticker se suba un poco */
+    
 
   }
 
@@ -5191,7 +5185,7 @@
     display: none;
   }
 
-  /* CTA pilares más compacto en móvil */
+  
   .pilares-finale-cta {
     padding: 28px 16px;
     border-radius: 18px;
@@ -5218,12 +5212,12 @@
     font-size: 0.88rem;
   }
 
-  /* Espaciado entre párrafos de pilares en móvil */
+  
   .pillar-copy>p+p {
     margin-top: 12px;
   }
 
-  /* Stat-items de igual anchura en móvil */
+  
   .experiencia-stat-item {
     flex: 1 1 0;
     min-width: 0;
@@ -5232,16 +5226,14 @@
   }
 }
 
-/* ==========================================================================
-   OFFICIAL MASCOT SYSTEM (PET 1, PET 2, PET 3)
-   ========================================================================== */
 
-/* 1. PET 1: HERO — PROTAGONIST (column right, large, bleeds below) */
+
+
 .hero-pet-hideout {
-  /* Now a flex item inside .hero-pet-col, no longer absolutely positioned */
+  
   position: relative;
   width: clamp(300px, 42vw, 480px);
-  /* Bleed below the hero container bottom edge */
+  
   margin-bottom: -60px;
   z-index: 3;
   pointer-events: auto;
@@ -5267,7 +5259,7 @@
   }
 }
 
-/* TILT 3D INTERACTIVO — wrapper y imagen de la mascota del Hero */
+
 .mascota-tilt-wrapper {
   position: relative;
   display: block;
@@ -5282,7 +5274,7 @@
   height: auto;
   display: block;
   object-fit: contain;
-  /* Sombra inicial; se sobreescribe dinámicamente por el JS del tilt */
+  
   filter:
     drop-shadow(0 18px 32px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(255, 42, 141, 0.32));
   animation: heroPetGentleBreathe 4s ease-in-out infinite alternate;
@@ -5291,13 +5283,13 @@
   -webkit-user-drag: none;
 }
 
-/* Pausa la animación idle mientras el usuario interactúa */
+
 .mascota-tilt-wrapper:hover .mascota-tilt-img,
 .mascota-tilt-wrapper:focus-within .mascota-tilt-img {
   animation-play-state: paused;
 }
 
-/* 2. PET 2: CONTACT INVITATION LETTER (Mascota con carta debajo de Enviar Mensaje) */
+
 .contact-pet-footer-badge {
   display: flex;
   justify-content: flex-start;
@@ -5397,7 +5389,7 @@
   }
 }
 
-/* 3. PET 3: FESTIVE MASCOT IN EVENTS (Mascota con lentes y dado LEAD alineada a la derecha de los filtros) */
+
 .events-page-intro {
   position: relative;
   overflow: visible !important;
@@ -5483,9 +5475,7 @@
   }
 }
 
-/* ==========================================================================
-   SCROLL REVEAL (FADE-IN & SLIDE UP 20PX)
-   ========================================================================== */
+
 .scroll-reveal-container {
   opacity: 0;
   transform: translateY(40px) scale(0.96);
@@ -5511,18 +5501,16 @@
   transform: translateY(0) scale(1);
 }
 
-/* ==========================================================================
-   VISUAL HIERARCHY OVERRIDES — Section rhythms, contrast, badges, CTA
-   ========================================================================== */
 
 
-/* ── GLOBAL PAGE BACKGROUND ─────────────────────────────────────────────── */
+
+
 body {
   background-color: rgb(2, 12, 65);
   overflow-x: hidden;
 }
 
-/* ── SECTION SCENE DIVIDERS (subtle top line + padding rhythm) ────────── */
+
 .lead-page>*+* {
   padding-top: 16px;
 }
@@ -5532,7 +5520,7 @@ body {
   border-top: none !important;
 }
 
-/* ── PILLAR CAROUSEL SECTION — Fondo de la sección: azul principal del fondo ─────── */
+
 .pillars-preview {
   position: relative;
   border-radius: 28px;
@@ -5565,7 +5553,7 @@ body {
   background: rgba(255, 255, 255, 0.05) !important;
 }
 
-/* ── CTA FINAL SECTION — bright magenta gradient ─────────────────────── */
+
 .home-footer .cta-box {
   background: #a52475 !important;
   background-size: unset !important;
@@ -5585,7 +5573,7 @@ body {
   transform: translateY(-4px) scale(1.01);
 }
 
-/* CTA button inside footer — white background + dark text */
+
 .home-footer .cta-box .light-btn {
   background: #FFFFFF !important;
   color: #1A0515 !important;
@@ -5602,33 +5590,33 @@ body {
 }
 
 
-/* ── ACTION LABEL BADGES ("DESTACADO", "REALIZADO") — yellow ─────────── */
+
 .action-label {
   background: var(--accent-yel) !important;
   color: #1A0515 !important;
   font-weight: 800 !important;
 }
 
-/* ── "+50 miembros" MEMBER TAG — magenta accent ──────────────────────── */
+
 .member-holo-tag {
   background: rgba(230, 0, 126, 0.18) !important;
   border-color: rgba(230, 0, 126, 0.40) !important;
   color: #FFB3D9 !important;
 }
 
-/* ── PILLAR GLASS BADGE (number label on card) — magenta ─────────────── */
+
 .pillar-glass-badge {
   background: rgba(230, 0, 126, 0.15) !important;
   border-color: rgba(230, 0, 126, 0.35) !important;
   color: rgba(255, 255, 255, 0.06) !important;
 }
 
-/* ── SECTION HEADING on dark sections — stronger kicker color ─────────── */
+
 .kicker {
   color: #FF2A8D !important;
 }
 
-/* ── GENERAL CARD HOVER — brightness lift + magenta border ────────────── */
+
 .value-card:hover,
 .event-card:hover,
 .side-card:hover,
@@ -5645,7 +5633,7 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
 }
 
-/* ── MOBILE — ensure background changes are visible ──────────────────── */
+
 @media (max-width: 768px) {
   .pillars-preview {
     padding: 32px 16px;
@@ -5672,12 +5660,12 @@ body {
   }
 }
 
-/* HOME: visual bridge from hero to Mission / Vision */
+
 .home-hero+.values-reveal {
   position: relative;
   z-index: 2;
   margin-top: -50px;
-  /* menos agresivo */
+  
 }
 
 .values-reveal.scroll-reveal-container {
@@ -5881,9 +5869,7 @@ body {
 
 
 
-/* ========================================
-   SECCIÓN POSTULAR - PALETA MAGENTA/LEAD
-*/
+
 
 .postular-page {
   min-height: 100vh;
@@ -5923,7 +5909,7 @@ body {
   text-align: center;
 }
 
-/* Quitado padding bottom para tensión */
+
 .postular-eyebrow,
 .postular-section-heading>p {
   margin: 0 0 14px;
@@ -5962,19 +5948,19 @@ body {
   line-height: 1.6;
 }
 
-/* Margin bottom a 0 */
+
 .postular-dates {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
   margin: 0 12px 28px;
-  /* quita el margin-top y deja más espacio abajo */
+  
   color: #ef2f7f;
   font-weight: 600;
 }
 
-/* Prueba social contundente en #ef2f7f */
+
 .postular-social-proof {
   margin: 10px 0 0;
   color: #ef2f7f;
@@ -5984,7 +5970,7 @@ body {
   text-shadow: 0 0 18px rgba(230, 0, 126, .3);
 }
 
-/* Formulario e Inputs */
+
 .waitlist-form {
   display: grid;
   max-width: 100%;
@@ -6033,7 +6019,7 @@ body {
   font-weight: 400;
 }
 
-/* Botón Principal */
+
 .postular-button {
   display: inline-flex;
   align-items: center;
@@ -6108,7 +6094,7 @@ body {
   margin-top: 34px;
 }
 
-/* Cards con presencia */
+
 .postular-benefit-card {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
@@ -6238,7 +6224,7 @@ body {
   }
 }
 
-/* Hero Convocatoria Cerrada */
+
 .postular-hero--closed {
   position: relative;
   isolation: isolate;
@@ -6255,7 +6241,7 @@ body {
   content: '';
 }
 
-/* Badge Convocatoria Cerrada */
+
 .postular-status-badge {
   display: inline-flex;
   align-items: center;
@@ -6295,7 +6281,7 @@ body {
   font-size: .82rem;
 }
 
-/* Zorrito Flotante (Base oculto, se muestra en form-shell) */
+
 .postular-fox {
   display: none;
 }
@@ -6320,7 +6306,7 @@ body {
   animation: none;
 }
 
-/* Quitamos animación de slide up al form para que no choque con el contenedor */
+
 
 .postular-benefit-reveal {
   min-width: 0;
@@ -6356,7 +6342,7 @@ body {
   text-transform: uppercase;
 }
 
-/* Marquee */
+
 .postular-members-marquee {
   margin-top: 30px;
   overflow: hidden;
@@ -6462,7 +6448,7 @@ body {
   transform: translateX(5px);
 }
 
-/* Card WhatsApp */
+
 .postular-whatsapp-card {
   border-color: #a52475;
   background: #a52475;
@@ -6619,7 +6605,7 @@ body {
   font-size: 1.08rem;
 }
 
-/* Contenedor del Formulario: EL ANCLA DE PESO VISUAL */
+
 .postular-form-shell {
   position: relative;
   max-width: 560px;
@@ -6648,16 +6634,16 @@ body {
   margin-bottom: 0;
 }
 
-/* Zorrito Integrado de Peso */
+
 .postular-form-shell .postular-fox {
   display: block;
   position: absolute;
   right: -25px;
   bottom: -18px;
   width: 140px;
-  /* Más grande */
+  
   opacity: .85;
-  /* Más opaco y presente */
+  
   z-index: 2;
   pointer-events: none;
   transform: rotate(-7deg);
@@ -6670,7 +6656,7 @@ body {
   animation: postularFoxBounce .6s ease;
 }
 
-/* Iconos en Círculos */
+
 .postular-benefit-icon {
   display: grid;
   place-items: center;
@@ -6765,7 +6751,7 @@ body {
   animation: postularSuccessPop .48s cubic-bezier(.16, 1, .3, 1) both;
 }
 
-/* Puntos decorativos flotantes */
+
 .postular-floating-dot {
   position: absolute;
   width: 6px;
@@ -6884,7 +6870,7 @@ body {
 }
 
 
-/*EXPERIENCIA LEAD*/
+
 
 
 
@@ -6917,12 +6903,7 @@ body {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Mobile layout safeguard
-   These rules intentionally live last: the page has a few earlier desktop
-   variants for the same components. Keeping the mobile composition here
-   prevents those variants from clipping content at narrow viewport widths.
-   -------------------------------------------------------------------------- */
+
 @media (max-width: 720px) {
 
   .section-gap,
@@ -6933,7 +6914,7 @@ body {
     min-width: 0;
   }
 
-  /* Home pillars: one complete slide, with controls below it. */
+  
   .pillars-preview {
     margin-inline: 0;
     padding: 34px 16px 30px;
@@ -7037,7 +7018,7 @@ body {
     left: 11px;
   }
 
-  /* Lead en Acción: readable editorial cards instead of oversized crops. */
+  
   .action-section-fullbleed {
     margin-top: 0;
     padding-top: 58px;
@@ -7132,7 +7113,7 @@ body {
     margin: 0 0 10px;
   }
 
-  /* Full Pilares: a compact, animated accordion that keeps every line visible. */
+  
   .pillar-stack-mobile {
     gap: 14px;
     padding-inline: 12px;
@@ -7222,7 +7203,7 @@ body {
   }
 }
 
-/* ── HOME / PRESENCIA EDITORIAL ─────────────────────────────────────── */
+
 .home-hero {
   min-height: clamp(690px, 53vw, 790px);
   isolation: isolate;
@@ -7393,7 +7374,7 @@ body {
   font-size: .9rem;
 }
 
-/* Mission / vision reads as an editorial split, not a settings toggle. */
+
 .mission-flow-section {
   position: relative;
 }
@@ -7665,7 +7646,7 @@ body {
   }
 }
 
-/* ── HOME PILLARS / CAROUSEL AS A CLEAR NEXT STEP ───────────────────── */
+
 .pillars-preview {
   width: min(1240px, 100%);
   padding: clamp(56px, 6vw, 92px) clamp(20px, 4vw, 58px);
@@ -7708,21 +7689,21 @@ body {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
-/* Pilar 1 (Academia) */
+
 .pillar-carousel-card[data-pillar-index="0"] {
   background: #a52475 !important;
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
   box-shadow: 0 16px 40px rgba(165, 36, 117, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-/* Pilar 2 (Liderazgo) */
+
 .pillar-carousel-card[data-pillar-index="1"] {
   background: #c42b4a !important;
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
   box-shadow: 0 16px 40px rgba(126, 52, 160, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-/* Pilar 3 (Excelencia Femenina) */
+
 .pillar-carousel-card[data-pillar-index="2"] {
   background: #7e34a0 !important;
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
@@ -7747,7 +7728,7 @@ body {
   transform: translateY(-6px);
 }
 
-/* Número del pilar (01, 02, 03) con presencia sólida, legible y nítida */
+
 .pillar-carousel-number {
   position: absolute;
   top: 14px;
@@ -7761,7 +7742,7 @@ body {
   pointer-events: none;
 }
 
-/* Icono grande con fondo blanco sólido */
+
 .pillar-carousel-icon-box {
   position: relative;
   width: clamp(120px, 14vw, 170px);
@@ -7821,7 +7802,7 @@ body {
   color: rgba(255, 255, 255, 0.95);
 }
 
-/* Link “Explora este pilar” con alto contraste y estilo de botón claro */
+
 .pillar-carousel-explore {
   display: inline-flex;
   align-items: center;
@@ -8041,7 +8022,7 @@ body {
   }
 }
 
-/* ── SCROLL MOTION SYSTEM ────────────────────────────────────────────── */
+
 :root {
   --hero-parallax: 0px;
 }
@@ -8074,7 +8055,7 @@ body {
   transform: translateY(0) scale(1);
 }
 
-/* Mission uses its own stagger; the photo opens as a clean editorial reveal. */
+
 .motion-ready .mission-flow-section {
   opacity: 0;
   transform: translateY(30px) scale(.985);
@@ -8095,7 +8076,7 @@ body {
   clip-path: inset(0 0 0 0);
 }
 
-/* Pilares enters as one stage, then the giant number sharpens with the carousel update. */
+
 .motion-ready .pillars-preview {
   transform: translateY(42px) scale(.94);
 }
@@ -8134,7 +8115,7 @@ body {
   }
 }
 
-/* The Action stage connects after Pilares; cards open from the bottom in sequence. */
+
 .motion-ready .action-section-fullbleed {
   opacity: 0;
   transform: translateY(54px);
@@ -8185,7 +8166,7 @@ body {
   opacity: .72;
 }
 
-/* Lists get a restrained cascade after their section enters. */
+
 .motion-ready .alianzas-section .alianza-card,
 .motion-ready .team-group-grid .team-card-reveal,
 .motion-ready .events-grid .event-card {
@@ -8237,7 +8218,7 @@ body {
   }
 }
 
-/* Full Pilares and Contacto gain directional, editorial entrances. */
+
 .motion-ready .pillar-row {
   opacity: 1;
   transform: translateX(-48px) scale(.98);
@@ -8396,12 +8377,12 @@ body {
   gap: var(--space-related);
 }
 
-/* The hero and ticker are one visual scene, so they do not use the global gap. */
+
 .home-hero+.values-reveal {
   margin-top: calc(-1 * var(--space-section));
 }
 
-/* Alianzas: logos legibles incluso cuando su arte original es oscuro. */
+
 .alianza-card {
   background: rgba(255, 255, 255, 0.03);
   border-color: rgba(255, 255, 255, 0.06);
@@ -8414,7 +8395,7 @@ body {
   transform: scale(1.05) !important;
 }
 
-/* Contacto */
+
 .contact-layout .contact-form-card {
   padding: var(--space-section-inner);
 }
@@ -8446,7 +8427,7 @@ body {
   box-shadow: 0 18px 38px rgba(216, 27, 96, 0.62);
 }
 
-/* Equipo */
+
 .team-hero-manifesto {
   color: #ff9fcd !important;
   font-weight: 700 !important;
@@ -8487,7 +8468,7 @@ body {
   height: 232px;
 }
 
-/* Eventos */
+
 .filter-row {
   gap: 12px;
 }
@@ -8549,7 +8530,7 @@ body {
   }
 }
 
-/* Pilares: a branded vertical story rather than three interchangeable cards. */
+
 .pillar-stack {
   gap: clamp(88px, 10vw, 144px);
 }
@@ -8620,7 +8601,7 @@ body {
   z-index: 2;
 }
 
-/* Números grandes (01, 02...) discretos que no compiten con el contenido */
+
 .pillar-index {
   position: absolute;
   top: -0.28em;
@@ -8695,7 +8676,7 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* Frase corta / quote debajo del título */
+
 .pillar-quote {
   display: block;
   margin: 14px 0 18px;
@@ -8732,7 +8713,7 @@ body {
   margin-top: 14px;
 }
 
-/* Tags de áreas de desarrollo con stagger y glow */
+
 .pillar-list li {
   padding: 9px 16px;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -8762,7 +8743,7 @@ body {
   display: none;
 }
 
-/* Media image container con zoom en hover */
+
 .pillar-media {
   position: relative;
   border-radius: 22px;
@@ -8828,7 +8809,7 @@ body {
   transform: rotate(-12deg) scale(1.12);
 }
 
-/* ── CTA FINAL DE IMPACTO DESPUÉS DE LOS PILARES ── */
+
 .pilares-finale-cta {
   position: relative;
   width: min(1120px, 100%);
@@ -8956,7 +8937,7 @@ body {
   }
 }
 
-/* Equipo: portrait-led profiles that connect the people to a shared story. */
+
 .exec-editorial-section,
 .team-group-grid {
   position: relative;
@@ -9171,7 +9152,7 @@ body {
   }
 }
 
-/* Eventos: a living agenda with a featured event and supporting cards. */
+
 .events-page-intro .event-pet-badge {
   opacity: 0.58;
   transform: rotate(-5deg);
@@ -9332,7 +9313,7 @@ body {
   }
 }
 
-/* Contacto: one connected, student-first conversation instead of a generic form. */
+
 .section-intro+.contact-layout {
   margin-top: calc(-1 * clamp(40px, 4vw, 56px));
 }
@@ -9460,7 +9441,7 @@ body {
   }
 }
 
-/* Home: compact copy lets the mascot lead while preserving a clear story. */
+
 @media (min-width: 901px) {
   .home-hero {
     grid-template-columns: minmax(360px, .82fr) minmax(0, 1.18fr);
@@ -9533,7 +9514,7 @@ body {
   color: #fff !important;
 }
 
-/* Mission/Vision becomes a photo-led editorial break. */
+
 .mission-flow-section .panel-card {
   padding-block: 12px;
 }
@@ -9566,13 +9547,13 @@ body {
   min-height: 400px;
 }
 
-/* Action photos remain bright; contrast only sits beneath the copy. */
+
 .action-main::after,
 .action-side::after {
   background: linear-gradient(180deg, transparent 28%, rgba(3, 8, 39, .12) 52%, rgba(3, 8, 39, .86) 100%);
 }
 
-/* Partners and final CTA remain distinctive without becoming a uniform logo cloud. */
+
 .alianzas-grid {
   gap: 16px 24px;
 }
@@ -9604,7 +9585,7 @@ body {
 
 
 
-/* EXPERIENCIA LEAD */
+
 
 .experiencia-hero {
   position: relative;
@@ -9621,7 +9602,7 @@ body {
   transition: transform 0.1s ease-out;
 }
 
-/* Partículas de luz flotantes en el hero */
+
 .experiencia-particles {
   position: absolute;
   inset: 0;
@@ -9703,7 +9684,7 @@ body {
   text-align: left;
 }
 
-/* Eyebrow con punto pulsante suave */
+
 .experiencia-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -9762,7 +9743,7 @@ body {
   }
 }
 
-/* Título con animación de entrada (fade + slide up + scale) */
+
 .experiencia-title {
   font-family: 'Montserrat', 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
   font-size: clamp(3rem, 6vw, 5.4rem);
@@ -9816,7 +9797,7 @@ body {
   }
 }
 
-/* Botón Explorar Historias con lift + sombra glow + brillo */
+
 .exp-cta-btn {
   position: relative;
   display: inline-flex;
@@ -9881,7 +9862,7 @@ body {
   }
 }
 
-/* Staggered badges de estadísticas con glow */
+
 .experiencia-stats-strip {
   display: flex;
   align-items: center;
@@ -9954,7 +9935,7 @@ body {
   }
 }
 
-/* ── VERTICAL VIDEO GLOW FRAME & FLOATING ANIMATION ── */
+
 .experiencia-video-col {
   position: relative;
   display: flex;
@@ -9987,7 +9968,7 @@ body {
   }
 }
 
-/* Video frame con flotación suave infinita */
+
 .vertical-video-frame {
   position: relative;
   z-index: 1;
@@ -10019,7 +10000,7 @@ body {
   }
 }
 
-/* Al hacer hover: escala 1.02 + glow magenta mucho más intenso */
+
 .vertical-video-frame:hover {
   transform: translateY(-8px) scale(1.025) !important;
   box-shadow:
@@ -10113,7 +10094,7 @@ body {
   box-shadow: 0 0 20px rgba(255, 42, 141, 0.7);
 }
 
-/* ── EXPERIENCIAS GRID & HIGH-END CARDS ── */
+
 .experiencias-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -10139,7 +10120,7 @@ body {
   will-change: transform, box-shadow;
 }
 
-/* Card hover: más elevación + glow más intenso (mismo magenta #a52475) */
+
 .experiencia-card:hover {
   transform: translateY(-8px) scale(1.02);
   background: #020c41;
@@ -10194,7 +10175,7 @@ body {
   color: rgba(255, 255, 255, 0.65);
 }
 
-/* Badge con #a52475 y glow */
+
 .experiencia-card-tag {
   display: inline-flex;
   align-items: center;
@@ -10277,7 +10258,7 @@ body {
   color: rgba(255, 255, 255, 0.65);
 }
 
-/* ── RESPONSIVE ADAPTATIONS ── */
+
 @media (max-width: 900px) {
   .experiencia-hero {
     grid-template-columns: 1fr;
@@ -10312,7 +10293,7 @@ body {
   }
 }
 
-/* ── EXPERIENCIAS CARD LINK ── */
+
 .experiencia-card-link {
   text-decoration: none;
   color: inherit;
@@ -10365,7 +10346,7 @@ body {
   }
 }
 
-/* ── BLOG SINGLE POST PAGE (/experiencia/[slug]) ── */
+
 .blog-hero {
   position: relative;
   width: 100%;
@@ -10469,7 +10450,7 @@ body {
   font-weight: 300;
 }
 
-/* ── CONTENIDO DEL ARTÍCULO ── */
+
 .blog-content-section {
   width: min(860px, 100%);
   margin: 0 auto;
@@ -10488,7 +10469,7 @@ body {
 .blog-video-wrapper {
   position: relative;
   padding-bottom: 56.25%;
-  /* 16:9 */
+  
   height: 0;
   overflow: hidden;
   border-radius: 16px;
@@ -10514,11 +10495,11 @@ body {
   word-break: break-word;
 }
 
-/* ── SECCIÓN DE COMENTARIOS ── */
+
 .blog-comments-section {
   width: min(860px, 100%);
   margin: 64px auto 0 auto;
-  /* Mayor separación entre el post y comentarios */
+  
 }
 
 .blog-comments-container {
@@ -10567,7 +10548,7 @@ body {
   height: 44px;
   border-radius: 50%;
   background: #a52475;
-  /* Color sólido de la paleta */
+  
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10616,7 +10597,7 @@ body {
   margin: 0;
 }
 
-/* Formulario de dejar comentario - claramenete separado con fondo rgba(2,12,65,0.6) y borde sutil */
+
 .blog-comment-form-wrapper {
   background: rgba(2, 12, 65, 0.6);
   border: 1px solid rgba(165, 36, 117, 0.3);

@@ -10,7 +10,7 @@ export function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    // Only activate for non-touch devices
+   
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0
     if (isTouchDevice) return
 
@@ -26,7 +26,7 @@ export function CustomCursor() {
       setPosition({ x: targetX, y: targetY })
       if (!isVisible) setIsVisible(true)
 
-      // Check if hovering over interactive elements
+     
       const target = e.target as HTMLElement | null
       if (target) {
         const interactive = target.closest('a, button, input, textarea, select, [role="button"], .chip, .media-card, .action-main, .action-side, .alianza-card')
@@ -43,7 +43,7 @@ export function CustomCursor() {
       setIsVisible(true)
     }
 
-    // Smooth lerp follow for outer ring
+   
     const animateTrail = () => {
       currentX += (targetX - currentX) * 0.18
       currentY += (targetY - currentY) * 0.18
@@ -68,14 +68,14 @@ export function CustomCursor() {
 
   return (
     <>
-      {/* Outer blurred crystallization ring */}
+      {}
       <div
         className={`custom-cursor-ring ${isHovered ? 'is-hovered' : ''} ${isContactFeaturePanel ? 'is-contact-feature-panel' : ''}`}
         style={{
           transform: `translate3d(${trailPosition.x}px, ${trailPosition.y}px, 0) translate(-50%, -50%)`,
         }}
       />
-      {/* Inner neon magenta dot */}
+      {}
       <div
         className={`custom-cursor-dot ${isHovered ? 'is-hovered' : ''} ${isContactFeaturePanel ? 'is-contact-feature-panel' : ''}`}
         style={{

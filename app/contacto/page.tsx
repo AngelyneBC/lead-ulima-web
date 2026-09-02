@@ -235,7 +235,7 @@ export default function Page() {
               </div>
             ) : null}
 
-            {/* MASCOTA CONTACTO - CARTA DE INVITACIÓN (PET 2) UBICADA DEBAJO DEL BOTÓN */}
+            {}
             <div className="contact-pet-footer-badge" aria-hidden="true">
               <div className="contact-pet-pop-wrapper">
                 <img

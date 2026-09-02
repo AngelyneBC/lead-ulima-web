@@ -72,8 +72,7 @@ const emptyExperiencia: ExperienciaRecord = {
   video_url: '',
   publicado: true,
 }
-
-// Auto-generación de slug limpia
+
 function generateSlug(text: string): string {
   return text
     .toString()
@@ -95,20 +94,20 @@ export default function AdminExperienciasPage() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
-  // Experiencias State
+ 
   const [experiencias, setExperiencias] = useState<ExperienciaRecord[]>([])
   const [formExp, setFormExp] = useState<ExperienciaRecord>(emptyExperiencia)
   const [editingId, setEditingId] = useState<number | null>(null)
   const [showPreview, setShowPreview] = useState(false)
 
-  // Referencia al textarea para insertar markdown
+ 
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
-  // Comentarios State
+ 
   const [comentarios, setComentarios] = useState<ComentarioRecord[]>([])
   const [commentFilter, setCommentFilter] = useState<'all' | 'pending' | 'approved'>('pending')
 
-  // Cargar credencial guardada
+ 
   useEffect(() => {
     const stored = typeof window !== 'undefined' ? localStorage.getItem('marketing_access_key') || localStorage.getItem('admin_access_key') : null
     if (stored) {
@@ -117,7 +116,7 @@ export default function AdminExperienciasPage() {
     }
   }, [])
 
-  // Cargar lista de experiencias
+ 
   const loadExperiencias = useCallback(async () => {
     if (!accessKey) return
     try {
@@ -133,7 +132,7 @@ export default function AdminExperienciasPage() {
     }
   }, [accessKey])
 
-  // Cargar lista de comentarios
+ 
   const loadComentarios = useCallback(async () => {
     if (!accessKey) return
     try {
@@ -149,7 +148,7 @@ export default function AdminExperienciasPage() {
     }
   }, [accessKey])
 
-  // Refresh según tab
+ 
   useEffect(() => {
     if (!authenticated) return
     setLoading(true)
@@ -179,7 +178,7 @@ export default function AdminExperienciasPage() {
     setError('')
   }
 
-  // Manejo de formulario
+ 
   const handleTituloChange = (val: string) => {
     setFormExp((prev) => ({
       ...prev,
@@ -202,7 +201,7 @@ export default function AdminExperienciasPage() {
       publicado: Boolean(item.publicado),
     })
     setShowPreview(false)
-    setTab('experiencias') // Cambia a la tab de edición/formulario
+    setTab('experiencias')
     window.scrollTo({ top: 0, behavior: 'smooth' })
     setMessage(`Editando entrada #${item.id}. Al guardar se actualizará en la base de datos.`)
   }
@@ -215,7 +214,7 @@ export default function AdminExperienciasPage() {
     setMessage('')
   }
 
-  // Validación de campos obligatorios
+ 
   const isFormValid = Boolean(
     formExp.titulo?.trim() &&
     formExp.slug?.trim() &&
@@ -300,7 +299,7 @@ export default function AdminExperienciasPage() {
     }
   }
 
-  // Insertar formato markdown en el textarea
+ 
   const insertFormatting = (prefix: string, suffix: string = '', defaultText: string = '') => {
     const textarea = textareaRef.current
     if (!textarea) return
@@ -331,7 +330,7 @@ export default function AdminExperienciasPage() {
     insertFormatting(`\n${hashes}`, '', `Título H${level}`)
   }
 
-  // Manejo de Comentarios
+ 
   const handleToggleAprobado = async (id: number, currentStatus: boolean) => {
     setError('')
     setMessage('')
@@ -379,11 +378,11 @@ export default function AdminExperienciasPage() {
     }
   }
 
-  //  Publicadas y Borradores
+ 
   const publicacionesList = experiencias.filter((e) => Boolean(e.publicado))
   const borradoresList = experiencias.filter((e) => !e.publicado)
 
-  // Filtrado de comentarios
+ 
   const filteredComentarios = comentarios.filter((c) => {
     if (commentFilter === 'pending') return !c.aprobado
     if (commentFilter === 'approved') return c.aprobado
@@ -446,7 +445,7 @@ export default function AdminExperienciasPage() {
           </div>
         </header>
 
-        {/* NAVEGACIÓN TABS */}
+        {}
         <nav className="admin-tabs">
           <button
             type="button"
@@ -479,7 +478,7 @@ export default function AdminExperienciasPage() {
           </button>
         </nav>
 
-        {/* ALERTAS */}
+        {}
         {message || error ? (
           <div className={`admin-message-container ${error ? 'error' : 'success'}`} style={{ marginTop: '16px' }}>
             {message && <p className="admin-message success-message">✓ {message}</p>}
@@ -487,10 +486,10 @@ export default function AdminExperienciasPage() {
           </div>
         ) : null}
 
-        {/* ── TAB 1: FORMULARIO Y ENTRADAS PUBLICADAS ── */}
+        {}
         {tab === 'experiencias' && (
           <section className="admin-content" style={{ marginTop: '20px' }}>
-            {/* FORMULARIO DE REDACCIÓN */}
+            {}
             <article className="admin-section">
               <div className="section-header">
                 <div>
@@ -599,7 +598,7 @@ export default function AdminExperienciasPage() {
                     />
                   </div>
 
-                  {/* BARRA DE HERRAMIENTAS DE FORMATO */}
+                  {}
                   <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                       <label htmlFor="contenido" style={{ margin: 0 }}>
@@ -614,7 +613,7 @@ export default function AdminExperienciasPage() {
                       </button>
                     </div>
 
-                    {/* TOOLBAR SIN EMOJIS */}
+                    {}
                     <div className="editor-toolbar">
                       <div className="toolbar-group">
                         <button type="button" onClick={() => insertHeading(1)} title="Encabezado H1" className="toolbar-btn">H1</button>
@@ -678,7 +677,7 @@ export default function AdminExperienciasPage() {
                     )}
                   </div>
 
-                  {/* SELECTOR DE ESTADO: PUBLICADO VS BORRADOR */}
+                  {}
                   <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                     <div className="status-selector-card">
                       <div className="status-selector-header">
@@ -744,7 +743,7 @@ export default function AdminExperienciasPage() {
               </form>
             </article>
 
-            {/* LISTA DE EXPERIENCIAS PUBLICADAS */}
+            {}
             <article className="admin-section items-section">
               <div className="section-header">
                 <h3>Entradas Publicadas ({publicacionesList.length})</h3>
@@ -823,7 +822,7 @@ export default function AdminExperienciasPage() {
           </section>
         )}
 
-        {/* ── TAB 2: SECCIÓN DE BORRADORES (NO PUBLICADAS) ── */}
+        {}
         {tab === 'borradores' && (
           <section className="admin-content" style={{ marginTop: '20px' }}>
             <article className="admin-section" style={{ gridColumn: '1 / -1' }}>
@@ -899,7 +898,7 @@ export default function AdminExperienciasPage() {
           </section>
         )}
 
-        {/* ── TAB 3: MODERACIÓN DE COMENTARIOS ── */}
+        {}
         {tab === 'comentarios' && (
           <section className="admin-content" style={{ marginTop: '20px' }}>
             <article className="admin-section" style={{ gridColumn: '1 / -1' }}>

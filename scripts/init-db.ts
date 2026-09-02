@@ -17,7 +17,7 @@ async function initializeSchema() {
     await client.connect();
     console.log('✅ Conectado a PostgreSQL');
 
-    // Ejecutar SQL para crear todas las tablas
+   
     const sql = `
       -- Tabla: team_members
       CREATE TABLE IF NOT EXISTS team_members (
@@ -148,7 +148,7 @@ async function initializeSchema() {
     await client.query(sql);
     console.log('✅ Schema creado exitosamente');
 
-    // Verificar tablas creadas
+   
     const tablesQuery = `
       SELECT table_name 
       FROM information_schema.tables 

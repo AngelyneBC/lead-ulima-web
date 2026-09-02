@@ -15,15 +15,15 @@ export function HeroLeadTitle({ text = 'LEAD' }: HeroLeadTitleProps) {
       const windowWidth = window.innerWidth
       const windowHeight = window.innerHeight
 
-      // Normalized coordinates from -1 to 1 based on center of screen
+     
       const normX = (e.clientX / windowWidth) * 2 - 1
       const normY = (e.clientY / windowHeight) * 2 - 1
 
-      // Subtle 3D tilt and translation
+     
       setOffset({
-        rotateX: -normY * 9, // Tilt slightly up/down
-        rotateY: normX * 12, // Tilt slightly left/right
-        translateX: normX * 8, // Subtle parallax shift
+        rotateX: -normY * 9,
+        rotateY: normX * 12,
+        translateX: normX * 8,
         translateY: normY * 6,
       })
     }

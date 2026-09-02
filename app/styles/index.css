@@ -28,7 +28,7 @@ body,
   }
 }
 
-/* Custom Neon Cursor */
+
 .custom-cursor-dot {
   position: fixed;
   top: 0;
@@ -68,7 +68,7 @@ body,
     box-shadow 0.3s ease;
 }
 
-/* Hover state on interactive elements (buttons, links, inputs) */
+
 .custom-cursor-ring.is-hovered {
   width: 56px;
   height: 56px;
@@ -82,7 +82,7 @@ body,
   box-shadow: 0 0 14px #E91E63, 0 0 28px rgba(233, 30, 99, 0.8);
 }
 
-/* Contextual cursor treatment for the solid-pink Contact panel */
+
 .custom-cursor-ring.is-contact-feature-panel {
   border-color: rgba(10, 4, 54, 0.551);
   background: rgba(59, 130, 246, 0.08);

@@ -96,7 +96,7 @@ export default function Page() {
         description="Experiencias transformadoras que desarrollan líderes."
         className="events-page-intro"
       >
-        {/* MASCOTA EVENTOS - FESTIVA CON LENTES Y DADO LEAD (PET 3) */}
+        {}
         <div className="event-pet-badge" aria-hidden="true" title="¡Vamos con todo a los eventos LEAD!">
           <img
             src="/assets/pet/pet3.png"

@@ -1,19 +1,4 @@
-/**
- * Parsea texto simple o markdown enriquecido a HTML seguro y estructurado
- * Soporta:
- * - Headings: # H1, ## H2, ### H3, #### H4, ##### H5, ###### H6
- * - Negrita: **texto** o __texto__
- * - Cursiva / Itálica: *texto* o _texto_
- * - Tachado: ~~texto~~
- * - Citas / Blockquotes: > texto
- * - Listas con viñetas: - item o * item
- * - Listas numeradas: 1. item
- * - Bloques de código: ```codigo```
- * - Código en línea: `codigo`
- * - Enlaces: [texto](url)
- * - Separador horizontal: ---
- * - Saltos de línea
- */
+
 export function formatRichText(raw: string): string {
   if (!raw) return ''
 
@@ -36,40 +21,40 @@ export function formatRichText(raw: string): string {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
 
-    // Formatear inline formatting
+   
     const parseInline = (text: string) => {
       return text
-        // Enlaces: [texto](url)
+       
         .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="blog-inline-link">$1</a>')
-        // Negrita: **texto**
+       
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
         .replace(/__([^_]+)__/g, '<strong>$1</strong>')
-        // Cursiva: *texto* o _texto_ (evitar romper tags html)
+       
         .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>')
         .replace(/(^|[^_])_([^_]+)_/g, '$1<em>$2</em>')
-        // Tachado: ~~texto~~
+       
         .replace(/~~([^~]+)~~/g, '<del>$1</del>')
-        // Código en línea: `texto`
+       
         .replace(/`([^`]+)`/g, '<code class="blog-inline-code">$1</code>')
     }
 
     const trimmed = line.trim()
 
-    // Línea vacía
+   
     if (!trimmed) {
       closeLists()
       htmlLines.push('<div class="blog-spacer"></div>')
       continue
     }
 
-    // Separador horizontal ---
+   
     if (/^---{1,}$/.test(trimmed)) {
       closeLists()
       htmlLines.push('<hr class="blog-divider" />')
       continue
     }
 
-    // Headings # a ######
+   
     const headingMatch = line.match(/^(#{1,6})\s+(.+)$/)
     if (headingMatch) {
       closeLists()
@@ -79,7 +64,7 @@ export function formatRichText(raw: string): string {
       continue
     }
 
-    // Blockquote >
+   
     if (line.startsWith('>')) {
       closeLists()
       const quoteText = parseInline(line.replace(/^>\s*/, ''))
@@ -87,7 +72,7 @@ export function formatRichText(raw: string): string {
       continue
     }
 
-    // Lista no ordenada (- o *)
+   
     const bulletMatch = line.match(/^(\*|-)\s+(.+)$/)
     if (bulletMatch) {
       if (inOrderedList) {
@@ -102,7 +87,7 @@ export function formatRichText(raw: string): string {
       continue
     }
 
-    // Lista ordenada (1., 2.)
+   
     const numMatch = line.match(/^(\d+)\.\s+(.+)$/)
     if (numMatch) {
       if (inList) {
@@ -117,7 +102,7 @@ export function formatRichText(raw: string): string {
       continue
     }
 
-    // Párrafo normal
+   
     closeLists()
     htmlLines.push(`<p class="blog-p">${parseInline(line)}</p>`)
   }

@@ -1,6 +1,5 @@
 import { getPoolConnection } from './db'
-
-// ─── TIPOS ───────────────────────────────────────────────
+
 export type ExperienciaInput = {
   slug?: string
   titulo?: string
@@ -19,10 +18,9 @@ export type ComentarioInput = {
   nombre: string
   contenido: string
 }
+
 
-// ─── EXPERIENCIAS ────────────────────────────────────────
 
-/** Obtener todas las experiencias publicadas (público) */
 export async function getExperiencias() {
   const client = await getPoolConnection()
   try {
@@ -40,7 +38,7 @@ export async function getExperiencias() {
   }
 }
 
-/** Obtener TODAS las experiencias (admin, incluye no publicadas) */
+
 export async function getAllExperienciasAdmin() {
   const client = await getPoolConnection()
   try {
@@ -55,7 +53,7 @@ export async function getAllExperienciasAdmin() {
   }
 }
 
-/** Obtener una experiencia por slug (solo publicadas) */
+
 export async function getExperienciaBySlug(slug: string) {
   const client = await getPoolConnection()
   try {
@@ -76,7 +74,7 @@ export async function getExperienciaBySlug(slug: string) {
   }
 }
 
-/** Crear una nueva experiencia */
+
 export async function createExperiencia(data: ExperienciaInput) {
   const client = await getPoolConnection()
   try {
@@ -103,7 +101,7 @@ export async function createExperiencia(data: ExperienciaInput) {
   }
 }
 
-/** Actualizar una experiencia existente */
+
 export async function updateExperiencia(id: number, data: Partial<ExperienciaInput>) {
   const client = await getPoolConnection()
   try {
@@ -120,7 +118,7 @@ export async function updateExperiencia(id: number, data: Partial<ExperienciaInp
   }
 }
 
-/** Eliminar una experiencia */
+
 export async function deleteExperiencia(id: number) {
   const client = await getPoolConnection()
   try {
@@ -130,10 +128,9 @@ export async function deleteExperiencia(id: number) {
     client.release()
   }
 }
+
 
-// ─── COMENTARIOS ─────────────────────────────────────────
 
-/** Obtener comentarios aprobados de una experiencia (público) */
 export async function getComentariosAprobados(experienciaId: number) {
   const client = await getPoolConnection()
   try {
@@ -152,7 +149,7 @@ export async function getComentariosAprobados(experienciaId: number) {
   }
 }
 
-/** Obtener TODOS los comentarios (admin) con info de la experiencia */
+
 export async function getAllComentariosAdmin() {
   const client = await getPoolConnection()
   try {
@@ -168,7 +165,7 @@ export async function getAllComentariosAdmin() {
   }
 }
 
-/** Crear un nuevo comentario (público, aprobado=false) */
+
 export async function createComentario(data: ComentarioInput) {
   const client = await getPoolConnection()
   try {
@@ -184,7 +181,7 @@ export async function createComentario(data: ComentarioInput) {
   }
 }
 
-/** Aprobar o desaprobar un comentario (admin) */
+
 export async function toggleComentarioAprobado(id: number, aprobado: boolean) {
   const client = await getPoolConnection()
   try {
@@ -198,7 +195,7 @@ export async function toggleComentarioAprobado(id: number, aprobado: boolean) {
   }
 }
 
-/** Eliminar un comentario (admin) */
+
 export async function deleteComentario(id: number) {
   const client = await getPoolConnection()
   try {
