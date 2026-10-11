@@ -39,7 +39,7 @@ function formatMemberRole(m: {
     areaLower.includes('treasury') ||
     areaLower.includes('fundraising')
   ) {
-    return `Jefa del Área de ${area}`
+    return `Área de ${area}`
   }
 
   if (
@@ -48,9 +48,7 @@ function formatMemberRole(m: {
     areaLower.includes('excelencia femenina') ||
     areaLower.includes('liderazgo')
   ) {
-    const isMale = nombres.startsWith('leonardo') || nombres.startsWith('paolo')
-    const directorPrefix = isMale ? 'Director del Pilar' : 'Directora del Pilar'
-    return `${directorPrefix} ${area}`
+    return `${area}`
   }
 
   return area || m.puesto_nombre || ''
