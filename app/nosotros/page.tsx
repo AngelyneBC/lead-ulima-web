@@ -39,7 +39,7 @@ function formatMemberRole(m: {
     areaLower.includes('treasury') ||
     areaLower.includes('fundraising')
   ) {
-    return `Área de ${area}`
+    return `${area}`
   }
 
   if (
