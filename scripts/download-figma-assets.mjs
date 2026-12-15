@@ -7,7 +7,7 @@ const workspaceRoot = process.cwd()
 const outputDir = path.join(workspaceRoot, 'public', 'assets', 'figma')
 const manifestPath = path.join(outputDir, 'manifest.json')
 
-const defaultSources = [path.join(workspaceRoot, 'src')]
+const defaultSources = [path.join(workspaceRoot, 'app')]
 const extraSources = process.argv.slice(2)
 const sourceDirs = [...defaultSources, ...extraSources]
 

@@ -28,3 +28,6 @@ dist-ssr
 *.sln
 *.sw?
 .next/
+
+# TypeScript incremental build info
+*.tsbuildinfo
