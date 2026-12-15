@@ -26,7 +26,6 @@ function formatMemberRole(m: {
 }) {
   const area = (m.area_nombre || '').trim()
   const areaLower = area.toLowerCase()
-  const nombres = (m.nombres || '').trim().toLowerCase()
 
   if (areaLower.includes('presidenta')) return 'Presidencia'
   if (areaLower.includes('vicepresidente')) return 'Vicepresidencia'

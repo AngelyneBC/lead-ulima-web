@@ -28,6 +28,60 @@ const PILLAR_ICONS = [
   <FaGraduationCap key="grad" aria-hidden="true" />,
 ]
 
+type LumaEvent = {
+  id: string
+  title: string
+  date?: string | null
+  url?: string | null
+}
+
+type ActionCardKey = 'talleres' | 'networking' | 'impacto'
+
+const ACTION_CARD_KEYWORDS: Record<ActionCardKey, string[]> = {
+  talleres: ['taller', 'workshop', 'capacitación', 'bootcamp'],
+  networking: ['network', 'mentor', 'conversatorio', 'meetup'],
+  impacto: ['proyecto', 'impacto', 'voluntariado', 'hackathon', 'social'],
+}
+
+function formatEventDate(date: string) {
+  return new Date(date).toLocaleDateString('es-PE', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+}
+
+function pickCardEvent(events: LumaEvent[], key: ActionCardKey, now: number) {
+  const keywords = ACTION_CARD_KEYWORDS[key]
+  const matches = events.filter(
+    (ev) => ev.date && keywords.some((word) => ev.title.toLowerCase().includes(word))
+  )
+  const upcoming = matches
+    .filter((ev) => new Date(ev.date as string).getTime() >= now)
+    .sort((a, b) => new Date(a.date as string).getTime() - new Date(b.date as string).getTime())
+  if (upcoming.length > 0) return { event: upcoming[0], upcoming: true }
+  const past = matches.sort(
+    (a, b) => new Date(b.date as string).getTime() - new Date(a.date as string).getTime()
+  )
+  if (past.length > 0) return { event: past[0], upcoming: false }
+  return null
+}
+
+function ActionCardDate({ events, cardKey, now }: { events: LumaEvent[]; cardKey: ActionCardKey; now: number }) {
+  const picked = pickCardEvent(events, cardKey, now)
+  if (!picked) {
+    return <span className="action-date">Fecha por anunciar</span>
+  }
+  const label = `${picked.upcoming ? 'Próxima fecha' : 'Última edición'}: ${formatEventDate(picked.event.date as string)}`
+  return picked.event.url ? (
+    <a className="action-date" href={picked.event.url} target="_blank" rel="noreferrer">
+      {label}
+    </a>
+  ) : (
+    <span className="action-date">{label}</span>
+  )
+}
+
 type DbPillar = {
   id: number
   title: string
@@ -47,6 +101,8 @@ export default function Page() {
   const [activePillarIndex, setActivePillarIndex] = useState(0)
   const [alianzas, setAlianzas] = useState<DbAlianza[]>([])
   const [scrollY, setScrollY] = useState(0)
+  const [lumaEvents, setLumaEvents] = useState<LumaEvent[]>([])
+  const [now] = useState(() => Date.now())
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,6 +128,13 @@ export default function Page() {
         if (active && Array.isArray(data)) setAlianzas(data)
       })
       .catch(() => { if (active) setAlianzas([]) })
+
+    fetch('/api/luma-events')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (active && Array.isArray(data)) setLumaEvents(data)
+      })
+      .catch(() => { if (active) setLumaEvents([]) })
 
     return () => { active = false }
   }, [])
@@ -157,7 +220,7 @@ export default function Page() {
                 <img src={homeAssets.member3} alt="Miembro LEAD 3" />
               </div>
             </div>
-            <span className="member-holo-tag">+50 miembros activos</span>
+            <span className="member-holo-tag">+60 miembros activos</span>
           </div>
         </div>
 
@@ -169,7 +232,7 @@ export default function Page() {
               <span className="hero-widget-icon">🏆</span>
               <div className="hero-widget-body">
                 <span className="hero-widget-label">Comunidad</span>
-                <span className="hero-widget-value">+50 Miembros</span>
+                <span className="hero-widget-value">+60 Miembros</span>
               </div>
             </div>
             <div className="hero-widget hero-widget-w2">
@@ -228,43 +291,56 @@ export default function Page() {
       <section className="mission-grid mission-flow-section section-gap">
         <ScrollReveal className="mission-copy-reveal">
           <article className="panel-card">
-            <div className="tab-row">
+            <div className="tab-row" role="tablist" aria-label="Misión y visión">
               <button
                 type="button"
+                role="tab"
+                id="mission-tab"
+                aria-controls="mission-panel"
+                aria-selected={activeMissionTab === 'mission'}
                 className={`chip ${activeMissionTab === 'mission' ? 'chip-solid' : 'chip-ghost'}`}
                 onClick={() => setActiveMissionTab('mission')}
-                aria-pressed={activeMissionTab === 'mission'}
               >
                 Misión
               </button>
               <button
                 type="button"
+                role="tab"
+                id="vision-tab"
+                aria-controls="vision-panel"
+                aria-selected={activeMissionTab === 'vision'}
                 className={`chip ${activeMissionTab === 'vision' ? 'chip-solid' : 'chip-ghost'}`}
                 onClick={() => setActiveMissionTab('vision')}
-                aria-pressed={activeMissionTab === 'vision'}
               >
                 Visión
               </button>
             </div>
-            <div className="mission-tab-content" key={activeMissionTab}>
-            {activeMissionTab === 'mission' ? (
-              <>
-                <h2>Nuestra Misión</h2>
-                <p>
-                  Crear oportunidades de aprendizaje, mediante mentoría, desarrollo de habilidades y experiencias prácticas para asegurar el éxito en entornos globales y STEM.
-                </p>
-                <blockquote>
-                  Buscamos desarrollar estudiantes capaces de generar cambios positivos y liderar con ética.
-                </blockquote>
-              </>
-            ) : (
-              <>
-                <h2>Nuestra Visión</h2>
-                <p>
-                  Crear un espacio donde todo estudiante de cualquier carrera cuente con el apoyo para aprender del mundo de la tecnología, definir un perfil de liderazgo y construir un futuro mejor.
-                </p>
-              </>
-            )}
+            <div
+              className="mission-tab-content"
+              role="tabpanel"
+              id="mission-panel"
+              aria-labelledby="mission-tab"
+              hidden={activeMissionTab !== 'mission'}
+            >
+              <h2>Nuestra Misión</h2>
+              <p>
+                Crear oportunidades de aprendizaje, mediante mentoría, desarrollo de habilidades y experiencias prácticas para asegurar el éxito en entornos globales y STEM.
+              </p>
+              <blockquote>
+                Buscamos desarrollar estudiantes capaces de generar cambios positivos y liderar con ética.
+              </blockquote>
+            </div>
+            <div
+              className="mission-tab-content"
+              role="tabpanel"
+              id="vision-panel"
+              aria-labelledby="vision-tab"
+              hidden={activeMissionTab !== 'vision'}
+            >
+              <h2>Nuestra Visión</h2>
+              <p>
+                Crear un espacio donde todo estudiante de cualquier carrera cuente con el apoyo para aprender del mundo de la tecnología, definir un perfil de liderazgo y construir un futuro mejor.
+              </p>
             </div>
           </article>
         </ScrollReveal>
@@ -360,7 +436,8 @@ export default function Page() {
               <img src={homeAssets.talleres} alt="Talleres de innovación" />
               <div className="action-main-copy">
                 <span className="action-label">DESTACADO</span>
-                <h3>Talleres Inovadores</h3>
+                <ActionCardDate events={lumaEvents} cardKey="talleres" now={now} />
+                <h3>Talleres Innovadores</h3>
                 <p>
                   Desarrolla tu potencial de liderazgo y aprende a resolver problemas reales dentro y fuera del campus.
                 </p>
@@ -369,6 +446,7 @@ export default function Page() {
             <article className="action-side">
               <img src={homeAssets.networking} alt="Networking Lead" />
               <div className="action-side-copy">
+                <ActionCardDate events={lumaEvents} cardKey="networking" now={now} />
                 <h3>Networking Sessions</h3>
                 <p>Conecta con líderes para impulsar tu futuro profesional.</p>
               </div>
@@ -376,6 +454,7 @@ export default function Page() {
             <article className="action-side">
               <img src={homeAssets.impacto} alt="Proyectos de impacto" />
               <div className="action-side-copy">
+                <ActionCardDate events={lumaEvents} cardKey="impacto" now={now} />
                 <h3>Proyectos de Impacto</h3>
                 <p>Lidera iniciativas que generan un cambio real.</p>
               </div>

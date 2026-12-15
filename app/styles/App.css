@@ -10729,3 +10729,35 @@ body {
     padding: 20px 16px;
   }
 }
+
+/* Tabs Misión / Visión: asegura que el panel oculto no se muestre */
+.mission-tab-content[hidden] {
+  display: none !important;
+}
+
+/* Fecha en tarjetas de "Lead At ULima en Acción" */
+.action-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: #ffb4d8;
+  font: 700 .72rem/1.2 'Inter', sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.action-date::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff2a8d;
+  box-shadow: 0 0 8px rgba(255, 42, 141, .7);
+}
+
+a.action-date:hover {
+  color: #fff;
+  text-decoration: underline;
+}

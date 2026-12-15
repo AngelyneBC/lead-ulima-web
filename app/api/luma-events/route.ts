@@ -29,7 +29,7 @@ async function fetchLumaCoverImage(eventUrl: string): Promise<string | null> {
           return rawCover
         }
       } catch {
-       
+        // JSON de __NEXT_DATA__ inválido: se intenta con og:image abajo
       }
     }
 

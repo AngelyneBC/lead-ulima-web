@@ -110,9 +110,89 @@ const migrations = [
     created_at TIMESTAMP DEFAULT NOW()
   )`,
 
+  // Equipo (página /nosotros): integrantes con su área y puesto
+  `CREATE TABLE IF NOT EXISTS areas (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL
+  )`,
+
+  `CREATE TABLE IF NOT EXISTS puestos (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(255) NOT NULL
+  )`,
+
+  `CREATE TABLE IF NOT EXISTS integrantes (
+    id SERIAL PRIMARY KEY,
+    area_id INTEGER REFERENCES areas(id) ON DELETE SET NULL,
+    puesto_id INTEGER REFERENCES puestos(id) ON DELETE SET NULL,
+    nombres VARCHAR(255) NOT NULL,
+    apellido VARCHAR(255),
+    linkedin_url TEXT,
+    foto_url TEXT,
+    cita TEXT,
+    created_at TIMESTAMP DEFAULT NOW()
+  )`,
+
+  // Logos de alianzas (inicio)
+  `CREATE TABLE IF NOT EXISTS alianzas (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    img TEXT
+  )`,
+
+  // Experiencias y comentarios moderados (página /experiencia)
+  `CREATE TABLE IF NOT EXISTS experiencias (
+    id SERIAL PRIMARY KEY,
+    slug VARCHAR(255) NOT NULL UNIQUE,
+    titulo VARCHAR(255) NOT NULL,
+    tipo VARCHAR(100),
+    fecha DATE,
+    resumen TEXT,
+    contenido TEXT,
+    imagen_principal TEXT,
+    video_url TEXT,
+    publicado BOOLEAN DEFAULT false,
+    orden INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
+  )`,
+
+  `CREATE TABLE IF NOT EXISTS comentarios (
+    id SERIAL PRIMARY KEY,
+    experiencia_id INTEGER NOT NULL REFERENCES experiencias(id) ON DELETE CASCADE,
+    nombre VARCHAR(255) NOT NULL,
+    contenido TEXT NOT NULL,
+    aprobado BOOLEAN DEFAULT false,
+    created_at TIMESTAMP DEFAULT NOW()
+  )`,
+
+  // Configuración del sitio (p. ej. key = 'postulacion' con fechas de convocatoria)
+  `CREATE TABLE IF NOT EXISTS site_config (
+    key VARCHAR(100) PRIMARY KEY,
+    value JSONB NOT NULL,
+    updated_at TIMESTAMP DEFAULT NOW()
+  )`,
+
+  // Lista de espera de postulantes (ON CONFLICT (email) requiere el UNIQUE)
+  `CREATE TABLE IF NOT EXISTS waitlist (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    carrera VARCHAR(255),
+    created_at TIMESTAMP DEFAULT NOW()
+  )`,
+
   `ALTER TABLE team_members ADD COLUMN IF NOT EXISTS meta TEXT`,
   `ALTER TABLE team_members ADD COLUMN IF NOT EXISTS profile_url TEXT`,
   `ALTER TABLE team_members ALTER COLUMN image DROP NOT NULL`,
+
+  // Índices
+  `CREATE INDEX IF NOT EXISTS idx_team_members_order ON team_members("order")`,
+  `CREATE INDEX IF NOT EXISTS idx_events_category ON events(category)`,
+  `CREATE INDEX IF NOT EXISTS idx_events_published ON events(published)`,
+  `CREATE INDEX IF NOT EXISTS idx_page_content_page ON page_content(page)`,
+  `CREATE INDEX IF NOT EXISTS idx_page_content_published ON page_content(published)`,
+  `CREATE INDEX IF NOT EXISTS idx_experiencias_publicado_fecha ON experiencias(publicado, fecha DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_comentarios_experiencia ON comentarios(experiencia_id, aprobado)`,
 ];
 
 async function runMigrations() {
